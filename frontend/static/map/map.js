@@ -98,7 +98,10 @@ $("sTopics").textContent = usedTopics.length;
 $("srList").innerHTML = words.map(w => `<li>${esc(w.w)}: ${esc(w.vi)}</li>`).join("");
 
 /* ---------- state ---------- */
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Giảm chuyển động: theo dõi cả khi người dùng đổi cài đặt lúc trang đang mở. */
+const rmq = matchMedia("(prefers-reduced-motion: reduce)");
+let reduce = rmq.matches;
+try{ rmq.addEventListener("change", e => { reduce = e.matches; if(reduce){ st.auto = false; $("tAuto").setAttribute("aria-pressed", "false"); } }); }catch(_){}
 const st = {mode:"topic", iso:null, sel:null, hits:null, labels:true, links:true, auto:!reduce, lastTouch:0};
 const HOME = {yaw:0.55, pitch:-0.22, dist:3.4*EXTENT/1.6};
 const cam = {yaw:HOME.yaw, pitch:HOME.pitch, dist:HOME.dist, ty:null, tp:null, td:null, vy:0, vp:0};
@@ -135,6 +138,30 @@ function fit(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   F = Math.min(W, H*1.15)*1.05;
   dirty = true;
+  updateView();
+}
+/* Màu vẽ canvas lấy từ biến CSS để theo chế độ sáng/tối. */
+const C = {};
+function readColors(){
+  const s = getComputedStyle(document.documentElement), g = k => s.getPropertyValue(k).trim();
+  C.ink = g("--ink") || C.ink; C.muted = g("--muted") || "#656b7b"; C.link = g("--link") || "#5a6070"; C.halo = g("--halo") || "rgba(250,250,247,.95)";
+  dirty = true;
+}
+readColors();
+addEventListener("sq-theme", readColors);
+/* Trên màn hình hẹp, thẻ từ và chú thích chiếm nửa dưới: dời tâm bản đồ lên vùng còn trống để nhóm đang chọn không bị che. */
+const view = {cy:0.52, ty:0.52};
+function updateView(){
+  let t = 0.52;
+  if(st.sel && W <= 760){
+    const top = document.querySelector(".layer.top").getBoundingClientRect().bottom;
+    const bot = document.querySelector(".layer.bottom").getBoundingClientRect().top;
+    const from = bot - top > 180 ? top : 0;
+    t = Math.max(0.18, Math.min(0.52, (from + bot)/2/H));
+  }
+  view.ty = t;
+  if(reduce) view.cy = t;
+  dirty = true;
 }
 addEventListener("resize", fit);
 function proj(p){
@@ -142,7 +169,7 @@ function proj(p){
   const x1 = p[0]*cy + p[2]*sy, z1 = -p[0]*sy + p[2]*cy;
   const y2 = p[1]*cp - z1*sp, z2 = p[1]*sp + z1*cp;
   const s = F/(cam.dist + z2);
-  return {x:W/2 + x1*s, y:H*0.52 - y2*s, z:z2, s};
+  return {x:W/2 + x1*s, y:H*view.cy - y2*s, z:z2, s};
 }
 function shade(z){ return Math.max(0.35, Math.min(1, 0.72 - z*0.32)); }
 
@@ -152,7 +179,7 @@ function haloText(txt, x, y, fill, alpha, weight, size, align){
   ctx.textAlign = align || "left";
   ctx.lineJoin = "round";
   ctx.lineWidth = Math.max(3, size*0.3);
-  ctx.strokeStyle = "rgba(250,250,247,.95)";
+  ctx.strokeStyle = C.halo;
   ctx.strokeText(txt, x, y);
   ctx.fillStyle = fill;
   ctx.fillText(txt, x, y);
@@ -173,14 +200,14 @@ function draw(){
 
   if(focus){
     /* Đang chọn một từ: chỉ vẽ đường nối của từ đó (kể cả khi tắt "Đường nối"). */
-    ctx.lineWidth = 2; ctx.strokeStyle = "#1d2230"; ctx.globalAlpha = 0.9;
+    ctx.lineWidth = 2; ctx.strokeStyle = C.ink; ctx.globalAlpha = 0.9;
     links.forEach(([a,b]) => {
       if(a !== st.sel && b !== st.sel) return;
       const pa = P.get(a), pb = P.get(b);
       ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
     });
   } else if(st.links){
-    ctx.lineWidth = 1.2; ctx.strokeStyle = "#5a6070";
+    ctx.lineWidth = 1.2; ctx.strokeStyle = C.link;
     links.forEach(([a,b]) => {
       const pa = P.get(a), pb = P.get(b);
       const on = active(a) && active(b);
@@ -202,10 +229,10 @@ function draw(){
     ctx.fillStyle = colorOf(w);
     ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI*2); ctx.fill();
     if(w === st.sel){
-      ctx.globalAlpha = 1; ctx.lineWidth = 2.5; ctx.strokeStyle = "#1d2230";
+      ctx.globalAlpha = 1; ctx.lineWidth = 2.5; ctx.strokeStyle = C.ink;
       ctx.beginPath(); ctx.arc(p.x, p.y, r + 5, 0, Math.PI*2); ctx.stroke();
     } else if(focus && f){
-      ctx.globalAlpha = 0.5; ctx.lineWidth = 1.5; ctx.strokeStyle = "#1d2230";
+      ctx.globalAlpha = 0.5; ctx.lineWidth = 1.5; ctx.strokeStyle = C.ink;
       ctx.beginPath(); ctx.arc(p.x, p.y, r + 3, 0, Math.PI*2); ctx.stroke();
     }
     p.r = r;
@@ -216,7 +243,7 @@ function draw(){
       const size = Math.max(11, Math.min(17, 13 * p.s / (F/3.4)));
       const strong = w === st.sel || (!focus && ((st.hits && st.hits.has(w)) || (needs && w.miss.n >= 2)));
       const alpha = strong || focus ? 1 : (on ? Math.min(1, d + 0.1) : 0.3);
-      haloText(w.w, p.x + r + 4, p.y + size*0.35, "#1d2230", alpha, strong ? 700 : focus ? 600 : 500, strong ? size + 2 : size);
+      haloText(w.w, p.x + r + 4, p.y + size*0.35, C.ink, alpha, strong ? 700 : focus ? 600 : 500, strong ? size + 2 : size);
     }
   }
 
@@ -226,8 +253,8 @@ function draw(){
     const p = proj(t.lp);
     const on = focusTopics ? focusTopics.has(t.id) : (!st.iso || st.mode !== "topic" || st.iso === t.id);
     const size = Math.max(13, Math.min(22, 17 * p.s / (F/3.4)));
-    haloText(t.vi, p.x, p.y, "#1d2230", on ? Math.min(1, shade(p.z) + 0.25) : focusTopics ? 0.15 : 0.25, 700, size, "center");
-    if(t.en) haloText(t.en, p.x, p.y + size*0.95, "#656b7b", on ? shade(p.z) : focusTopics ? 0.1 : 0.2, 500, Math.max(10, size*0.62), "center");
+    haloText(t.vi, p.x, p.y, C.ink, on ? Math.min(1, shade(p.z) + 0.25) : focusTopics ? 0.15 : 0.25, 700, size, "center");
+    if(t.en) haloText(t.en, p.x, p.y + size*0.95, C.muted, on ? shade(p.z) : focusTopics ? 0.1 : 0.2, 500, Math.max(10, size*0.62), "center");
   });
   ctx.globalAlpha = 1;
   draw.P = P;
@@ -239,7 +266,11 @@ const clampPitch = p => Math.max(-1.25, Math.min(1.25, p));
 let dragging = false;
 function tick(){
   let moving = false;
-  if(cam.ty !== null){
+  if(Math.abs(view.ty - view.cy) > 0.0005){ view.cy += (view.ty - view.cy)*0.15; moving = true; }
+  if(cam.ty !== null && reduce){
+    /* Giảm chuyển động: tới thẳng góc nhìn mới, không bay. */
+    cam.yaw = cam.ty; cam.pitch = cam.tp; cam.dist = cam.td; cam.ty = null; moving = true;
+  } else if(cam.ty !== null){
     const dy = angDiff(cam.yaw, cam.ty), dp = cam.tp - cam.pitch, dd = cam.td - cam.dist;
     cam.yaw += dy*0.12; cam.pitch += dp*0.12; cam.dist += dd*0.12;
     if(Math.abs(dy) < 0.002 && Math.abs(dp) < 0.002 && Math.abs(dd) < 0.004){ cam.ty = null; }
@@ -283,7 +314,7 @@ cv.addEventListener("pointermove", e => {
     moved += Math.abs(dx) + Math.abs(dy);
     const k = 0.0065;
     cam.yaw -= dx*k; cam.pitch = clampPitch(cam.pitch + dy*k);
-    cam.vy = -dx*k*0.6; cam.vp = dy*k*0.6;
+    if(!reduce){ cam.vy = -dx*k*0.6; cam.vp = dy*k*0.6; }
     dirty = true;
   } else if(ptrs.size === 2 && pinch){
     cam.dist = Math.max(1.5, Math.min(FAR, pinch.dist * pinch.d / Math.max(10, pdist())));
@@ -349,6 +380,7 @@ function renderCard(){
   if(!w){
     c.innerHTML = `<p class="hint"><b>Chạm vào một chấm</b> để xem nghĩa, câu ví dụ và nghe phát âm.</p>
       <p class="hint">Kéo để xoay bản đồ. Chụm hai ngón (hoặc cuộn chuột) để phóng to. Chạm tên chủ đề ở chú thích để bay tới cụm đó.</p>`;
+    updateView();
     return;
   }
   const t = topicById[w.topic], l = lessonById[w.l];
@@ -366,6 +398,7 @@ function renderCard(){
     ${l && l.game && w.miss && (w.miss.s||0) < MASTER ? `<a href="${esc(l.game)}#tu-hay-sai" target="_blank" rel="noopener">Ôn riêng các từ hay sai của bài ${esc(l.id)} ↗</a>` : ""}
     <p class="hint small">Chạm chỗ trống hoặc nhấn Esc để xem lại toàn bộ bản đồ.</p>`;
   $("cClose").onclick = () => { st.sel = null; renderCard(); dirty = true; };
+  updateView();
   $("cSay").onclick = () => say(w.w, false);
   $("cSlow").onclick = () => say(w.w, true);
   c.querySelectorAll(".rel .chip").forEach(b => b.onclick = () => select(byW.get(norm(b.dataset.w))));

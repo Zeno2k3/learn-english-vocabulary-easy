@@ -56,71 +56,105 @@ Mỗi từ trong `words`:
 
 ## Chạy thử trên máy
 
-Cần Node.js 20 trở lên, không phải cài thêm thư viện.
+Cần Python 3.12 trở lên. Lần đầu:
 
 ```bash
-npm run dev     # mở http://localhost:4173, tự build lại khi sửa file
-npm run check   # chỉ kiểm tra dữ liệu
-npm run build   # sinh website vào dist/
+cp .env.example .env.local                 # rồi mở .env.local, bỏ dấu # ở DATABASE_URL và dán chuỗi kết nối Supabase
+cd backend
+python -m venv .venv && . .venv/bin/activate   # hoặc: uv venv && . .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py import_lessons             # kiểm tra data/ rồi nạp vào database
+# Tài khoản đăng nhập (nút ☁) là tài khoản Supabase Auth, thêm trong Supabase Dashboard → Authentication → Users
+python manage.py createsuperuser            # (không bắt buộc) vào trang quản trị /admin/
 ```
 
-Muốn đăng nhập đồng bộ khi chạy trên máy, tạo file `.env.local` (không đưa lên git) rồi chạy lại `npm run dev`:
+Những lần sau:
 
-```text
-SUPABASE_URL=https://xxxx.supabase.co
-SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```bash
+cd backend && . .venv/bin/activate
+python manage.py runserver                  # mở http://localhost:8000
+python manage.py import_lessons --check     # chỉ kiểm tra dữ liệu
+python manage.py test apps                  # chạy test
 ```
+
+### Database Supabase Cloud
+
+Tiến độ học và bài học lưu trong Postgres của project Supabase Cloud. Lấy chuỗi kết nối ở Supabase Dashboard → nút **Connect** → **Session pooler**, thay `[YOUR-PASSWORD]` bằng mật khẩu database rồi ghi vào `.env.local`:
+
+```bash
+DATABASE_URL=postgresql://postgres.<project-ref>:<mat-khau>@aws-0-<region>.pooler.supabase.com:5432/postgres
+```
+
+- Mật khẩu có ký tự `@ : / # ?` thì phải mã hoá URL (ví dụ `@` thành `%40`).
+- Kết nối tự bật SSL. Dùng **Transaction pooler** (cổng 6543) cũng được, Django tự tắt server-side cursor.
+- Django tạo bảng riêng (`lessons_*`, `progress_*`, `auth_*`, `django_*`), không đụng các bảng cũ, và sau mỗi lần `migrate` tự bật Row Level Security cho các bảng đó. Nhờ vậy Data API của Supabase (khoá anon) không đọc được mật khẩu, phiên đăng nhập hay tiến độ học.
+- `python manage.py test` luôn dùng SQLite tạm, không đụng database Supabase.
+- **Trên máy (`DJANGO_DEBUG=1`) không sửa được database thật.** Bài học, trình chỉnh sửa, phiên đăng nhập và tiến độ đều ghi vào SQLite `backend/db.sqlite3`; `DATABASE_URL` chỉ được **đọc** (giao dịch read-only) để kiểm tra tài khoản khi đăng nhập. Database thật chỉ được cập nhật bởi bản deploy: push lên `main` → container khởi động chạy `migrate` và `import_lessons`.
+
+Khi `DJANGO_DEBUG=1`, sửa file trong `data/` thì trang web tự nạp lại nội dung ở lần tải trang kế tiếp, không cần chạy lại `import_lessons`.
 
 ## Sửa dữ liệu bằng giao diện
 
-Thay vì mở file JSON, có thể sửa bài trong trình duyệt:
-
-```bash
-npm run editor   # mở http://localhost:4174
-```
+Thay vì mở file JSON, có thể sửa bài trong trình duyệt: chạy `python manage.py runserver` rồi mở http://localhost:8000/editor/.
 
 - Mỗi bài có các tab: Thông tin, Từ vựng, Trắc nghiệm, Bài tập, Chủ đề mới, Liên kết, Dò lỗi và JSON (sửa thẳng cả file). Chủ đề chung trong `data/topics.json` nằm ở mục **Chủ đề bản đồ 3D**.
-- Cột bên phải kiểm tra dữ liệu ngay khi gõ, dùng đúng quy tắc của `npm run check`. Bấm vào một lỗi để nhảy tới chỗ sai.
-- Bấm **Lưu** (hoặc Ctrl+S) để ghi vào `data/`. File được ghi giữ kiểu định dạng cũ nên `git diff` chỉ hiện phần đã sửa.
+- Cột bên phải kiểm tra dữ liệu ngay khi gõ, dùng đúng quy tắc của `import_lessons --check`. Bấm vào một lỗi để nhảy tới chỗ sai.
+- Bấm **Lưu** (hoặc Ctrl+S) để ghi vào `data/`. File được ghi giữ kiểu định dạng cũ nên `git diff` chỉ hiện phần đã sửa. Dữ liệu hợp lệ thì trang web trên máy (SQLite) cập nhật ngay (nút **Xem trên web**); web thật chỉ đổi sau khi push.
 - **Tải ảnh lên** ở mỗi từ sẽ chép ảnh vào `data/images/<tên file bài>/` và điền sẵn `img`.
 - **＋ Bài mới** tạo bài từ số bài và tên bài. File chỉ được tạo khi bấm Lưu.
-- Chạy song song `npm run dev` để xem ngay bài vừa sửa trên web (nút **Xem trên web**).
 
-Trình chỉnh sửa chỉ nhận kết nối từ chính máy bạn. Sửa xong vẫn `git add data`, commit và push như thường.
+Trình chỉnh sửa chỉ bật khi `DJANGO_DEBUG=1` (hoặc `SPELLQUEST_EDITOR=1`) và chỉ nhận kết nối tới `localhost`; trên web thật nó trả về 404. Sửa xong vẫn `git add data`, commit và push như thường.
 
-## Đưa lên GitHub lần đầu
+## Tiến độ học và đăng nhập
 
-1. Tạo repository trống trên GitHub.
-2. Chạy:
+Điểm, bài làm, từ hay sai và phiên đang làm dở (đang ở từ nào, câu trắc nghiệm nào, bài tập nào) lưu trên máy trước. Sau khi đăng nhập (nút ☁ góc dưới phải) thì tự đồng bộ giữa iPad và máy tính qua API của Django (`/api/sync`). Mất mạng vẫn học được, có mạng lại sẽ tự gửi.
 
-```bash
-git remote add origin <URL của repository>
-git push -u origin main
-```
+- **Không có đăng ký, chỉ có đăng nhập.** Tài khoản là tài khoản **Supabase Auth**: thêm, xoá, đổi mật khẩu trong Supabase Dashboard → Authentication → Users. Django kiểm tra email và mật khẩu thẳng trong `auth.users` và không lưu mật khẩu; tài khoản bị xoá hoặc khoá trong Supabase thì phiên đăng nhập cũng hết hiệu lực. `createsuperuser` chỉ để vào `/admin/`.
+- Lần đầu đăng nhập trên một thiết bị, toàn bộ tiến độ đang có trên thiết bị đó được gửi lên và gộp với tài khoản.
+- Chuyển tiến độ cũ (một lần, đã chạy): `python manage.py import_supabase_progress --dry-run` để xem trước, bỏ `--dry-run` để ghi. Lệnh chỉ chạy được trên database thật (`DJANGO_DEBUG=0`), đọc `lesson_progress`, `word_stats` trong database, gộp vào tiến độ của đúng tài khoản Supabase; không tạo tài khoản đăng nhập, không sửa bảng cũ.
 
-3. Trên GitHub, vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
-4. Vào tab **Actions**, chạy lại workflow **Build and deploy** nếu lần đầu bị lỗi do chưa bật Pages.
+## Đưa lên Render
 
-## Tiến độ học và database
+Web chạy trên **Render**: Render build ảnh từ `Dockerfile` theo cấu hình trong `render.yaml` (Blueprint) rồi chạy `backend/start.sh`. Mỗi lần khởi động, container tự chạy `migrate` và `import_lessons`, nên bài học trên web luôn đúng bản trong git. Render chỉ chuyển sang bản mới khi `/healthz/` trả lời được.
 
-Website dùng Supabase. Bài học chỉ đổi khi bạn `git push`: GitHub Actions kiểm tra dữ liệu, build website rồi ghi bài học vào database. Điểm, bài làm, từ hay sai và phiên đang làm dở (đang ở từ nào, câu trắc nghiệm nào, bài tập nào) lưu trên máy trước, sau khi đăng nhập (nút ☁ góc dưới phải) thì tự đồng bộ giữa iPad và máy tính. Mất mạng vẫn học được, có mạng lại sẽ tự gửi.
+Cần có:
 
-Thiết lập một lần:
+- Tài khoản Render, đăng nhập bằng GitHub. Gói **Free** dùng được.
+- Database Supabase Cloud. Vẫn dùng Supabase, **không** dùng Postgres của Render, vì đăng nhập kiểm tra tài khoản trong bảng `auth.users` của Supabase. Dùng cùng chuỗi `DATABASE_URL` (Session pooler) như trên máy, xem mục *Database Supabase Cloud*.
 
-1. Trong Supabase, chạy lần lượt các file trong `supabase/migrations/` ở **SQL Editor** (`20261123000000_spell_quest.sql` rồi `20261125000000_lesson_session.sql`). Chưa chạy file thứ hai thì phiên làm dở chỉ lưu trên từng máy, phần còn lại vẫn đồng bộ bình thường.
-2. Tạo tài khoản học ở **Authentication → Users → Add user**, rồi tắt **Allow new users to sign up**.
-3. Trên GitHub, vào **Settings → Secrets and variables → Actions**: thêm Variables `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` và Secret `SUPABASE_SECRET_KEY`.
+Deploy lần đầu:
 
-Không đặt các biến này thì website chạy như cũ, tiến độ chỉ lưu trên từng thiết bị. Workflow **Keep database active** đọc database hai lần mỗi tuần để gói miễn phí không bị tạm dừng.
+1. Push code (có `render.yaml`) lên nhánh `main` trên GitHub.
+2. Vào https://dashboard.render.com → **New → Blueprint** → chọn repo này.
+3. Render đọc `render.yaml` và hỏi giá trị `DATABASE_URL`: dán chuỗi Supabase Session pooler. `DJANGO_SECRET_KEY` được Render tự tạo.
+4. Bấm **Deploy Blueprint**. Xong, web có địa chỉ dạng `https://spell-quest-xxxx.onrender.com`. Django tự cho phép tên miền này (biến `RENDER_EXTERNAL_HOSTNAME`), không cần đặt `DJANGO_ALLOWED_HOSTS`. Người học đăng nhập bằng tài khoản Supabase Auth sẵn có.
+
+Tự deploy khi push: mỗi lần push lên `main`, Render đợi workflow **Test** trên GitHub (kiểm tra dữ liệu bài học và chạy test) qua rồi mới deploy (`autoDeployTrigger: checksPass`). File JSON có lỗi thì web giữ nguyên bản đang chạy. Sửa `render.yaml` rồi push thì Render cũng tự cập nhật cấu hình service.
+
+- Gói Free: service ngủ sau 15 phút không có ai dùng; lần mở đầu tiên sau đó mất khoảng một phút để khởi động. Muốn luôn chạy thì đổi `plan: starter` trong `render.yaml`.
+- `region: singapore` trong `render.yaml`: nên chọn gần region của database Supabase để trang nhanh hơn. Region chỉ chọn được khi tạo service.
+- Tên miền riêng: thêm ở service → **Settings → Custom Domains**, rồi vào **Environment** đặt thêm `DJANGO_ALLOWED_HOSTS=ten-mien.com` và `DJANGO_CSRF_TRUSTED_ORIGINS=https://ten-mien.com` (nhiều giá trị cách nhau bằng dấu phẩy).
+- Biến không bắt buộc: `WEB_CONCURRENCY` (số worker gunicorn, mặc định 2), `DATABASE_POOLER_TRANSACTION=1` khi dùng Transaction pooler.
+
+Giữ database miễn phí không bị tạm dừng: trên GitHub, vào **Settings → Secrets and variables → Actions → Variables**, thêm `SITE_URL` (ví dụ `https://spell-quest-xxxx.onrender.com`). Workflow **Keep database active** gọi `/healthz/` hai lần mỗi tuần.
 
 ## Thư mục
 
 ```text
-data/lessons/    Mỗi bài một file JSON
-data/images/     Ảnh của từng bài
-data/topics.json Các chủ đề trên bản đồ 3D
-src/             Giao diện trang chủ, trò chơi, bản đồ 3D
-scripts/         Kiểm tra dữ liệu, build, chạy thử
-editor/          Trình chỉnh sửa dữ liệu chạy trên máy (npm run editor)
-.github/         Tự động deploy lên GitHub Pages
+data/                 Dữ liệu, nguồn gốc của nội dung
+  lessons/            Mỗi bài một file JSON
+  images/             Ảnh của từng bài
+  topics.json         Các chủ đề trên bản đồ 3D
+frontend/             Giao diện
+  templates/          Trang chủ, trò chơi, bản đồ 3D, trình chỉnh sửa (Django templates)
+  static/             JS và CSS: game/, home/, map/, sync/ (đồng bộ), theme/, editor/
+backend/              Django
+  config/             settings, urls
+  apps/lessons/       Bài học: kiểm tra và nạp data/, bố cục bản đồ 3D, các trang
+  apps/progress/      Tài khoản, API đăng nhập và đồng bộ tiến độ
+  apps/editor/        Trình chỉnh sửa dữ liệu (chỉ chạy trên máy)
+Dockerfile            Ảnh chạy Django (gunicorn + whitenoise)
+render.yaml           Cấu hình Render (Blueprint): build, health check, biến môi trường
+.github/              Test và deploy tự động
 ```

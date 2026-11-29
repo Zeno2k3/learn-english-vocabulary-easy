@@ -10,11 +10,10 @@ permissions:
 
 jobs:
   ping:
-    if: vars.SUPABASE_URL != ''
+    if: vars.SITE_URL != ''
     runs-on: ubuntu-latest
     steps:
-      - name: Read one row
+      - name: Đọc database qua /healthz/
         env:
-          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
-        run: curl --fail --silent --show-error --output /dev/null -H "apikey: $SUPABASE_PUBLISHABLE_KEY" "${SUPABASE_URL%/}/rest/v1/lessons?select=id&limit=1"
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: curl --fail --silent --show-error --max-time 90 --retry 3 --retry-delay 20 "${SITE_URL%/}/healthz/"

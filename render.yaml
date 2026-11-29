@@ -1,0 +1,21 @@
+# Render Blueprint: Dashboard → New → Blueprint → chọn repo này. Render build ảnh từ Dockerfile và chạy backend/start.sh.
+# Tài liệu: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: spell-quest
+    runtime: docker
+    plan: free            # free: ngủ sau 15 phút không ai dùng, 512 MB RAM. Đổi thành starter để luôn chạy.
+    region: singapore     # nên chọn gần region của database Supabase
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz/
+    # Chỉ deploy khi các kiểm tra trên GitHub (workflow Test) đã qua; file bài học lỗi thì web giữ bản đang chạy.
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL       # chuỗi Supabase Session pooler, nhập khi tạo Blueprint
+        sync: false
+      - key: WEB_CONCURRENCY    # số worker gunicorn; gói free 512 MB nên để 2
+        value: "2"

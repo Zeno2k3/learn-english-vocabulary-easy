@@ -158,6 +158,7 @@ function haloText(txt, x, y, fill, alpha, weight, size, align){
   ctx.fillText(txt, x, y);
 }
 
+const inFocus = (w, focus) => !focus || focus.has(w);
 function active(w){
   if(st.iso && groupOf(w) !== st.iso) return false;
   if(st.hits && !st.hits.has(w)) return false;
@@ -170,49 +171,63 @@ function draw(){
   words.forEach(w => P.set(w, proj(w.p)));
   const focus = st.sel ? new Set([st.sel, ...relOf(st.sel)]) : null;
 
-  if(st.links){
-    ctx.lineWidth = 1.2;
+  if(focus){
+    /* Đang chọn một từ: chỉ vẽ đường nối của từ đó (kể cả khi tắt "Đường nối"). */
+    ctx.lineWidth = 2; ctx.strokeStyle = "#1d2230"; ctx.globalAlpha = 0.9;
+    links.forEach(([a,b]) => {
+      if(a !== st.sel && b !== st.sel) return;
+      const pa = P.get(a), pb = P.get(b);
+      ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+    });
+  } else if(st.links){
+    ctx.lineWidth = 1.2; ctx.strokeStyle = "#5a6070";
     links.forEach(([a,b]) => {
       const pa = P.get(a), pb = P.get(b);
       const on = active(a) && active(b);
-      const hl = focus && (a === st.sel || b === st.sel);
-      ctx.globalAlpha = hl ? 0.85 : on ? 0.22 * shade((pa.z+pb.z)/2) : 0.06;
-      ctx.strokeStyle = hl ? "#1d2230" : "#5a6070";
+      ctx.globalAlpha = on ? 0.22 * shade((pa.z+pb.z)/2) : 0.06;
       ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
     });
   }
 
-  const order = words.slice().sort((a,b) => P.get(b).z - P.get(a).z);
+  /* Từ trong nhóm focus vẽ sau cùng để không bị chấm khác đè lên. */
+  const order = words.slice().sort((a,b) => (focus ? inFocus(a, focus) - inFocus(b, focus) : 0) || P.get(b).z - P.get(a).z);
   const many = words.length > 140;
   for(const w of order){
-    const p = P.get(w), on = active(w), d = shade(p.z);
+    const p = P.get(w), on = active(w), d = shade(p.z), f = inFocus(w, focus);
     const needs = st.mode === "miss" && w.miss && (w.miss.s || 0) < MASTER;
     let r = Math.max(3, Math.min(13, 6.2 * p.s / (F/3.4)));
-    if(needs) r *= 1 + Math.min(w.miss.n, 5)*0.2;
-    ctx.globalAlpha = on ? (st.mode === "miss" && !w.miss ? d*0.5 : d) : 0.12;
+    if(needs && f) r *= 1 + Math.min(w.miss.n, 5)*0.2;
+    if(!f) r *= 0.8;
+    ctx.globalAlpha = !f ? 0.07 : focus ? Math.max(d, 0.85) : on ? (st.mode === "miss" && !w.miss ? d*0.5 : d) : 0.12;
     ctx.fillStyle = colorOf(w);
     ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI*2); ctx.fill();
     if(w === st.sel){
       ctx.globalAlpha = 1; ctx.lineWidth = 2.5; ctx.strokeStyle = "#1d2230";
       ctx.beginPath(); ctx.arc(p.x, p.y, r + 5, 0, Math.PI*2); ctx.stroke();
+    } else if(focus && f){
+      ctx.globalAlpha = 0.5; ctx.lineWidth = 1.5; ctx.strokeStyle = "#1d2230";
+      ctx.beginPath(); ctx.arc(p.x, p.y, r + 3, 0, Math.PI*2); ctx.stroke();
     }
     p.r = r;
-    const showLabel = w === st.sel || (focus && focus.has(w)) || (st.hits && st.hits.has(w)) ||
-      (st.labels && on && (!many || p.z < -0.2)) || (needs && on);
+    /* Khi đang focus, chỉ từ được chọn và các từ nối với nó mới có nhãn. */
+    const showLabel = focus ? f : ((st.hits && st.hits.has(w)) ||
+      (st.labels && on && (!many || p.z < -0.2)) || (needs && on));
     if(showLabel){
       const size = Math.max(11, Math.min(17, 13 * p.s / (F/3.4)));
-      const strong = w === st.sel || (st.hits && st.hits.has(w)) || (needs && w.miss.n >= 2);
-      haloText(w.w, p.x + r + 4, p.y + size*0.35, "#1d2230", strong ? 1 : (on ? Math.min(1, d + 0.1) : 0.3), strong ? 700 : 500, strong ? size + 2 : size);
+      const strong = w === st.sel || (!focus && ((st.hits && st.hits.has(w)) || (needs && w.miss.n >= 2)));
+      const alpha = strong || focus ? 1 : (on ? Math.min(1, d + 0.1) : 0.3);
+      haloText(w.w, p.x + r + 4, p.y + size*0.35, "#1d2230", alpha, strong ? 700 : focus ? 600 : 500, strong ? size + 2 : size);
     }
   }
 
+  const focusTopics = focus ? new Set([...focus].map(w => w.topic)) : null;
   topics.forEach(t => {
     if(!t.n) return;
     const p = proj(t.lp);
-    const on = !st.iso || st.mode !== "topic" || st.iso === t.id;
+    const on = focusTopics ? focusTopics.has(t.id) : (!st.iso || st.mode !== "topic" || st.iso === t.id);
     const size = Math.max(13, Math.min(22, 17 * p.s / (F/3.4)));
-    haloText(t.vi, p.x, p.y, "#1d2230", on ? Math.min(1, shade(p.z) + 0.25) : 0.25, 700, size, "center");
-    if(t.en) haloText(t.en, p.x, p.y + size*0.95, "#656b7b", on ? shade(p.z) : 0.2, 500, Math.max(10, size*0.62), "center");
+    haloText(t.vi, p.x, p.y, "#1d2230", on ? Math.min(1, shade(p.z) + 0.25) : focusTopics ? 0.15 : 0.25, 700, size, "center");
+    if(t.en) haloText(t.en, p.x, p.y + size*0.95, "#656b7b", on ? shade(p.z) : focusTopics ? 0.1 : 0.2, 500, Math.max(10, size*0.62), "center");
   });
   ctx.globalAlpha = 1;
   draw.P = P;
@@ -318,7 +333,13 @@ addEventListener("keydown", e => {
 function select(w){
   st.sel = w;
   st.lastTouch = performance.now();
-  lookAt(w.p, Math.min(cam.dist, 2.6));
+  /* Hướng camera vào tâm nhóm (từ + các từ nối với nó) và lùi đủ xa để thấy cả nhóm. */
+  const grp = [w, ...relOf(w)];
+  if(grp.length > 1){
+    const c = [0,1,2].map(i => grp.reduce((s,x) => s + x.p[i], 0)/grp.length);
+    const rad = Math.max(...grp.map(x => Math.hypot(x.p[0]-c[0], x.p[1]-c[1], x.p[2]-c[2])));
+    lookAt(c, Math.max(1.5, Math.min(FAR, Math.max(Math.min(cam.dist, 2.6), Math.hypot(...c) + rad*2.6))));
+  } else lookAt(w.p, Math.min(cam.dist, 2.6));
   renderCard();
   dirty = true;
 }
@@ -340,9 +361,10 @@ function renderCard(){
     ${ex ? `<p class="ex">${ex}</p>` : ""}
     ${w.miss ? `<div class="misl${(w.miss.s||0) >= MASTER ? " ok" : ""}"><b>Sai ${w.miss.n} lần</b><span>đúng liền ${Math.min(w.miss.s||0, MASTER)}/${MASTER}</span>${w.miss.d ? `<span>sai gần nhất ${fmtDay(w.miss.d)}</span>` : ""}</div>` : ""}
     <div class="row"><button class="btn dark" type="button" id="cSay">Nghe</button><button class="btn" type="button" id="cSlow">Nghe chậm</button></div>
-    ${rel.length ? `<div class="rel">Từ liên quan:${rel.map(r => `<button class="chip" type="button" data-w="${esc(r.w)}">${esc(r.w)}</button>`).join("")}</div>` : ""}
+    ${rel.length ? `<div class="rel">Từ liên quan:${rel.map(r => `<button class="chip" type="button" data-w="${esc(r.w)}">${esc(r.w)}</button>`).join("")}</div>` : `<p class="hint">Từ này chưa có đường nối với từ nào.</p>`}
     ${l && l.game ? `<a href="${esc(l.game)}" target="_blank" rel="noopener">Ôn bài ${esc(l.id)} trong Spell Quest ↗</a>` : ""}
-    ${l && l.game && w.miss && (w.miss.s||0) < MASTER ? `<a href="${esc(l.game)}#tu-hay-sai" target="_blank" rel="noopener">Ôn riêng các từ hay sai của bài ${esc(l.id)} ↗</a>` : ""}`;
+    ${l && l.game && w.miss && (w.miss.s||0) < MASTER ? `<a href="${esc(l.game)}#tu-hay-sai" target="_blank" rel="noopener">Ôn riêng các từ hay sai của bài ${esc(l.id)} ↗</a>` : ""}
+    <p class="hint small">Chạm chỗ trống hoặc nhấn Esc để xem lại toàn bộ bản đồ.</p>`;
   $("cClose").onclick = () => { st.sel = null; renderCard(); dirty = true; };
   $("cSay").onclick = () => say(w.w, false);
   $("cSlow").onclick = () => say(w.w, true);

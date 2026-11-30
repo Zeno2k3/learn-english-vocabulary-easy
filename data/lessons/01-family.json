@@ -11,6 +11,9 @@
       "vi": "gia đình",
       "topic": "family",
       "q": "Mỗi tối, bố, mẹ và các con quây quần bên mâm cơm, cùng ăn và kể chuyện trong ngày. Cả nhóm người sống chung một nhà ấy được gọi chung bằng cụm từ này. (có the ở đầu)",
+      "def": "The group of people who are closely related to you, such as your parents, brothers and sisters, who usually live together.",
+      "sit": "What do you call your mum, dad, brothers and sisters together as one group when you talk about the people you live with at home?",
+      "vdef": "Nhóm người có quan hệ ruột thịt như bố mẹ và anh chị em, thường sống chung dưới một mái nhà.",
       "ex": "Tom is the youngest person in ___."
     },
     {
@@ -20,6 +23,9 @@
       "vi": "các từ chỉ người trong gia đình",
       "topic": "family",
       "q": "Trong giờ tiếng Anh, cô giáo dạy cả lớp cách gọi bố, mẹ, con trai, cô, chú… Những từ dùng để gọi các thành viên trong nhà như vậy được gọi chung bằng cụm từ này.",
+      "def": "The vocabulary we use to name the people we are related to, such as mother, uncle or cousin.",
+      "sit": "In your notebook you write a list with dad, aunt, nephew and grandson. What do you call this group of vocabulary?",
+      "vdef": "Nhóm từ vựng dùng để gọi tên các thành viên và người thân trong nhà, ví dụ bố, mẹ, cô, chú.",
       "ex": "Mother, father, son and aunt are all ___."
     },
     {
@@ -29,6 +35,9 @@
       "vi": "họ hàng (cách nói 1, đuôi -ions)",
       "topic": "relatives",
       "q": "Tết năm nay cả nhà về quê, gặp lại cô, chú, bác và các anh chị em họ. Những người cùng dòng họ ấy được gọi bằng từ này. (cách nói 1, đuôi -ions)",
+      "def": "People in your wider family, such as aunts, uncles and cousins (a plural noun ending in -ions).",
+      "sit": "At a wedding you meet all the aunts, uncles and cousins from your side. What do you call these people? (the word ending in -ions)",
+      "vdef": "Những người có quan hệ họ hàng với bạn như cô, chú, bác, anh chị em họ (cách nói có đuôi -ions).",
       "ex": "We visit our ___ in the countryside every New Year."
     },
     {
@@ -38,6 +47,9 @@
       "vi": "họ hàng (cách nói 2, đuôi -ives)",
       "topic": "relatives",
       "q": "Đến ngày giỗ ông, các cô chú, bác và anh chị em họ từ khắp nơi kéo về tụ họp. Những người cùng dòng họ ấy được gọi bằng từ này. (cách nói 2, đuôi -ives)",
+      "def": "People in your wider family, such as aunts, uncles and cousins (a plural noun ending in -ives).",
+      "sit": "Your grandma is in hospital, and many aunts, uncles and cousins come to visit her. What do you call these people? (the word ending in -ives)",
+      "vdef": "Những người cùng dòng họ với bạn như cô, chú, bác, anh chị em họ (cách nói có đuôi -ives).",
       "ex": "All my ___ came to my grandmother's 80th birthday party."
     },
     {
@@ -47,6 +59,9 @@
       "vi": "con cái; trẻ em (số nhiều của child)",
       "topic": "family",
       "q": "Hai vợ chồng nhà bên có ba đứa con, sáng nào cũng chở cả ba đi học. Khi nói về cả mấy đứa con ấy cùng lúc, ta dùng từ này. (số nhiều)",
+      "def": "Sons and daughters of any age, or young boys and girls who are not adults yet (plural).",
+      "sit": "In the park, many little boys and girls are playing on the swings. What do you call them as a group?",
+      "vdef": "Những đứa con của một người, hoặc nói chung là nhiều đứa trẻ chưa đến tuổi trưởng thành.",
       "ex": "They have three ___: two sons and a daughter."
     },
     {
@@ -56,6 +71,9 @@
       "vi": "chồng",
       "topic": "marriage",
       "q": "Khi một người phụ nữ kết hôn, người đàn ông mà cô ấy cưới sẽ trở thành người này.",
+      "def": "The man that a woman is married to.",
+      "sit": "A woman with a ring says, 'This is Mark. We got married ten years ago.' Who is Mark to her?",
+      "vdef": "Người đàn ông đã kết hôn và chung sống với một người phụ nữ.",
       "ex": "Anna's ___ is called Peter."
     },
     {
@@ -65,6 +83,9 @@
       "vi": "vợ",
       "topic": "marriage",
       "q": "Khi một người đàn ông kết hôn, người phụ nữ mà anh ấy cưới sẽ trở thành người này.",
+      "def": "The woman that a man is married to.",
+      "sit": "A man with a ring says, 'This is Linda. We have been married for ten years.' Who is Linda to him?",
+      "vdef": "Người phụ nữ đã kết hôn và chung sống với một người đàn ông.",
       "ex": "Peter's ___ is called Anna."
     },
     {
@@ -74,6 +95,9 @@
       "vi": "bố, cha",
       "topic": "family",
       "q": "Mỗi sáng, người đàn ông chở bạn đến trường rồi mới đi làm, tối về lại kèm bạn học bài. Đối với bạn, người đàn ông ấy là người này. (cách nói đầy đủ, không phải dad)",
+      "def": "A man who is a parent of a child; the full, more formal word, not dad.",
+      "sit": "On a special Sunday in June, children give cards to the man who raised them. Who is he to them? (the full word, not dad)",
+      "vdef": "Người đàn ông đã sinh ra và nuôi nấng bạn (cách nói đầy đủ, trang trọng hơn dad).",
       "ex": "My ___ is a doctor."
     },
     {
@@ -83,6 +107,9 @@
       "vi": "mẹ",
       "topic": "family",
       "q": "Người phụ nữ đã mang thai và sinh ra bạn, ngày ngày nấu cơm và chăm sóc bạn, chính là người này. (cách nói đầy đủ, không phải mum)",
+      "def": "A woman who has given birth to a child or raises a child as her own; the full word, not mum.",
+      "sit": "On a special day in May, people give flowers to the woman who gave birth to them. Who is she to them? (the full word, not mum)",
+      "vdef": "Người phụ nữ đã mang nặng đẻ đau và nuôi nấng bạn (cách nói đầy đủ, không phải mum).",
       "ex": "My ___ cooks very well."
     },
     {
@@ -92,6 +119,9 @@
       "vi": "ông",
       "topic": "grand",
       "q": "Cuối tuần bạn về thăm nhà bố mẹ của bố. Người đàn ông tóc bạc ngồi pha trà và kể chuyện ngày xưa cho bạn nghe là người này.",
+      "def": "The man who is the dad of your mum or of your dad.",
+      "sit": "Who is the old man who taught your mum to ride a bike when she was a little girl?",
+      "vdef": "Người đàn ông là bố của bố hoặc bố của mẹ bạn.",
       "ex": "My father's father is my ___."
     },
     {
@@ -101,6 +131,9 @@
       "vi": "bà",
       "topic": "grand",
       "q": "Mỗi lần bạn về quê, mẹ của mẹ bạn lại nấu món bạn thích và dúi kẹo vào tay bạn. Người phụ nữ ấy là người này.",
+      "def": "The woman who is the mum of your dad or of your mum.",
+      "sit": "Who is the old lady who looked after your dad when he was a little boy and still calls him her baby?",
+      "vdef": "Người phụ nữ là mẹ của bố hoặc mẹ của mẹ bạn.",
       "ex": "My mother's mother is my ___."
     },
     {
@@ -110,6 +143,9 @@
       "vi": "con gái",
       "topic": "family",
       "q": "Hai vợ chồng vừa sinh em bé, cô y tá bế ra và nói: “Bé gái nhé!”. Từ hôm nay, cô bé ấy là người này của hai vợ chồng.",
+      "def": "A girl or woman in relation to her own parents.",
+      "sit": "A man shows you a photo of a little girl and says, 'She is my child, she is six.' Who is the girl to him?",
+      "vdef": "Người con là nữ do một cặp vợ chồng sinh ra hoặc nuôi dưỡng.",
       "ex": "Anna and Peter have a ___ called Lucy."
     },
     {
@@ -119,6 +155,9 @@
       "vi": "con trai",
       "topic": "family",
       "q": "Hai vợ chồng vừa sinh em bé, cô y tá bế ra và nói: “Bé trai nhé!”. Từ hôm nay, cậu bé ấy là người này của hai vợ chồng.",
+      "def": "A boy or man in relation to his own parents.",
+      "sit": "A woman shows you a photo of a boy and says, 'He is my child, he is ten.' Who is the boy to her?",
+      "vdef": "Người con là nam do một cặp vợ chồng sinh ra hoặc nuôi dưỡng.",
       "ex": "Their ___ Tom is ten years old."
     },
     {
@@ -128,6 +167,9 @@
       "vi": "chị gái, em gái",
       "topic": "family",
       "q": "Ở nhà có một bạn gái cùng bố cùng mẹ với bạn, hay tranh đồ chơi với bạn nhưng cũng hay bênh bạn. Dù lớn hay nhỏ tuổi hơn, bạn ấy là người này của bạn.",
+      "def": "A girl or woman who has the same parents as you.",
+      "sit": "You and a girl have the same mum and dad, and you often borrow each other's clothes. Who is she to you?",
+      "vdef": "Người con gái có cùng bố mẹ với bạn, có thể lớn hơn hoặc nhỏ hơn bạn.",
       "ex": "Lucy is Tom's ___."
     },
     {
@@ -137,6 +179,9 @@
       "vi": "anh trai, em trai",
       "topic": "family",
       "q": "Ở nhà có một cậu con trai cùng bố cùng mẹ với bạn, tối nào cũng rủ bạn chơi điện tử. Dù là anh hay em, cậu ấy là người này của bạn.",
+      "def": "A boy or man who has the same parents as you.",
+      "sit": "A boy who has the same mum and dad as you helps you with your homework. Who is he to you?",
+      "vdef": "Người con trai có cùng bố mẹ với bạn, có thể lớn tuổi hơn hoặc nhỏ tuổi hơn bạn.",
       "ex": "Tom is Lucy's ___."
     },
     {
@@ -146,6 +191,9 @@
       "vi": "ông hoặc bà (số ít)",
       "topic": "grand",
       "q": "Chiều nay ông hoặc bà ra cổng trường đón bạn. Khi nói về một người như vậy mà không cần nói rõ là ông hay bà, ta dùng từ này. (số ít, dùng cho cả nam lẫn nữ)",
+      "def": "The mother or father of your mother or father; one person, man or woman (singular).",
+      "sit": "On school visit day, each pupil brings one old relative: their mum's or dad's mother or father. Which singular word means this person, man or woman?",
+      "vdef": "Một người là ông hoặc bà của bạn, dùng chung cho cả nam lẫn nữ (số ít).",
       "ex": "Every ___ loves their grandchildren."
     },
     {
@@ -155,6 +203,9 @@
       "vi": "bố hoặc mẹ (số ít)",
       "topic": "family",
       "q": "Trong buổi họp phụ huynh, mỗi học sinh có bố hoặc mẹ đến dự. Mỗi người đến họp, dù là bố hay mẹ, được gọi chung bằng từ này. (số ít, dùng cho cả nam lẫn nữ)",
+      "def": "A mother or a father; one person, man or woman (singular).",
+      "sit": "A form at the doctor's says 'Signature of mother or father'. Which single word can mean either one of them?",
+      "vdef": "Một người là bố hoặc mẹ của một đứa trẻ, dùng chung cho cả nam lẫn nữ (số ít).",
       "ex": "Each child must come to school with a ___."
     },
     {
@@ -164,6 +215,9 @@
       "vi": "cháu gái (con của con mình)",
       "topic": "grand",
       "q": "Con trai bạn vừa sinh một bé gái, và bạn chính thức lên chức ông bà. Đối với bạn, bé gái ấy là người này.",
+      "def": "A girl who is a child of one of your children.",
+      "sit": "An old woman is teaching a little girl to cook. The girl's mum is the old woman's child. Who is the girl to the old woman?",
+      "vdef": "Bé gái được con trai hoặc con gái của mình sinh ra; mình là ông hoặc bà của bé.",
       "ex": "Lucy is her grandmother's only ___."
     },
     {
@@ -173,6 +227,9 @@
       "vi": "cháu trai (con của con mình)",
       "topic": "grand",
       "q": "Con gái bạn vừa sinh một bé trai, và bạn chính thức lên chức ông bà. Đối với bạn, bé trai ấy là người này.",
+      "def": "A boy who is a child of one of your children.",
+      "sit": "An old man takes a little boy fishing. The boy's dad is the old man's child. Who is the boy to the old man?",
+      "vdef": "Bé trai được con trai hoặc con gái của mình sinh ra; mình là ông hoặc bà của bé.",
       "ex": "Tom is his grandfather's favourite ___."
     },
     {
@@ -182,6 +239,9 @@
       "vi": "chú, bác trai, cậu (anh hoặc em trai của bố mẹ)",
       "topic": "relatives",
       "q": "Em trai của bố bạn hay ghé chơi, lần nào cũng dẫn bạn đi ăn kem. Đối với bạn, người đàn ông ấy là người này.",
+      "def": "The brother of your mother or father, or the husband of your aunt.",
+      "sit": "Your mum's sister got married, and her new husband gives you a present at the party. Who is he to you?",
+      "vdef": "Người đàn ông là anh hoặc em trai của bố mẹ bạn, hoặc là chồng của cô, dì bạn.",
       "ex": "My mother's brother is my ___."
     },
     {
@@ -191,6 +251,9 @@
       "vi": "các cô, dì, bác gái",
       "topic": "relatives",
       "q": "Mẹ bạn có hai chị em gái, Tết nào cũng lì xì cho bạn. Đối với bạn, hai người phụ nữ ấy là những người này. (số nhiều)",
+      "def": "The sisters of your mother or father, or the wives of your uncles (plural).",
+      "sit": "The wives of your two uncles come to your birthday party and bring a cake. Who are these women to you? (plural)",
+      "vdef": "Những người phụ nữ là chị hoặc em gái của bố mẹ bạn, hoặc là vợ của chú, bác, cậu bạn (số nhiều).",
       "ex": "My father has two sisters, so I have two ___."
     },
     {
@@ -200,6 +263,9 @@
       "vi": "cháu gái (con của anh chị em mình)",
       "topic": "relatives",
       "q": "Chị gái bạn vừa sinh một bé gái, cả nhà ai cũng tranh nhau bế. Đối với bạn, bé gái ấy là người này.",
+      "def": "A girl who is the child of your brother or sister.",
+      "sit": "Your brother's little girl draws a picture for you and gives it to you on your birthday. Who is she to you?",
+      "vdef": "Bé gái là con của anh, chị hoặc em ruột của bạn.",
       "ex": "My sister's daughter is my ___."
     },
     {
@@ -209,6 +275,9 @@
       "vi": "cháu trai (con của anh chị em mình)",
       "topic": "relatives",
       "q": "Anh trai bạn có một cậu con trai nhỏ, lần nào gặp cũng chạy ra đòi bạn cõng. Đối với bạn, cậu bé ấy là người này.",
+      "def": "A boy who is the child of your brother or sister.",
+      "sit": "Your sister's little boy asks you to play football with him every weekend. Who is he to you?",
+      "vdef": "Bé trai là con của anh, chị hoặc em ruột của bạn.",
       "ex": "My brother's son is my ___."
     },
     {
@@ -218,6 +287,9 @@
       "vi": "anh chị em họ",
       "topic": "relatives",
       "q": "Mỗi hè bạn về quê chơi với các con của cô, dì, chú, bác, cùng nhau tắm sông và thả diều. Đối với bạn, những đứa trẻ ấy là những người này. (số nhiều)",
+      "def": "The children of your aunts and uncles (plural).",
+      "sit": "At a big party you play games with the kids of your mum's brothers and sisters. Who are these kids to you? (plural)",
+      "vdef": "Những người là con của cô, dì, chú, bác, cậu của bạn (số nhiều).",
       "ex": "My uncle's children are my ___."
     }
   ],

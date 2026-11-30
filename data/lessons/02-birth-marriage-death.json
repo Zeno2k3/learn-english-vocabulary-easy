@@ -11,6 +11,9 @@
       "vi": "sự ra đời, sự sinh nở",
       "topic": "birth",
       "q": "Sau chín tháng mang thai, người mẹ được đưa vào phòng sinh, và em bé cất tiếng khóc đầu tiên. Khoảnh khắc em bé chào đời ấy chính là điều này. (danh từ)",
+      "def": "The moment when a baby comes out of its mother's body and starts its life.",
+      "sit": "What do you call the moment a new baby arrives in the world, which parents often record with the exact date and time in a baby book?",
+      "vdef": "Khoảnh khắc một em bé ra khỏi bụng mẹ và bắt đầu cuộc sống của mình.",
       "ex": "The ___ of a baby is a happy day for the family."
     },
     {
@@ -20,6 +23,9 @@
       "vi": "hôn nhân",
       "topic": "marriage",
       "q": "Hai người cưới nhau rồi cùng sống như chồng với vợ suốt bốn mươi năm, lúc vui lúc buồn đều có nhau. Mối quan hệ vợ chồng lâu dài ấy chính là điều này. (danh từ)",
+      "def": "The legal relationship between a husband and a wife.",
+      "sit": "When a couple says they must talk and listen to each other to keep their relationship as husband and wife strong, what are they talking about?",
+      "vdef": "Mối quan hệ chính thức giữa chồng và vợ sau khi hai người cưới nhau.",
       "ex": "If your ___ breaks up, you are separated or divorced."
     },
     {
@@ -29,6 +35,9 @@
       "vi": "cái chết, sự qua đời",
       "topic": "death",
       "q": "Ông cụ sống đến 95 tuổi rồi ra đi nhẹ nhàng trong giấc ngủ, cả nhà ai cũng buồn. Sự ra đi ấy, khi cuộc đời một người kết thúc, chính là điều này. (danh từ)",
+      "def": "The end of a person's or an animal's life.",
+      "sit": "What do you call the end of someone's life, which a doctor writes on an official paper with the date and time it happened?",
+      "vdef": "Lúc cuộc đời của một người hay một con vật kết thúc.",
       "ex": "His ___ was a shock to the whole family."
     },
     {
@@ -38,6 +47,9 @@
       "vi": "em bé",
       "topic": "birth",
       "q": "Nhà hàng xóm vừa có thêm một thành viên nhỏ xíu, suốt ngày chỉ bú sữa, ngủ và khóc oe oe. Đứa trẻ ấy là người này.",
+      "def": "A very young child who cannot walk or talk yet.",
+      "sit": "Who sleeps in a small bed called a cot, wears nappies and drinks milk from a bottle?",
+      "vdef": "Đứa trẻ mới sinh hoặc còn rất nhỏ, chưa biết đi và chưa biết nói.",
       "ex": "Anna had a ___ yesterday."
     },
     {
@@ -47,6 +59,9 @@
       "vi": "được sinh ra (be ___)",
       "topic": "birth",
       "q": "Mẹ kể: “Con chào đời vào một đêm mưa năm 2000.” Khi kể lại chuyện một người được sinh ra, ta dùng từ này, đặt ngay sau was hoặc were.",
+      "def": "Used after was or were: having come out of your mother's body and started your life.",
+      "sit": "Which word do you use after was or were to say in which city or in which year a person's life started?",
+      "vdef": "Ra đời, bắt đầu cuộc sống khi rời khỏi bụng mẹ; thường dùng sau was hoặc were.",
       "ex": "He was ___ at 1.15 yesterday morning."
     },
     {
@@ -56,6 +71,9 @@
       "vi": "nặng (quá khứ của weigh)",
       "topic": "birth",
       "q": "Em bé vừa chào đời, cô y tá đặt bé lên cân rồi báo cả nhà: “Bé được 3 ký.” Kể lại chuyện hôm đó, ta dùng động từ này để nói bé nặng bao nhiêu. (thì quá khứ)",
+      "def": "The past tense of a verb meaning to have a particular heaviness, measured in kilograms.",
+      "sit": "Last week you stood on the scales at the doctor's and saw 50 kilograms. Which past tense verb do you use to say how heavy you were then?",
+      "vdef": "Có cân nặng là bao nhiêu, dùng khi kể lại chuyện đã xảy ra trong quá khứ.",
       "ex": "He ___ 3 kilograms."
     },
     {
@@ -65,6 +83,9 @@
       "vi": "sinh nhật",
       "topic": "birth",
       "q": "Mỗi năm, đúng vào ngày bạn chào đời, cả nhà thắp nến, cắt bánh kem và tặng quà cho bạn. Ngày đặc biệt ấy chính là ngày này.",
+      "def": "The date every year that is the same as the date when you came into the world.",
+      "sit": "What do you call the yearly date when you become one year older and your friends send you messages wishing you a happy year?",
+      "vdef": "Ngày trong năm trùng với ngày một người chào đời, thường được tổ chức để chúc mừng.",
       "ex": "His grandfather's ___ is June 16th too."
     },
     {
@@ -74,6 +95,9 @@
       "vi": "độc thân",
       "topic": "status",
       "q": "Đi đám cưới bạn, cô ấy bị các bác hỏi: “Bao giờ đến lượt cháu?” Cô cười: “Cháu chưa chồng, cũng chưa có người yêu ạ.” Cô ấy đang ở tình trạng này.",
+      "def": "Not married and not having a boyfriend or girlfriend.",
+      "sit": "Which word describes someone on a dating app who has no partner at the moment and is looking for one?",
+      "vdef": "Chưa lập gia đình và hiện tại cũng không có người yêu.",
       "ex": "If you do not have a partner, you are ___."
     },
     {
@@ -83,6 +107,9 @@
       "vi": "ly thân",
       "topic": "status",
       "q": "Hai vợ chồng cãi nhau nhiều quá, anh chồng dọn ra thuê nhà ở riêng, nhưng hai người vẫn chưa ký giấy ly hôn. Họ đang ở tình trạng này.",
+      "def": "No longer living with your husband or wife, but not yet legally divorced.",
+      "sit": "Which word describes a couple who now live in two different homes because of problems, but are still legally husband and wife?",
+      "vdef": "Hai vợ chồng không còn sống chung với nhau nhưng vẫn chưa chính thức chấm dứt hôn nhân.",
       "ex": "They live apart now, but they are not divorced. They are ___."
     },
     {
@@ -92,6 +119,9 @@
       "vi": "ly hôn",
       "topic": "status",
       "q": "Sau nhiều năm không hạnh phúc, hai vợ chồng ra tòa và ký giấy chấm dứt cuộc hôn nhân. Từ nay họ ở tình trạng này.",
+      "def": "No longer married because your marriage has been officially ended by law.",
+      "sit": "Which word describes a person who had a husband or wife before, but they officially ended the marriage and the ex-partner is still alive?",
+      "vdef": "Đã chính thức chấm dứt cuộc hôn nhân theo pháp luật, không còn là vợ chồng nữa.",
       "ex": "Their marriage has legally ended. They are ___."
     },
     {
@@ -101,6 +131,9 @@
       "vi": "đã kết hôn",
       "topic": "marriage",
       "q": "Anh ấy đeo nhẫn cưới, ở nhà có vợ và hai con. Khi ai hỏi “Anh có gia đình chưa?”, anh ấy trả lời rằng mình đang ở tình trạng này. (tính từ)",
+      "def": "Having a husband or a wife.",
+      "sit": "On a form about your family status, which word do you choose if you have a husband or a wife now?",
+      "vdef": "Đã có vợ hoặc có chồng, đang sống trong một cuộc hôn nhân.",
       "ex": "If you have a husband or wife, you are ___."
     },
     {
@@ -110,6 +143,9 @@
       "vi": "góa (vợ hoặc chồng đã mất)",
       "topic": "status",
       "q": "Chồng bà mất cách đây ba năm, từ đó bà sống một mình trong căn nhà cũ. Bà đang ở tình trạng này.",
+      "def": "Having a husband or wife who has died, and not having married again.",
+      "sit": "Which word describes an old man whose wife passed away last year, so now he cooks and lives on his own?",
+      "vdef": "Có vợ hoặc chồng đã mất và hiện chưa đi bước nữa.",
       "ex": "If your husband or wife dies, you are ___."
     },
     {
@@ -119,6 +155,9 @@
       "vi": "tuần trăng mật",
       "topic": "marriage",
       "q": "Ngay sau đám cưới, hai vợ chồng mới cưới xách va li đi Đà Lạt vài ngày, chỉ có hai người với nhau. Chuyến đi ấy chính là điều này.",
+      "def": "A holiday that two people take together just after their wedding.",
+      "sit": "What do you call the romantic trip a newly married couple takes, for example to a beach in Bali, right after the wedding party?",
+      "vdef": "Kỳ nghỉ riêng của đôi vợ chồng mới cưới, diễn ra ngay sau lễ cưới.",
       "ex": "They went on their ___ to Italy."
     },
     {
@@ -128,6 +167,9 @@
       "vi": "đám cưới",
       "topic": "marriage",
       "q": "Hai người yêu nhau quyết định về chung một nhà: họ mời họ hàng, bạn bè đến dự lễ, ăn tiệc và chụp ảnh chung. Buổi lễ và bữa tiệc ấy được gọi bằng cụm từ này. (có the ở đầu)",
+      "def": "The ceremony and the party at which two people get married.",
+      "sit": "Your cousin is getting married and sends you a red invitation card, so you buy new clothes and a gift. Which event are you going to? (Start your answer with \"the\".)",
+      "vdef": "Buổi lễ và tiệc mừng khi hai người chính thức trở thành vợ chồng.",
       "ex": "Harry and Sarah invited 100 people to ___."
     },
     {
@@ -137,6 +179,9 @@
       "vi": "chú rể",
       "topic": "marriage",
       "q": "Trong ngày cưới, người đàn ông mặc vest chỉnh tề, đứng chờ ở lễ đường rồi đeo nhẫn cho người mình cưới. Anh ấy là người này.",
+      "def": "A man on the day he gets married.",
+      "sit": "Who is the man in a wedding photo standing beside the woman in the white dress, holding her hand as her new husband?",
+      "vdef": "Người đàn ông đang làm lễ thành hôn trong ngày cưới của mình.",
       "ex": "Harry was the ___ in a grey suit."
     },
     {
@@ -146,6 +191,9 @@
       "vi": "cô dâu",
       "topic": "marriage",
       "q": "Trong ngày cưới, người phụ nữ mặc váy trắng, tay cầm bó hoa, khoác tay bố bước vào lễ đường. Cô ấy là người này.",
+      "def": "A woman on the day she gets married.",
+      "sit": "At a wedding party, who is the woman that every guest wants to take photos with because she is getting married today?",
+      "vdef": "Người phụ nữ đang làm lễ thành hôn trong ngày cưới của mình.",
       "ex": "Sarah was the ___ in a white dress."
     },
     {
@@ -155,6 +203,9 @@
       "vi": "ốm, bị bệnh",
       "topic": "death",
       "q": "Sáng nay em bé bị sốt, ho liên tục và không chịu ăn, mẹ phải xin cho bé nghỉ học để đi khám. Bé đang ở tình trạng này. (tính từ)",
+      "def": "Not feeling well because something is wrong with your body; sick.",
+      "sit": "Which word describes your grandfather when he has to stay in hospital for a week because of a heart problem?",
+      "vdef": "Cơ thể không khỏe vì mắc bệnh, cần nghỉ ngơi hoặc đi khám bác sĩ.",
       "ex": "Then Harry became ___."
     },
     {
@@ -164,6 +215,9 @@
       "vi": "chết, qua đời (nguyên mẫu)",
       "topic": "death",
       "q": "Nếu bạn quên cho con cá vàng ăn và không thay nước suốt mấy tuần, nó sẽ yếu dần rồi ngừng sống. Việc ngừng sống ấy chính là điều này. (động từ, dạng nguyên mẫu)",
+      "def": "To stop living.",
+      "sit": "What happens to every person and animal at the very end of their life? Which verb, in its base form, describes this?",
+      "vdef": "Ngừng sống, cuộc đời kết thúc (động từ ở dạng nguyên mẫu).",
       "ex": "Without water, plants ___."
     },
     {
@@ -173,6 +227,9 @@
       "vi": "đám tang",
       "topic": "death",
       "q": "Ông cụ hàng xóm vừa qua đời, mọi người mặc đồ tối màu đến thắp hương, chia buồn và tiễn ông ra nghĩa trang. Buổi lễ tiễn biệt ấy được gọi bằng cụm từ này. (có the ở đầu)",
+      "def": "The ceremony held after a person has passed away, before the body is buried or burned.",
+      "sit": "When your friend's grandmother passes away, which sad event do you go to so you can say a last goodbye and comfort her family? (Start your answer with \"the\".)",
+      "vdef": "Buổi lễ tiễn biệt người đã mất trước khi chôn cất hoặc hỏa táng.",
       "ex": "Many people in black came to ___."
     }
   ],

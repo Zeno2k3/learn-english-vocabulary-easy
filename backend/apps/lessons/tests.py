@@ -65,3 +65,33 @@ class InvalidDataTests(TestCase):
             self.assertIn('77-broken.json: "id" là 78 nhưng tên file bắt đầu bằng 77', errs)
         finally:
             shutil.rmtree(tmp)
+
+
+class CueValidationTests(TestCase):
+    def check(self, word):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            shutil.copytree(settings.DATA_DIR, tmp / "data")
+            base = {"w": "elope", "vi": "bỏ trốn để cưới", "t": "danh từ", "topic": "marriage", "ipa": "x", "ex": "On our ___."}
+            (tmp / "data" / "lessons" / "77-cue.json").write_text(
+                json.dumps({"id": 77, "title": "Cue", "words": [{**base, **word}]}, ensure_ascii=False), encoding="utf-8")
+            rep = load_site(data_dir=tmp / "data")[3]
+            mine = lambda xs: [m for m in xs if m.startswith("77-cue.json: ")]
+            return mine(rep["errors"]), mine(rep["warnings"])
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_new_cue_fields_replace_q(self):
+        errs, warns = self.check({"def": "To run away secretly to get married.", "sit": "What do two lovers do when their parents say no to the wedding?", "vdef": "Lén bỏ đi để cưới nhau."})
+        self.assertEqual(errs, [])
+        self.assertEqual(warns, [])
+
+    def test_no_cue_is_an_error_and_missing_forms_warn(self):
+        errs, _ = self.check({})
+        self.assertTrue(any("cần ít nhất một câu gợi ý" in e for e in errs), errs)
+        _, warns = self.check({"q": "Hai người lén bỏ nhà đi để cưới nhau?"})
+        self.assertTrue(any('chưa có câu gợi ý "def", "sit", "vdef"' in w for w in warns), warns)
+
+    def test_cue_containing_answer_warns(self):
+        _, warns = self.check({"def": "To Elope is to marry secretly.", "sit": "What do they do?", "vdef": "Lén cưới."})
+        self.assertTrue(any('"def" chứa luôn đáp án' in w for w in warns), warns)

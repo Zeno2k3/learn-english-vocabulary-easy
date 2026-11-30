@@ -60,6 +60,21 @@
         "anyOf": [
           {
             "required": [
+              "def"
+            ]
+          },
+          {
+            "required": [
+              "sit"
+            ]
+          },
+          {
+            "required": [
+              "vdef"
+            ]
+          },
+          {
+            "required": [
               "q"
             ]
           },
@@ -94,6 +109,18 @@
             "type": "string",
             "description": "Câu gợi ý tình huống bằng tiếng Việt."
           },
+          "def": {
+            "type": "string",
+            "description": "Định nghĩa tiếng Anh ngắn, kiểu từ điển cho người học. Không chứa chính từ đó."
+          },
+          "sit": {
+            "type": "string",
+            "description": "Câu hỏi tình huống bằng tiếng Anh, ví dụ: What do you call ...?"
+          },
+          "vdef": {
+            "type": "string",
+            "description": "Câu giải nghĩa bằng tiếng Việt (dài hơn \"vi\")."
+          },
           "img": {
             "type": "string",
             "description": "Ảnh dạng img/ten-anh.jpg, đặt trong data/images/<tên file bài>/."
@@ -106,7 +133,8 @@
             "type": "string",
             "description": "Câu ví dụ, chỗ trống viết ___ hoặc đánh dấu [[phần tô vàng]]."
           }
-        }
+        },
+        "description": "Cần ít nhất một câu gợi ý (def, sit, vdef, q) hoặc ảnh (img). Trò chơi bốc ngẫu nhiên một dạng mỗi lần; \"ex\" có ___ cũng được dùng làm dạng ngữ cảnh."
       }
     },
     "quiz": {

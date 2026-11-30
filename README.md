@@ -41,11 +41,26 @@ Mỗi từ trong `words`:
   "vi": "tuần trăng mật",
   "topic": "marriage",
   "q": "Ngay sau đám cưới, hai vợ chồng xách va li đi Đà Lạt vài ngày. Chuyến đi ấy chính là điều này.",
+  "def": "A holiday that two people take just after their wedding.",
+  "sit": "What do you call the trip a newly married couple takes together after the wedding?",
+  "vdef": "Kỳ nghỉ của hai vợ chồng ngay sau đám cưới.",
   "ex": "They went on their ___ to Italy."
 }
 ```
 
-- `w`, `vi`, `t`, `topic` là bắt buộc, và cần có `q` (câu gợi ý) hoặc `img` (ảnh).
+- `w`, `vi`, `t`, `topic` là bắt buộc, và cần ít nhất một câu gợi ý hoặc `img` (ảnh).
+- Câu gợi ý có nhiều dạng. Mỗi lần gặp một từ, trò chơi bốc ngẫu nhiên một dạng (không lặp lại dạng lần trước) để luyện nhớ từ chứ không nhớ mặt câu gợi ý. Người học bấm **ĐỔI GỢI Ý** (phím `5`) để xem dạng khác, nhưng mất điểm thưởng.
+
+  | Trường | Dạng | Ví dụ với *overcome* |
+  |---|---|---|
+  | `def` | Định nghĩa tiếng Anh | To successfully deal with a difficult situation. |
+  | `sit` | Tình huống tiếng Anh | What do you do when you face a difficult problem and get past it? |
+  | `ex` (có `___`) | Ngữ cảnh | She managed to ___ her fear of speaking in public. |
+  | `vdef` | Giải nghĩa tiếng Việt | Vượt qua được một khó khăn hoặc trở ngại. |
+  | `q` | Tình huống tiếng Việt | Bạn sợ nói trước đám đông nhưng cuối cùng vẫn lên thuyết trình được. Bạn đã làm gì với nỗi sợ? |
+  | `img` | Nhìn hình (kèm `h`) | |
+
+  Câu gợi ý không được chứa chính từ cần đoán; `import_lessons --check` cảnh báo nếu lộ đáp án hoặc thiếu `def`, `sit`, `vdef`.
 - `topic` dùng mã có sẵn trong `data/topics.json`. Nếu cần chủ đề mới, khai báo trong `topics` của bài.
 - Trong `quiz`, đáp án đúng luôn đặt **đầu tiên** trong `o`, trò chơi tự trộn.
 - Mở file bằng VS Code sẽ có gợi ý và kiểm tra trường nhờ `data/lesson.schema.json`.

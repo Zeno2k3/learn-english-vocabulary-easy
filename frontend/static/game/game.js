@@ -19,7 +19,42 @@ WORDS.forEach(it => { if(it.img){ const im = new Image(); im.src = it.img; } });
 const MAX_HEARTS = 3;
 const $ = id => document.getElementById(id);
 
-const S = {i:0, hearts:MAX_HEARTS, score:0, best:0, phase:"write", usedHint:false, firstShown:false, mode:"pen", typed:[]};
+const S = {i:0, hearts:MAX_HEARTS, score:0, best:0, phase:"write", usedHint:false, firstShown:false, mode:"pen", typed:[], cue:null, cueSeen:[]};
+
+/* ---------- câu gợi ý nhiều dạng: mỗi lần gặp lại một từ thì đổi dạng, để nhớ từ chứ không nhớ mặt câu gợi ý ---------- */
+const exPlain = s => String(s || "").replace(/\[\[(.+?)\]\]/g, "$1");
+const CUE_KINDS = [
+  {id:"img",  label:"NHÌN HÌNH",       has:it => !!it.img,                                   text:it => it.h ? "Gợi ý: " + it.h : ""},
+  {id:"def",  label:"ĐỊNH NGHĨA",      has:it => !!it.def,                                   text:it => it.def, en:true},
+  {id:"sit",  label:"TÌNH HUỐNG",      has:it => !!it.sit,                                   text:it => it.sit, en:true},
+  {id:"ctx",  label:"NGỮ CẢNH",        has:it => String(it.ex || "").includes("___"),        text:it => exPlain(it.ex), en:true},
+  {id:"vdef", label:"TIẾNG VIỆT",      has:it => !!it.vdef,                                  text:it => it.vdef},
+  {id:"q",    label:"TÌNH HUỐNG (VI)", has:it => !!it.q,                                     text:it => it.q},
+];
+const CUE_BY_ID = Object.fromEntries(CUE_KINDS.map(c => [c.id, c]));
+const cueKinds = it => CUE_KINDS.filter(c => c.has(it)).map(c => c.id);
+const CUE_KEY = KEY("cue");
+const cueWord = w => String(w).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "x";
+/* lịch sử dạng đã gặp của từng từ (chỉ lưu trên máy này): {từ: ["def","ctx",…]}, mới nhất ở cuối */
+function cueHist(){ try { const h = JSON.parse(localStorage.getItem(CUE_KEY) || "{}"); return h && typeof h === "object" && !Array.isArray(h) ? h : {}; } catch(e) { return {}; } }
+/* bỏ các dạng trong avoid nếu còn dạng khác; ưu tiên dạng ít gặp gần đây nhất, hoà thì bốc ngẫu nhiên */
+function pickCue(it, avoid){
+  const kinds = cueKinds(it);
+  if(!kinds.length) return null;
+  const all = cueHist(), k = cueWord(it.w), past = Array.isArray(all[k]) ? all[k].filter(x => kinds.includes(x)) : [];
+  let pool = kinds.filter(x => !avoid.includes(x));
+  if(!pool.length) pool = kinds.filter(x => x !== avoid[avoid.length - 1]);
+  if(!pool.length) pool = kinds;
+  /* không lặp lại đúng dạng lần gặp trước (nếu còn dạng khác) */
+  if(past.length){ const fresh = pool.filter(x => x !== past[past.length - 1]); if(fresh.length) pool = fresh; }
+  const count = x => past.filter(y => y === x).length;
+  const min = Math.min(...pool.map(count));
+  const best = pool.filter(x => count(x) === min);
+  const pick = best[Math.floor(Math.random() * best.length)];
+  all[k] = past.concat(pick).slice(-8);
+  try { localStorage.setItem(CUE_KEY, JSON.stringify(all)); } catch(e) {}
+  return pick;
+}
 const MODE_KEY = KEY("mode");
 try { S.best = parseInt(localStorage.getItem(KEY("best"))||"0",10)||0; } catch(e) {}
 
@@ -61,7 +96,7 @@ function unpackStrokes(a){
 function saveRun(){
   if(S.hearts <= 0 || !$("overlay").hidden){ sessPut("run", null); return; }
   sessPut("run", {v:1, list:LIST.map(it => it.w), i:S.i, hearts:S.hearts, score:S.score, review:!!S.review,
-    phase:S.phase, mode:S.mode, usedHint:!!S.usedHint, firstShown:!!S.firstShown, ipaShown:!!S.ipaShown,
+    phase:S.phase, mode:S.mode, usedHint:!!S.usedHint, firstShown:!!S.firstShown, ipaShown:!!S.ipaShown, cue:S.cue, cueSeen:S.cueSeen,
     typed:S.mode === "type" ? S.typed : [], strokes:S.mode === "pen" ? packStrokes() : []});
 }
 function restoreRun(remote){
@@ -76,6 +111,9 @@ function restoreRun(remote){
   LIST = list; S.review = !!r.review;
   S.i = r.i; S.hearts = r.hearts; S.score = parseInt(r.score, 10) || 0;
   S.usedHint = !!r.usedHint; S.firstShown = !!r.firstShown; S.ipaShown = !!r.ipaShown;
+  const kinds = cueKinds(LIST[S.i]);
+  S.cue = kinds.includes(r.cue) ? r.cue : null;
+  S.cueSeen = Array.isArray(r.cueSeen) ? r.cueSeen.filter(x => kinds.includes(x)) : [];
   $("track").style.setProperty("--n", LIST.length);
   $("revBar").hidden = !S.review;
   if(S.review) $("revTxt").textContent = `ĐANG ÔN ${LIST.length} TỪ HAY SAI`;
@@ -154,16 +192,39 @@ function renderWord(){
   const it = LIST[S.i];
   const letters = it.w.replace(/[ -]/g,"").length;
   $("stage").textContent = `${S.review ? "ÔN TỪ SAI" : "STAGE"} ${pad2(S.i+1)}/${pad2(LIST.length)}`;
-  $("card").classList.toggle("hasimg", !!it.img);
-  $("pic").hidden = !it.img;
-  if(it.img) $("pic").innerHTML = `<img src="${escapeHtml(it.img)}" alt="Hình món đồ cần đoán" draggable="false">`;
-  $("meaning").textContent = it.img ? (it.h ? "Gợi ý: " + it.h : "") : (it.q || it.vi);
+  renderCue();
   renderTag();
   $("hintIpa").hidden = !it.ipa;
   $("hintIpa").classList.remove("on"); $("hintIpa").textContent = "PHIÊN ÂM";
   $("example").textContent = "";
   $("hintFirst").classList.remove("on");
   renderSlots("write");
+}
+
+/* hiện câu gợi ý theo dạng S.cue; chưa có (từ mới) thì bốc dạng mới */
+function renderCue(){
+  const it = LIST[S.i], kinds = cueKinds(it);
+  if(!kinds.includes(S.cue)){ S.cue = pickCue(it, []); S.cueSeen = S.cue ? [S.cue] : []; }
+  if(S.cue && !S.cueSeen.includes(S.cue)) S.cueSeen.push(S.cue);
+  const c = CUE_BY_ID[S.cue], img = S.cue === "img";
+  $("card").classList.toggle("hasimg", img);
+  $("pic").hidden = !img;
+  $("pic").innerHTML = img ? `<img src="${escapeHtml(it.img)}" alt="Hình món đồ cần đoán" draggable="false">` : "";
+  const txt = c ? c.text(it) : it.vi;
+  $("meaning").innerHTML = (c && kinds.length > 1 ? `<span class="cuek">${c.label}</span>` : "") +
+    (txt ? `<span class="cuet"${c && c.en ? ' lang="en"' : ""}>${escapeHtml(txt)}</span>` : "");
+  $("meaning").classList.toggle("long", String(txt || "").length > 90);
+  $("hintCue").hidden = kinds.length < 2;
+}
+/* đổi sang dạng gợi ý khác chưa xem ở từ này; tính là dùng gợi ý */
+function switchCue(){
+  const it = LIST[S.i];
+  if(S.phase !== "write" || cueKinds(it).length < 2) return;
+  S.cue = pickCue(it, S.cueSeen);
+  S.usedHint = true;
+  renderCue();
+  saveRun();
+  setStatus("Đã đổi dạng gợi ý (không còn điểm thưởng cho từ này).");
 }
 
 function setStatus(msg, kind){
@@ -323,7 +384,7 @@ document.addEventListener("keydown", e => {
   const k = e.key;
   const isLetter = /^[a-zA-Z'\-]$/.test(k);
   const isOther = k.length===1 && /\p{L}/u.test(k) && !isLetter;
-  if(!isLetter && !isOther && !["Backspace","Enter"," ","1","2","3","4"].includes(k)) return;
+  if(!isLetter && !isOther && !["Backspace","Enter"," ","1","2","3","4","5"].includes(k)) return;
   e.preventDefault();
   const ae = document.activeElement;
   if(ae && ae !== document.body && ae.blur) ae.blur();
@@ -332,6 +393,7 @@ document.addEventListener("keydown", e => {
   if(k==="2"){ say(false); return; }
   if(k==="3"){ say(true); return; }
   if(k==="4"){ $("hintFirst").click(); return; }
+  if(k==="5"){ switchCue(); return; }
   if(S.phase!=="write") return;
   if(isOther){ setStatus("Có vẻ bộ gõ tiếng Việt đang bật. Chuyển sang E (tiếng Anh) rồi gõ lại nhé.", "err"); return; }
   if(k==="Backspace") S.typed.pop();
@@ -347,6 +409,7 @@ function nextWordReset(){
   S.usedHint = false;
   S.firstShown = false;
   S.ipaShown = false;
+  S.cue = null; S.cueSeen = [];
   S.typed = [];
   clearCanvas();
   renderWord();
@@ -399,6 +462,7 @@ $("hintIpa").onclick = () => {
   renderTag();
   saveRun();
 };
+$("hintCue").onclick = switchCue;
 $("hintFirst").onclick = () => {
   if(S.phase!=="write") return;
   S.firstShown = true; S.usedHint = true;

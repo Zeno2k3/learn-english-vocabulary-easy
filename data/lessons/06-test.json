@@ -31,6 +31,9 @@
             "vi": "khỏe; tốt",
             "topic": "health_state",
             "q": "Khi ai đó hỏi thăm tình hình sức khỏe và bạn muốn đáp lại một cách tích cực nhất, bạn sẽ dùng từ gì?",
+            "def": "In good health and not suffering from any disease.",
+            "sit": "Your teacher phones because you were absent last week, but now you are completely healthy again. Which word do you use in your answer: I'm very ... now, thank you?",
+            "vdef": "Có sức khỏe tốt, cơ thể khỏe mạnh và không đau ốm gì.",
             "ex": "I'm very ___, thanks."
         },
         {
@@ -40,6 +43,9 @@
             "vi": "ổn, khỏe",
             "topic": "health_state",
             "q": "Tính từ ngắn gọn, phổ biến nhất dùng để đáp lại lời chào hỏi thăm sức khỏe thường ngày?",
+            "def": "Okay or in an acceptable condition; a short, normal reply when someone asks how you are.",
+            "sit": "A neighbour says How are you? as you pass in the street, and you just want to give a quick, ordinary answer. Which short word do you use?",
+            "vdef": "Ở trạng thái ổn, không có vấn đề gì; thường dùng để đáp lại lời hỏi thăm một cách ngắn gọn.",
             "ex": "I'm ___, thanks."
         },
         {
@@ -49,6 +55,9 @@
             "vi": "cảm thấy không khỏe, cảm thấy ốm",
             "topic": "health_state",
             "q": "Cụm động từ diễn tả cảm giác trong người khó chịu, báo hiệu cơ thể sắp đổ bệnh và cần đi khám?",
+            "def": "To notice that your body is not healthy and that you may be getting a disease.",
+            "sit": "You ate some old fish at lunch and now your body is weak and uncomfortable. What two-word phrase do you use to describe how you are?",
+            "vdef": "Nhận thấy trong người khó chịu, có dấu hiệu như sắp bị bệnh.",
             "ex": "I ___ and I think I need to see a doctor."
         },
         {
@@ -58,6 +67,9 @@
             "vi": "cảm thấy rất khỏe",
             "topic": "health_state",
             "q": "Cụm từ diễn tả trạng thái tràn đầy năng lượng, thường đi kèm với 'don't' khi bạn thấy mệt trong người?",
+            "def": "To be in excellent health and full of energy.",
+            "sit": "After a long night's sleep and a good breakfast, your body is full of energy and nothing hurts. What three-word phrase describes how you are?",
+            "vdef": "Thấy cơ thể vô cùng khỏe khoắn, dễ chịu và tràn đầy năng lượng.",
             "ex": "I don't ___ today."
         },
         {
@@ -67,6 +79,9 @@
             "vi": "ốm; buồn nôn",
             "topic": "health_state",
             "q": "Tính từ diễn tả trạng thái suy nhược thể chất, hoặc cảm giác cồn cào ở dạ dày như sắp trào ngược thức ăn?",
+            "def": "Describes a person who is not healthy, or who feels that food may come up from the stomach.",
+            "sit": "You are on a small boat in big waves and your stomach feels terrible. Which adjective describes how you feel?",
+            "vdef": "Ở trong tình trạng bị bệnh, hoặc có cảm giác cồn cào như muốn nôn.",
             "ex": "I think I'm going to be ___."
         },
         {
@@ -76,6 +91,9 @@
             "vi": "nôn, ói",
             "topic": "symptoms",
             "q": "Phản xạ mạnh của dạ dày đẩy ngược thức ăn ra ngoài qua đường miệng khi bị ngộ độc hoặc say xe?",
+            "def": "To bring food from your stomach up and out through your mouth.",
+            "sit": "A child drinks too much milk on a long car trip and suddenly the food comes back out of his mouth. What verb describes what he does?",
+            "vdef": "Đẩy thức ăn trong dạ dày ngược ra ngoài qua đường miệng.",
             "ex": "I feel ill and I think I'm going to ___."
         },
         {
@@ -85,6 +103,9 @@
             "vi": "bác sĩ",
             "topic": "care",
             "q": "Người có chuyên môn y khoa mà bạn tìm đến đầu tiên để chẩn đoán bệnh và kê đơn thuốc?",
+            "def": "A person whose job is to examine people who are not healthy and give them medicine.",
+            "sit": "A man falls down in the street and is badly hurt. Who do you shout for when you ask the crowd for medical help?",
+            "vdef": "Người được đào tạo về y khoa, làm nghề khám và chữa bệnh cho mọi người.",
             "ex": "Can you get me a ___, please?"
         },
         {
@@ -94,6 +115,9 @@
             "vi": "cơn đau nhức",
             "topic": "symptoms",
             "q": "Từ chỉ cảm giác khó chịu âm ỉ, kéo dài ở một vùng cơ thể, thường đứng sau tên các bộ phận (như lưng, bụng)?",
+            "def": "A pain that continues for a long time but is not very strong.",
+            "sit": "After playing football for three hours, your legs hurt in a dull way all evening. What word names this kind of pain?",
+            "vdef": "Cảm giác đau âm ỉ, kéo dài ở một phần của cơ thể.",
             "ex": "I've got a dull ___ in my lower back."
         },
         {
@@ -103,6 +127,9 @@
             "vi": "chứng đau đầu",
             "topic": "symptoms",
             "q": "Triệu chứng khó chịu ở vùng thái dương hoặc trán, thường gặp khi bạn làm việc quá sức hoặc thiếu ngủ?",
+            "def": "A pain you feel above your eyes or at the sides of your skull.",
+            "sit": "You stood next to very loud music at a party, and now the top of your skull hurts. What do you say you have got?",
+            "vdef": "Cảm giác đau nhức ở trán, thái dương hoặc khắp vùng đầu.",
             "ex": "I've got a ___."
         },
         {
@@ -112,6 +139,9 @@
             "vi": "chứng đau răng",
             "topic": "symptoms",
             "q": "Triệu chứng ê buốt, nhức nhối trong khoang miệng khiến bạn khó nhai nuốt và phải đi nha khoa?",
+            "def": "A pain in or around one of the hard white parts in your mouth that you use for biting.",
+            "sit": "You ate too many sweets last month and now one side of your mouth hurts every time you chew. What kind of pain do you have?",
+            "vdef": "Cơn đau nhức ở răng hoặc lợi, khiến việc ăn uống trở nên khó khăn.",
             "ex": "I've got ___; I need to go to the dentist."
         },
         {
@@ -121,6 +151,9 @@
             "vi": "nha sĩ",
             "topic": "care",
             "q": "Chuyên gia y tế chuyên kiểm tra, trám, nhổ và chăm sóc các vấn đề về răng miệng?",
+            "def": "A person whose job is to look after and treat people's teeth.",
+            "sit": "You broke a front tooth while playing basketball. Who do you go and see to fix it?",
+            "vdef": "Bác sĩ chuyên khám và chữa các bệnh về răng miệng.",
             "ex": "I need to go to the ___."
         },
         {
@@ -130,6 +163,9 @@
             "vi": "đồ uống nóng",
             "topic": "care",
             "q": "Thứ chất lỏng ấm áp (như trà gừng, sữa ấm) thường dùng trước khi đi ngủ để làm dịu cổ họng?",
+            "def": "A warm liquid, such as tea, coffee or cocoa, that you have from a cup.",
+            "sit": "It is a snowy winter morning and you come inside freezing. What do you want to have in a cup to warm up?",
+            "vdef": "Thức uống còn ấm như trà, cà phê hay ca cao.",
             "ex": "I'm going to bed with a ___"
         },
         {
@@ -139,6 +175,9 @@
             "vi": "bệnh cảm lạnh",
             "topic": "symptoms",
             "q": "Bệnh truyền nhiễm nhẹ phổ biến nhất khi giao mùa, gây nghẹt mũi, rát họng và ho nhẹ?",
+            "def": "A common, mild disease that gives you a blocked nose, a sore throat and a cough.",
+            "sit": "Your friend got wet in the rain yesterday, and today she has a runny nose and keeps coughing. What common illness has she probably caught?",
+            "vdef": "Bệnh nhẹ do vi-rút gây ra, làm người bệnh sổ mũi, đau họng và ho.",
             "ex": "I've got a ___."
         },
         {
@@ -148,6 +187,9 @@
             "vi": "bệnh dị ứng phấn hoa",
             "topic": "symptoms",
             "q": "Phản ứng mẫn cảm của cơ thể với các hạt li ti từ hoa cỏ vào mùa xuân hè, gây chảy nước mắt và ngứa mũi?",
+            "def": "An allergy to pollen from grass and flowers that makes your eyes water and your nose itch.",
+            "sit": "Every time your friend walks through a park in spring, her eyes become red and watery and her nose runs, but she is not really sick. What condition does she have?",
+            "vdef": "Tình trạng dị ứng với phấn hoa hoặc cỏ, gây hắt hơi, chảy nước mũi và ngứa mắt.",
             "ex": "I get ___ every summer, from flowers and grass."
         },
         {
@@ -157,6 +199,9 @@
             "vi": "hắt hơi; cái hắt hơi",
             "topic": "symptoms",
             "q": "Phản xạ tống luồng khí đột ngột và mạnh qua đường mũi miệng khi niêm mạc mũi bị kích ứng?",
+            "def": "To suddenly blow air out through your nose and mouth in a noisy way, for example because of dust.",
+            "sit": "Someone puts pepper near your nose and suddenly you go Achoo! What do you do?",
+            "vdef": "Đột ngột đẩy mạnh hơi ra từ mũi và miệng thành tiếng, thường do bụi hoặc bị cảm.",
             "ex": "I ___ all day."
         },
         {
@@ -166,6 +211,9 @@
             "vi": "bệnh hen suyễn",
             "topic": "diseases",
             "q": "Một tình trạng mãn tính làm đường dẫn khí bị thu hẹp, gây khò khè và buộc người bệnh phải dùng ống hít?",
+            "def": "A long-term illness that makes it hard to breathe because the tubes to the lungs become narrow.",
+            "sit": "Cold air and dust make your uncle cough and fight for breath at night, and doctors say he has had this condition since he was a child. What is it?",
+            "vdef": "Bệnh lâu năm ở phổi khiến đường thở bị hẹp lại, làm người bệnh khó thở và thở khò khè.",
             "ex": "My little brother has ___; sometimes he can't breathe."
         },
         {
@@ -175,6 +223,9 @@
             "vi": "muỗi",
             "topic": "diseases",
             "q": "Loài côn trùng nhỏ có cánh, thường vo ve vào ban đêm, đốt gây ngứa và là trung gian truyền bệnh nguy hiểm?",
+            "def": "A small flying insect that bites people and animals and drinks their blood.",
+            "sit": "You go camping by a lake in the evening, and tiny insects keep landing on your arms and leaving red bumps. What are they?",
+            "vdef": "Loài côn trùng nhỏ có cánh, chuyên đốt và hút máu người và động vật.",
             "ex": "A ___ can transmit diseases."
         },
         {
@@ -184,6 +235,9 @@
             "vi": "bệnh sốt rét",
             "topic": "diseases",
             "q": "Căn bệnh nhiệt đới nguy hiểm gây sốt cao, rét run từng cơn do ký sinh trùng từ côn trùng hút máu truyền sang?",
+            "def": "A serious disease in hot countries that you can get from an insect bite and that causes fever and shaking.",
+            "sit": "Before travelling to a jungle area, a tourist takes special tablets to avoid a dangerous illness passed on by insect bites. What illness is it?",
+            "vdef": "Bệnh truyền nhiễm do ký sinh trùng mà muỗi mang đến, gây sốt cao xen kẽ những cơn ớn lạnh run người.",
             "ex": "In some countries, mosquitoes can give people ___."
         },
         {
@@ -193,6 +247,9 @@
             "vi": "bệnh tả",
             "topic": "diseases",
             "q": "Dịch bệnh đường tiêu hóa cấp tính gây tiêu chảy mất nước nghiêm trọng, lây lan qua nguồn nước mất vệ sinh?",
+            "def": "A serious disease of the stomach and intestines, caught from dirty water, that causes very bad diarrhoea.",
+            "sit": "After a big flood, a village has no clean water and many people get very bad diarrhoea and lose too much water from their bodies. What dangerous disease is spreading?",
+            "vdef": "Bệnh nhiễm trùng đường ruột rất nguy hiểm, lây qua nước bẩn và làm người bệnh tiêu chảy, mất nước nặng.",
             "ex": "The drinking water was bad, and many children had ___."
         },
         {
@@ -202,6 +259,9 @@
             "vi": "bệnh ung thư",
             "topic": "diseases",
             "q": "Căn bệnh hiểm nghèo xảy ra khi các tế bào bất thường phân chia mất kiểm soát và phá hủy mô cơ thể?",
+            "def": "A serious disease in which cells in the body grow in an uncontrolled way.",
+            "sit": "Doctors tell people to protect their skin from strong sunlight to avoid a serious disease that can begin with a strange dark spot. What disease is it?",
+            "vdef": "Căn bệnh nguy hiểm khi các tế bào trong cơ thể phát triển bất thường và lan rộng không kiểm soát được.",
             "ex": "Every year ___ kills many people who smoke."
         },
         {
@@ -211,6 +271,9 @@
             "vi": "hút thuốc",
             "topic": "diseases",
             "q": "Đây là một từ tiếng Anh chỉ hành động thường được thực hiện khi hút thuốc lá, làm tăng nguy cơ mắc các bệnh hô hấp nghiêm trọng?",
+            "def": "To breathe in from a lit cigarette and then blow it out again.",
+            "sit": "In a restaurant there is a sign with a picture of a cigarette crossed out. Which activity is not allowed here?",
+            "vdef": "Hít khói thuốc lá vào phổi rồi thở ra.",
             "ex": "People who ___ may increase their risk of cancer."
         },
         {
@@ -220,6 +283,9 @@
             "vi": "bệnh viện",
             "topic": "care",
             "q": "Nơi tập trung đội ngũ y bác sĩ và trang thiết bị hiện đại để phẫu thuật, cấp cứu và điều trị nội trú?",
+            "def": "A large building where people who are hurt or not healthy are treated by doctors and nurses and can stay.",
+            "sit": "An ambulance picks up a man after a car accident. Where does it take him?",
+            "vdef": "Nơi có bác sĩ, y tá để cấp cứu, chữa bệnh và chăm sóc người bệnh ở lại điều trị.",
             "ex": "My father went to ___ when he had a heart attack."
         },
         {
@@ -229,6 +295,9 @@
             "vi": "cơn đau tim, nhồi máu cơ tim",
             "topic": "diseases",
             "q": "Biến cố y tế khẩn cấp xảy ra khi dòng máu nuôi cơ quan bơm máu chính của cơ thể bị chặn đứng đột ngột?",
+            "def": "A sudden, serious medical problem when blood cannot reach the organ that pumps blood, causing strong chest pain.",
+            "sit": "An old man suddenly feels a terrible pain in his chest and left arm and falls to the floor. What medical emergency is he probably having?",
+            "vdef": "Tình trạng nguy hiểm xảy ra đột ngột khi máu không đến được tim, gây đau ngực dữ dội.",
             "ex": "My father had a ___."
         },
         {
@@ -238,6 +307,9 @@
             "vi": "chế độ ăn uống lành mạnh",
             "topic": "care",
             "q": "Thói quen nạp thực phẩm cân bằng giữa rau xanh, đạm và tinh bột để giữ vóc dáng và phòng ngừa bệnh tật?",
+            "def": "The food you eat regularly when it is balanced, with lots of fruit and vegetables and not much sugar or fat.",
+            "sit": "A nutrition expert tells you to eat more fruit, vegetables and fish and less fast food every day. What is she asking you to follow?",
+            "vdef": "Cách ăn uống hợp lý, đủ chất, nhiều rau quả và ít đồ ngọt, đồ béo.",
             "ex": "Do you have a ___?"
         },
         {
@@ -247,6 +319,9 @@
             "vi": "sự tập thể dục; tập thể dục",
             "topic": "care",
             "q": "Các hoạt động vận động thể chất như chạy bộ, bơi lội giúp tăng cường cơ bắp và sức bền?",
+            "def": "Physical activity, such as running or swimming, that you do to make your body strong.",
+            "sit": "Your doctor says you sit at your desk too much and should move your body for 30 minutes every day. What does she want you to do more?",
+            "vdef": "Vận động cơ thể như chạy, bơi hay tập gym để có thân hình khỏe mạnh, dẻo dai.",
             "ex": "Do you ___?"
         },
         {
@@ -256,6 +331,9 @@
             "vi": "cảm thấy căng thẳng",
             "topic": "health_state",
             "q": "Trạng thái tinh thần mệt mỏi, bức bối khi phải đối mặt với quá nhiều áp lực công việc hoặc học tập?",
+            "def": "To be worried and nervous because you have too many problems or too much to do.",
+            "sit": "You have three exams next week and you cannot sleep because your mind keeps worrying. What two-word phrase describes how you are?",
+            "vdef": "Thấy đầu óc nặng nề, lo âu và bồn chồn vì có quá nhiều áp lực.",
             "ex": "I ___ when I have too much work."
         },
         {
@@ -265,6 +343,9 @@
             "vi": "thư giãn",
             "topic": "care",
             "q": "Hành động thả lỏng tâm trí và cơ thể (như nghe nhạc, đọc sách) sau những giờ làm việc mệt mỏi?",
+            "def": "To rest and become calm, so that your body and mind are not tense.",
+            "sit": "On Sunday you lie on the beach, close your eyes and listen to the waves. What are you doing?",
+            "vdef": "Nghỉ ngơi, để cơ thể và đầu óc được thoải mái, bớt mệt mỏi.",
             "ex": "You need to ___ more."
         },
         {
@@ -274,6 +355,9 @@
             "vi": "tốt cho bạn, có lợi cho sức khỏe",
             "topic": "care",
             "q": "Cụm từ nhận xét một thói quen hay món ăn nào đó mang lại tác động tích cực cho thể chất?",
+            "def": "Having a positive effect on your body or your mind.",
+            "sit": "Your mother wants you to eat your vegetables and says they will make you strong. What three-word phrase does she use about them?",
+            "vdef": "Có tác dụng tích cực, giúp cơ thể và tinh thần bạn khỏe mạnh hơn.",
             "ex": "Swimming and cycling are ___"
         },
         {
@@ -283,6 +367,9 @@
             "vi": "sức khỏe",
             "topic": "health_state",
             "q": "Đây là một từ tiếng Anh chỉ tình trạng khỏe mạnh của cơ thể và tinh thần, điều mà mọi người cần duy trì trong cuộc sống?",
+            "def": "The condition of your body and mind, especially whether you are free from disease.",
+            "sit": "People often say this is more important than money, and you only understand its value when you lose it. What is it?",
+            "vdef": "Tình trạng thể chất và tinh thần của một người, tốt hay xấu.",
             "ex": "Regular exercise is good for your ___."
         },
         {
@@ -292,6 +379,9 @@
             "vi": "bệnh tật, tình trạng ốm đau",
             "topic": "diseases",
             "q": "Đây là một từ tiếng Anh chỉ tình trạng cơ thể không khỏe mạnh, có thể khiến một người phải nghỉ ngơi hoặc đến bệnh viện điều trị?",
+            "def": "A disease, or a period of time when your body is not working as it should.",
+            "sit": "Tom missed two weeks of school because he was not healthy and had to stay in bed. Which noun names the condition he had?",
+            "vdef": "Trạng thái cơ thể mắc bệnh, không khỏe mạnh trong một khoảng thời gian.",
             "ex": "Stress can sometimes cause ___."
         }
     ],

@@ -17,6 +17,9 @@
       "vi": "giáo viên",
       "topic": "chu-de-moi",
       "q": "Sáng nào đến lớp, người này cũng đứng trên bục giảng và hướng dẫn cả lớp làm bài.",
+      "def": "A person whose job is to help people learn at a school.",
+      "sit": "Who stands at the front of the classroom and explains the lesson?",
+      "vdef": "Người làm nghề dạy học ở trường.",
       "ex": "My ___ is very kind."
     },
     {
@@ -26,6 +29,9 @@
       "vi": "học sinh, sinh viên",
       "topic": "chu-de-moi",
       "q": "Mỗi ngày người này đeo cặp đến trường, ngồi nghe giảng và làm bài tập về nhà.",
+      "def": "A person who is learning at a school, college or university.",
+      "sit": "Who sits in class, listens to the lessons and does homework?",
+      "vdef": "Người đang đi học ở trường phổ thông hoặc đại học.",
       "ex": "She is a ___ at Hanoi University."
     }
   ],

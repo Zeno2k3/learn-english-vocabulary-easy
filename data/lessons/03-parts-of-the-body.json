@@ -11,6 +11,9 @@
       "vi": "tóc",
       "topic": "head",
       "q": "Mỗi tháng bạn ra tiệm cắt bớt cho gọn, về nhà lại gội và sấy khô. Thứ mọc dày trên đầu ấy chính là thứ này.",
+      "def": "The many thin threads that grow on your head.",
+      "sit": "What do you comb every morning to look neat, and what can turn grey when you get old?",
+      "vdef": "Những sợi mảnh mọc dày trên da đầu của con người.",
       "ex": "My ___ is very long. I must cut it soon."
     },
     {
@@ -20,6 +23,9 @@
       "vi": "miệng",
       "topic": "head",
       "q": "Lúc ăn, bạn đưa thìa cơm vào đây để nhai; lúc nói chuyện, lời nói cũng phát ra từ đây. Bộ phận ấy trên mặt chính là bộ phận này.",
+      "def": "The opening in your face that you use to eat, speak and breathe.",
+      "sit": "When you yawn because you are tired, which part of your face opens wide?",
+      "vdef": "Bộ phận trên khuôn mặt dùng để ăn, uống và nói chuyện.",
       "ex": "Open your ___ and say “ah”."
     },
     {
@@ -29,6 +35,9 @@
       "vi": "môi",
       "topic": "head",
       "q": "Trước khi đi tiệc, cô ấy tô son đỏ lên phần mềm ở phía trên hoặc phía dưới miệng. Một trong hai phần ấy chính là bộ phận này. (số ít)",
+      "def": "One of the two soft edges at the top and bottom of your mouth.",
+      "sit": "In cold, dry weather, which soft part around your mouth can get dry and crack? (only one)",
+      "vdef": "Một trong hai phần mềm bao quanh miệng, ở phía trên và phía dưới.",
       "ex": "He has a small cut on his bottom ___."
     },
     {
@@ -38,6 +47,9 @@
       "vi": "tai",
       "topic": "head",
       "q": "Khi nghe điện thoại, bạn áp máy vào một bên đầu để nghe người kia nói. Bộ phận giúp bạn nghe ấy chính là bộ phận này. (số ít, chỉ một bên)",
+      "def": "One of the two parts on the sides of your head that you use to listen to sounds.",
+      "sit": "When the music is too loud, you cover these with your hands. What is one of them called?",
+      "vdef": "Một trong hai bộ phận ở hai bên đầu, giúp chúng ta nghe được âm thanh.",
       "ex": "He put the phone to his ___."
     },
     {
@@ -47,6 +59,9 @@
       "vi": "cổ",
       "topic": "head",
       "q": "Trời lạnh, mẹ quấn chiếc khăn len quanh phần nối giữa đầu và vai cho bạn. Phần cơ thể ấy chính là bộ phận này.",
+      "def": "The part of the body that joins your head to your shoulders.",
+      "sit": "Which part of your body, just under your chin, gets stiff when you look down at your phone for too long?",
+      "vdef": "Phần cơ thể nối giữa đầu và hai vai.",
       "ex": "She wears a scarf around her ___."
     },
     {
@@ -56,6 +71,9 @@
       "vi": "mắt",
       "topic": "head",
       "q": "Khi đọc sách hay xem tivi, bạn dùng bộ phận này để nhìn; buồn ngủ thì nó cứ díp lại. (số ít, chỉ một bên)",
+      "def": "One of the two parts of your face that you use to see.",
+      "sit": "When you cut onions, tears come out of this part of your face. What is one of them called?",
+      "vdef": "Một trong hai bộ phận trên khuôn mặt giúp chúng ta nhìn thấy mọi thứ.",
       "ex": "Close one ___ and look at the board."
     },
     {
@@ -65,6 +83,9 @@
       "vi": "mũi",
       "topic": "head",
       "q": "Đi ngang tiệm bánh mì, bạn hít một hơi và ngửi thấy mùi thơm phức. Bộ phận ở giữa khuôn mặt giúp bạn ngửi mùi ấy chính là bộ phận này.",
+      "def": "The part in the middle of your face that you use to smell and breathe.",
+      "sit": "When you have a cold, which part of your face goes red and needs a tissue all the time?",
+      "vdef": "Bộ phận nhô ra ở giữa khuôn mặt, dùng để ngửi và thở.",
       "ex": "He smelled the flowers with his ___."
     },
     {
@@ -74,6 +95,9 @@
       "vi": "răng (số ít, một cái răng)",
       "topic": "head",
       "q": "Cậu bé 6 tuổi lắc lắc một chiếc nhỏ, cứng, màu trắng trong miệng, rồi nó rụng ra. Một chiếc như vậy chính là thứ này. (số ít, chỉ một chiếc)",
+      "def": "One of the hard, white things in your mouth that you use to bite and chew food.",
+      "sit": "Which hard, white thing in your mouth might the dentist pull out when it hurts a lot? (only one)",
+      "vdef": "Một chiếc nhỏ, cứng, màu trắng mọc trong miệng, dùng để cắn và nhai thức ăn.",
       "ex": "The baby has got her first ___."
     },
     {
@@ -83,6 +107,9 @@
       "vi": "răng (số nhiều, nhiều cái răng)",
       "topic": "head",
       "q": "Mỗi sáng và tối, bạn cầm bàn chải và kem để chải sạch cả hàm trắng trong miệng. Cả hàm ấy chính là những thứ này. (số nhiều)",
+      "def": "The rows of hard, white things in your mouth that you use to bite and chew food.",
+      "sit": "When you smile widely for a photo, which white things in your mouth can everyone see? (more than one)",
+      "vdef": "Những chiếc nhỏ, cứng, màu trắng mọc thành hàng trong miệng, giúp ta cắn và nhai thức ăn.",
       "ex": "Brush your ___ twice a day."
     },
     {
@@ -92,6 +119,9 @@
       "vi": "cánh tay",
       "topic": "limbs",
       "q": "Muốn lấy hộp bánh trên nóc tủ, bạn duỗi thẳng phần dài từ vai xuống đến bàn tay để với lên. Phần ấy chính là bộ phận này.",
+      "def": "The long part of your body between your shoulder and your hand.",
+      "sit": "When you get a vaccine, the nurse usually puts the needle into the top of this part, just below your shoulder. What is it?",
+      "vdef": "Phần dài của cơ thể nối từ vai xuống đến bàn tay.",
       "ex": "He broke his ___ playing football."
     },
     {
@@ -101,6 +131,9 @@
       "vi": "chân (cả phần từ hông xuống)",
       "topic": "limbs",
       "q": "Sau buổi chạy bộ 5 km, phần dài từ hông xuống đến bàn chân của bạn mỏi nhừ. Phần ấy chính là bộ phận này.",
+      "def": "One of the two long parts of your body that you stand and walk on, from your hip down to your foot.",
+      "sit": "When you sit on a chair, you can cross one of these over the other. What is one of them called?",
+      "vdef": "Một trong hai phần dài của cơ thể, từ hông xuống đến bàn chân, giúp ta đứng và đi lại.",
       "ex": "I have a pain in my ___."
     },
     {
@@ -110,6 +143,9 @@
       "vi": "vai",
       "topic": "limbs",
       "q": "Bạn đeo ba lô đi học, quai ba lô đè lên phần nằm giữa cổ và cánh tay. Phần ấy chính là bộ phận này.",
+      "def": "The part of your body between your neck and the top of your arm.",
+      "sit": "Which part of your body do you lift up quickly to show that you don't know or don't care?",
+      "vdef": "Phần cơ thể nằm giữa cổ và cánh tay, nơi ta hay đeo túi hoặc quai ba lô.",
       "ex": "She carries her bag on her ___."
     },
     {
@@ -119,6 +155,9 @@
       "vi": "ngón tay cái",
       "topic": "limbs",
       "q": "Ăn món ngon, bạn giơ ngón ngắn và to nhất, đứng tách riêng với bốn ngón kia, để khen “tuyệt!”. Ngón ấy chính là ngón này.",
+      "def": "The short, thick finger on the side of your hand, apart from the other four.",
+      "sit": "Which short, thick finger do you use most when you type messages on your phone?",
+      "vdef": "Ngón ngắn và to nhất trên bàn tay, nằm tách riêng với bốn ngón còn lại.",
       "ex": "You have four fingers and one ___ on each hand."
     },
     {
@@ -128,6 +167,9 @@
       "vi": "móng (tay, chân)",
       "topic": "limbs",
       "q": "Cuối tuần cô ấy ra tiệm làm đẹp để cắt tỉa và sơn màu lớp cứng ở đầu mỗi ngón tay. Lớp ấy chính là thứ này.",
+      "def": "The hard, thin layer at the end of each finger and toe.",
+      "sit": "What hard part at the end of your finger do you cut with small scissors when it gets too long?",
+      "vdef": "Lớp cứng, mỏng mọc ở đầu mỗi ngón tay và ngón chân.",
       "ex": "She painted each ___ red."
     },
     {
@@ -137,6 +179,9 @@
       "vi": "bàn tay",
       "topic": "limbs",
       "q": "Trước khi ăn cơm, mẹ nhắc bạn rửa bằng xà phòng phần có năm ngón ở cuối cánh tay. Phần ấy chính là bộ phận này.",
+      "def": "The part at the end of your arm that has four fingers and a thumb.",
+      "sit": "What do you shake with someone when you meet them for the first time?",
+      "vdef": "Phần ở cuối cánh tay, gồm lòng bàn tay và năm ngón, dùng để cầm nắm đồ vật.",
       "ex": "Put up your ___ if you know the answer."
     },
     {
@@ -146,6 +191,9 @@
       "vi": "ngón tay",
       "topic": "limbs",
       "q": "Trong lễ cầu hôn, chàng trai đeo nhẫn vào một trong những phần dài, nhỏ trên bàn tay cô gái. Một phần như vậy chính là bộ phận này.",
+      "def": "One of the four long, thin parts at the end of your hand, not counting the thumb.",
+      "sit": "Which part of your hand do you use to point at something or to touch your phone screen? (only one)",
+      "vdef": "Một trong những phần dài và nhỏ ở đầu bàn tay, chẳng hạn như ngón trỏ hay ngón út.",
       "ex": "She wears a ring on her ___."
     },
     {
@@ -155,6 +203,9 @@
       "vi": "đầu gối",
       "topic": "limbs",
       "q": "Bạn chạy vội, vấp ngã và bị trầy ở khớp giữa chân, chỗ chân gập lại khi bạn ngồi xuống. Chỗ ấy chính là bộ phận này.",
+      "def": "The joint in the middle of your leg where it bends.",
+      "sit": "When a man asks a woman to marry him, he often goes down on one of these. What is it?",
+      "vdef": "Khớp ở giữa chân, chỗ chân gập lại khi ta ngồi xuống hoặc quỳ.",
       "ex": "He fell and hurt his ___."
     },
     {
@@ -164,6 +215,9 @@
       "vi": "ngón chân",
       "topic": "limbs",
       "q": "Đi chân trần trong nhà, bạn lỡ đá vào chân bàn và đau điếng ở một trong năm phần nhỏ ở đầu bàn chân. Phần ấy chính là bộ phận này.",
+      "def": "One of the five small parts at the end of your foot.",
+      "sit": "When you try to reach something on a high shelf, you stand on the tips of these. What is one of them called?",
+      "vdef": "Một trong năm phần nhỏ ở đầu bàn chân.",
       "ex": "These shoes are too small. They hurt my big ___."
     },
     {
@@ -173,6 +227,9 @@
       "vi": "bàn chân (số ít, một bàn chân)",
       "topic": "limbs",
       "q": "Bạn xỏ thử giày mới nhưng giày hơi chật, phần ở cuối chân bên trái bị đau khi bước đi. Một bên như vậy chính là bộ phận này. (số ít, chỉ một bên)",
+      "def": "The part at the bottom of your leg that you stand and walk on (only one).",
+      "sit": "Which part of your body do you put into a sock before you put on a shoe? (only one)",
+      "vdef": "Phần ở cuối một bên chân, chạm xuống đất khi ta đứng hoặc đi.",
       "ex": "He kicked the ball with his left ___."
     },
     {
@@ -182,6 +239,9 @@
       "vi": "bàn chân (số nhiều, hai bàn chân)",
       "topic": "limbs",
       "q": "Sau một ngày đi bộ tham quan, cả hai phần ở cuối chân của bạn đều mỏi rã rời, tối về bạn ngâm chúng vào nước ấm. Cả hai phần ấy chính là những bộ phận này. (số nhiều)",
+      "def": "The two parts at the bottom of your legs that you stand and walk on.",
+      "sit": "At the beach, you take off your shoes and walk on the warm sand with these. What are they? (both)",
+      "vdef": "Cả hai phần ở cuối hai chân, chạm xuống đất khi ta đứng hoặc đi.",
       "ex": "I walked all day and now my ___ hurt."
     },
     {
@@ -191,6 +251,9 @@
       "vi": "ngực",
       "topic": "torso",
       "q": "Khi khám bệnh, bác sĩ đặt ống nghe lên phần phía trước thân người, giữa cổ và bụng, để nghe tim và phổi. Phần ấy chính là bộ phận này.",
+      "def": "The front part of your body between your neck and your stomach.",
+      "sit": "When a footballer stops a high ball with the front of his body, just under his neck, which part does he use?",
+      "vdef": "Phần phía trước của thân người, nằm giữa cổ và bụng.",
       "ex": "Put your hand on your ___ and feel your heart."
     },
     {
@@ -200,6 +263,9 @@
       "vi": "lưng",
       "topic": "torso",
       "q": "Ngồi máy tính cả ngày, phần phía sau thân người từ cổ xuống hông của bạn đau mỏi, phải nhờ người khác đấm bóp vì tự mình không với tới. Phần ấy chính là bộ phận này.",
+      "def": "The part of your body behind you, from your neck down to your hips.",
+      "sit": "Which part of your body, behind you, is hard to wash by yourself, so you need a brush with a long handle?",
+      "vdef": "Phần phía sau của thân người, từ cổ xuống đến hông.",
       "ex": "I sleep on my ___, not on my stomach."
     },
     {
@@ -209,6 +275,9 @@
       "vi": "mạn sườn (hai bên thân)",
       "topic": "torso",
       "q": "Khi ngủ, bạn hay nằm nghiêng, đè lên một bên thân người, ngay bên dưới cánh tay. Phần ấy chính là bộ phận này.",
+      "def": "The left or right part of your body, between your arm and your hip.",
+      "sit": "When you run too fast after lunch, you can get a sharp pain on the left or right of your body, just under your ribs. Where is the pain?",
+      "vdef": "Phần bên trái hoặc bên phải của thân người, nằm ngay dưới cánh tay.",
       "ex": "He has a pain in his left ___, just under his arm."
     },
     {
@@ -218,6 +287,9 @@
       "vi": "eo",
       "topic": "torso",
       "q": "Mặc quần xong, bạn thắt dây lưng quanh phần hẹp nhất ở giữa thân người. Phần ấy chính là bộ phận này.",
+      "def": "The narrow middle part of your body, just above your hips.",
+      "sit": "When you play with a hula hoop, which narrow middle part of your body do you move to keep it turning?",
+      "vdef": "Phần hẹp nhất ở giữa thân người, nằm ngay trên hông.",
       "ex": "These trousers are too big around my ___."
     },
     {
@@ -227,6 +299,9 @@
       "vi": "hông",
       "topic": "torso",
       "q": "Người mẹ bế con bằng cách đặt bé ngồi lên phần nhô ra ở một bên thân người, ngay dưới eo. Phần ấy chính là bộ phận này.",
+      "def": "One of the two parts on each side of your body, below your waist, where your legs join your body.",
+      "sit": "When you dance, which part of your body just below your waist do you move from left to right?",
+      "vdef": "Phần nhô ra ở hai bên thân người, bên dưới eo, nơi chân nối với cơ thể.",
       "ex": "My grandmother fell and broke her ___."
     },
     {
@@ -236,6 +311,9 @@
       "vi": "bụng",
       "topic": "torso",
       "q": "Ăn liền ba bát phở, phần phía trước thân người bên dưới ngực của bạn căng cứng và hơi đau. Phần ấy chính là bộ phận này.",
+      "def": "The front part of your body below your chest, where the food you eat goes.",
+      "sit": "When you are very hungry, which part of your body makes a loud noise?",
+      "vdef": "Phần phía trước cơ thể bên dưới ngực, nơi chứa thức ăn sau khi ta ăn.",
       "ex": "I ate too much and now my ___ hurts."
     },
     {
@@ -245,6 +323,9 @@
       "vi": "da",
       "topic": "torso",
       "q": "Đi biển cả ngày mà không bôi kem chống nắng, lớp mỏng bao phủ bên ngoài cơ thể của bạn bị cháy đỏ và rát. Lớp ấy chính là thứ này.",
+      "def": "The thin outer layer that covers the whole body of a person or animal.",
+      "sit": "In winter, the thin outer layer of your body often gets very dry, so you put cream on it. What is it?",
+      "vdef": "Lớp mỏng bao bọc toàn bộ bên ngoài cơ thể người và động vật.",
       "ex": "We have ___ covering our bodies."
     },
     {
@@ -254,6 +335,9 @@
       "vi": "tim, trái tim",
       "topic": "inside",
       "q": "Chạy một mạch lên năm tầng cầu thang, bạn đặt tay lên ngực và thấy thứ bên trong đập thình thịch để bơm máu đi khắp người. Bộ phận ấy chính là bộ phận này.",
+      "def": "The organ in your chest that pumps blood around your body.",
+      "sit": "What do people draw as a red shape on Valentine's Day cards, and what beats fast inside your chest when you are nervous?",
+      "vdef": "Bộ phận nằm trong lồng ngực, co bóp liên tục để đưa máu đi khắp cơ thể.",
       "ex": "Your ___ beats faster when you run."
     },
     {
@@ -263,6 +347,9 @@
       "vi": "não, bộ não",
       "topic": "inside",
       "q": "Khi bạn giải một bài toán khó hay cố nhớ lại một từ mới, thứ bên trong đầu phải làm việc rất nhiều. Bộ phận ấy chính là bộ phận này.",
+      "def": "The organ inside your head that you use to think, learn and remember.",
+      "sit": "Which organ inside your head controls your whole body and sends messages to your arms and legs?",
+      "vdef": "Bộ phận nằm trong đầu, giúp ta suy nghĩ, ghi nhớ và điều khiển cơ thể.",
       "ex": "You think with your ___."
     },
     {
@@ -272,6 +359,9 @@
       "vi": "máu",
       "topic": "inside",
       "q": "Gọt hoa quả không cẩn thận, bạn bị đứt tay, chất lỏng màu đỏ chảy ra và mẹ vội dán băng cá nhân cho bạn. Chất lỏng ấy chính là thứ này.",
+      "def": "The red liquid that your heart sends around your body.",
+      "sit": "What red liquid can healthy people give at a hospital to help sick people?",
+      "vdef": "Chất lỏng màu đỏ chảy khắp cơ thể, mang oxy và chất dinh dưỡng đi nuôi các bộ phận.",
       "ex": "Your heart pumps ___ around your body."
     }
   ],

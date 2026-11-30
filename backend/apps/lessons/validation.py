@@ -19,6 +19,9 @@ EX_REQUIRED = {
     "fill": ["parts"], "sentence": ["items"], "free": [],
 }
 # Cờ của biểu thức JavaScript (dùng ở trình duyệt) đổi sang cờ Python để kiểm tra cú pháp.
+# Các trường câu gợi ý dạng chữ; trò chơi bốc ngẫu nhiên một dạng mỗi lần (ex có ___ cũng là một dạng: ngữ cảnh).
+CUE_FIELDS = ("def", "sit", "vdef", "q")
+NEW_CUES = ("def", "sit", "vdef")
 JS_FLAGS = {"i": re.IGNORECASE, "m": re.MULTILINE, "s": re.DOTALL, "u": 0, "g": 0, "y": 0, "d": 0}
 
 
@@ -120,8 +123,8 @@ def check_lesson(l, name, base, rep, data_dir):
         for k in ("w", "vi", "t", "topic"):
             if not text(w.get(k)):
                 err(at + ': thiếu "' + k + '"')
-        if not text(w.get("q")) and not text(w.get("img")):
-            err(at + ': cần "q" (câu gợi ý) hoặc "img" (ảnh)')
+        if not any(text(w.get(c)) for c in CUE_FIELDS) and not text(w.get("img")):
+            err(at + ': cần ít nhất một câu gợi ý ("def", "sit", "vdef" hoặc "q") hoặc ảnh "img"')
         if not text(w.get("w")):
             continue
         if not WORD_RE.match(w["w"]):
@@ -134,6 +137,13 @@ def check_lesson(l, name, base, rep, data_dir):
             rep["warnings"].append(name + ": " + at + ' chưa có phiên âm "ipa"')
         if not text(w.get("ex")):
             rep["warnings"].append(name + ": " + at + ' chưa có câu ví dụ "ex"')
+        missing = [c for c in NEW_CUES if not text(w.get(c))]
+        if missing:
+            rep["warnings"].append(name + ": " + at + " chưa có câu gợi ý " + ", ".join('"' + c + '"' for c in missing))
+        leak = re.compile(r"(?<![A-Za-z])" + re.escape(w["w"]) + r"(?![A-Za-z])", re.IGNORECASE)
+        for c in CUE_FIELDS:
+            if text(w.get(c)) and leak.search(w[c]):
+                rep["warnings"].append(name + ": " + at + ' câu gợi ý "' + c + '" chứa luôn đáp án')
 
     for i, q in enumerate(arr(l.get("quiz"))):
         q = obj(q)

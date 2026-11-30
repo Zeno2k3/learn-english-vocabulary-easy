@@ -184,7 +184,8 @@ def sample():
             if e["type"] not in ex or n < ex[e["type"]]["len"]:
                 ex[e["type"]] = {"file": f, "len": n, "item": e}
         words = [w for w in (d.get("words") if isinstance(d.get("words"), list) else []) if is_obj(w)]
-        take("word", f, next((w for w in words if w.get("w") and w.get("ipa") and w.get("q") and w.get("ex")), None))
+        take("word", f, next((w for w in words if w.get("w") and w.get("ipa") and w.get("q") and w.get("def") and w.get("ex")), None)
+             or next((w for w in words if w.get("w") and w.get("ipa") and w.get("q") and w.get("ex")), None))
         take("imgWord", f, next((w for w in words if w.get("w") and w.get("img") and w.get("ex")), None))
         take("quiz", f, next((q for q in (d.get("quiz") if isinstance(d.get("quiz"), list) else []) if is_obj(q) and q.get("q") and q.get("why")), None))
         take("lint", f, next((r for r in (d.get("lint") if isinstance(d.get("lint"), list) else []) if is_obj(r) and r.get("pattern")), None))

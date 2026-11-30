@@ -10,6 +10,9 @@
       "t": "danh từ",
       "vi": "mũ",
       "topic": "accessories",
+      "def": "A piece of clothing that you wear on your head, often to keep off the rain, the cold or strong light.",
+      "sit": "What do you take off your head when you go into a house or a church?",
+      "vdef": "Đồ đội trên đầu để che nắng, che mưa hoặc giữ ấm.",
       "img": "img/hat.jpg",
       "ex": "It's sunny. Wear a ___ to protect your head."
     },
@@ -19,6 +22,9 @@
       "t": "danh từ",
       "vi": "áo khoác (dài, dày)",
       "topic": "tops",
+      "def": "A long, warm piece of clothing with sleeves that you wear over your other clothes when you go outside.",
+      "sit": "At a restaurant in winter, what long, heavy thing do you take off and hang on the back of your chair?",
+      "vdef": "Loại áo dài và dày, mặc ngoài cùng để giữ ấm khi trời lạnh.",
       "img": "img/coat.jpg",
       "h": "loại dài và dày, mặc khi trời lạnh",
       "ex": "It's very cold outside, so put on your warm ___."
@@ -29,6 +35,9 @@
       "t": "danh từ",
       "vi": "áo khoác ngắn",
       "topic": "tops",
+      "def": "A short, light piece of clothing with sleeves that you wear over a shirt or top and that usually reaches your waist.",
+      "sit": "On a cool spring evening, what short, light thing with a zip do you put on over your top before you ride your motorbike?",
+      "vdef": "Loại áo mặc ngoài, ngắn và nhẹ, thường chỉ dài tới eo.",
       "img": "img/jacket.jpg",
       "h": "loại ngắn, chỉ dài đến thắt lưng",
       "ex": "He wore a light ___ over his T-shirt."
@@ -39,6 +48,9 @@
       "t": "danh từ",
       "vi": "khăn quàng cổ",
       "topic": "accessories",
+      "def": "A long piece of cloth that you wear around your neck to keep warm.",
+      "sit": "What long, soft piece of cloth might you give a friend as a winter gift so that their neck stays warm?",
+      "vdef": "Mảnh vải dài quấn quanh cổ để giữ ấm.",
       "img": "img/scarf.jpg",
       "ex": "She wrapped a woolly ___ around her neck."
     },
@@ -48,6 +60,9 @@
       "t": "danh từ số nhiều",
       "vi": "găng tay",
       "topic": "accessories",
+      "def": "Things that you wear on your hands to keep them warm or safe, with a separate part for each finger.",
+      "sit": "What do doctors or people washing dishes put on their hands to keep them clean and safe?",
+      "vdef": "Đồ đeo vào bàn tay, có chỗ riêng cho từng ngón, để giữ ấm hoặc bảo vệ tay.",
       "img": "img/gloves.jpg",
       "ex": "My hands are cold. Where are my ___?"
     },
@@ -57,6 +72,9 @@
       "t": "danh từ (số ít)",
       "vi": "giày (một chiếc)",
       "topic": "shoes",
+      "def": "One of a pair of things that you wear on your feet, usually made of leather and with a hard bottom.",
+      "sit": "Your dog has taken one of the things you wear on your feet and hidden it in the garden. What do you call just one of that pair?",
+      "vdef": "Một chiếc trong đôi đồ mang ở chân, có đế cứng, dùng khi đi lại.",
       "img": "img/shoe.jpg",
       "h": "số ít, một chiếc; giày thường, không phải giày thể thao hay bốt",
       "ex": "This ___ is too small for my foot."
@@ -67,6 +85,9 @@
       "t": "danh từ",
       "vi": "chân váy",
       "topic": "bottoms",
+      "def": "A piece of clothing for women and girls that hangs down from the waist and covers part of the legs.",
+      "sit": "What does a schoolgirl often wear from her waist down with a white blouse, instead of trousers?",
+      "vdef": "Đồ mặc từ eo trở xuống của phụ nữ, buông xuống che chân và không chia thành hai ống.",
       "img": "img/skirt.jpg",
       "ex": "She is wearing a short red ___."
     },
@@ -76,6 +97,9 @@
       "t": "danh từ số nhiều",
       "vi": "giày thể thao",
       "topic": "shoes",
+      "def": "Soft, comfortable shoes that people wear for sports or in their free time.",
+      "sit": "What do you put on your feet before a game of football or badminton at the sports centre?",
+      "vdef": "Giày đế mềm, êm chân, dùng khi chơi thể thao hoặc đi lại thoải mái hằng ngày.",
       "img": "img/trainers.jpg",
       "h": "cách gọi của người Anh",
       "ex": "I wear my ___ when I go running."
@@ -86,6 +110,9 @@
       "t": "danh từ",
       "vi": "cà vạt",
       "topic": "accessories",
+      "def": "A long, narrow piece of cloth that a man wears around his neck under the collar of a shirt, with a knot at the front.",
+      "sit": "What do you call the long, narrow piece of cloth that a man wears at his neck with his shirt on his wedding day?",
+      "vdef": "Dải vải dài, hẹp, thắt nút ở cổ áo sơ mi, thường dùng khi ăn mặc lịch sự.",
       "img": "img/tie.jpg",
       "ex": "He wore a white shirt and a blue ___ to work."
     },
@@ -95,6 +122,9 @@
       "t": "danh từ",
       "vi": "áo len (cách nói 1)",
       "topic": "tops",
+      "def": "A warm piece of clothing with long sleeves, often made of wool, that you pull over your head; this word is common in both American and British English.",
+      "sit": "You are in a clothes shop in New York in winter. What word do you use to ask for a warm, long-sleeved wool top that you pull over your head?",
+      "vdef": "Áo dệt bằng len, dài tay, chui qua đầu để giữ ấm; cách gọi này phổ biến ở cả Anh và Mỹ.",
       "img": "img/sweater.jpg",
       "h": "cách nói 1, người Mỹ hay dùng",
       "ex": "It's chilly, so I'm wearing a warm wool ___."
@@ -105,6 +135,9 @@
       "t": "danh từ",
       "vi": "áo len (cách nói 2, của người Anh)",
       "topic": "tops",
+      "def": "The British English word for a warm piece of clothing with long sleeves, often made of wool, that you pull over your head.",
+      "sit": "You are in a clothes shop in London in winter. What British word do people there use for a warm, long-sleeved wool top that you pull over your head?",
+      "vdef": "Cách người Anh gọi chiếc áo len dài tay, chui đầu, mặc cho ấm vào mùa đông.",
       "img": "img/jumper.jpg",
       "h": "cách nói 2, người Anh hay dùng",
       "ex": "Grandma knitted me a new ___ for winter."
@@ -115,6 +148,9 @@
       "t": "danh từ số nhiều",
       "vi": "bốt, giày cao cổ",
       "topic": "shoes",
+      "def": "Strong shoes that cover your whole foot and also part of your leg.",
+      "sit": "What strong things that come up above your ankles do people wear on their feet to walk in snow or on a farm?",
+      "vdef": "Giày cao cổ, che kín bàn chân và một phần cẳng chân.",
       "img": "img/boots.jpg",
       "ex": "Put on your ___. It's raining and the ground is wet."
     },
@@ -124,6 +160,9 @@
       "t": "danh từ",
       "vi": "bộ com-lê",
       "topic": "outfits",
+      "def": "A jacket and trousers, or a jacket and skirt, made from the same cloth and worn together for work or special events.",
+      "sit": "At a wedding, what does the groom usually wear: a matching jacket and trousers of the same colour and cloth?",
+      "vdef": "Bộ trang phục gồm áo vest và quần may cùng loại vải, cùng màu, mặc khi đi làm hoặc dự sự kiện trang trọng.",
       "img": "img/suit.jpg",
       "h": "cả bộ: áo vest và quần cùng màu",
       "ex": "He wore a dark ___ to the job interview."
@@ -134,6 +173,9 @@
       "t": "danh từ số nhiều",
       "vi": "tất, vớ",
       "topic": "shoes",
+      "def": "Soft pieces of clothing that you wear on your feet, inside your shoes.",
+      "sit": "Your feet are cold in bed at night. What soft things do you pull onto your feet to keep them warm?",
+      "vdef": "Đồ bằng vải mềm mang vào bàn chân, bên trong giày.",
       "img": "img/socks.jpg",
       "ex": "I always wear ___ with my shoes."
     },
@@ -143,6 +185,9 @@
       "t": "danh từ",
       "vi": "áo phông, áo thun",
       "topic": "tops",
+      "def": "A simple top made of soft cotton, with short sleeves and no collar or buttons.",
+      "sit": "After a concert, what cheap cotton top with short sleeves and a picture of the band on it might you buy?",
+      "vdef": "Áo cotton mềm, cộc tay, cổ tròn, không có cúc, mặc hằng ngày.",
       "img": "img/t-shirt.jpg",
       "ex": "In summer I usually wear a ___ and shorts."
     },
@@ -152,6 +197,9 @@
       "t": "danh từ",
       "vi": "đồng hồ đeo tay",
       "topic": "accessories",
+      "def": "A small clock that you wear on your wrist.",
+      "sit": "For your birthday, your dad gives you a small clock with a strap that you wear on your wrist. What is it?",
+      "vdef": "Chiếc đồng hồ nhỏ có dây, đeo ở cổ tay để xem giờ.",
       "img": "img/watch.jpg",
       "ex": "Look at your ___. What time is it?"
     },
@@ -161,6 +209,9 @@
       "t": "danh từ",
       "vi": "áo sơ mi",
       "topic": "tops",
+      "def": "A piece of clothing for the top part of the body, with a collar, sleeves and buttons down the front.",
+      "sit": "What top with a collar and buttons down the front do boys wear with their school uniform or men wear to the office?",
+      "vdef": "Áo có cổ bẻ và hàng cúc phía trước, thường mặc đi học hoặc đi làm.",
       "img": "img/shirt.jpg",
       "h": "có cổ và hàng cúc",
       "ex": "He ironed his white ___ before the meeting."
@@ -171,6 +222,9 @@
       "t": "danh từ",
       "vi": "váy liền, đầm",
       "topic": "outfits",
+      "def": "A piece of clothing for a woman or girl that covers the top of the body and hangs down over the legs, all in one piece.",
+      "sit": "On her wedding day, what long white one-piece thing does the bride wear?",
+      "vdef": "Trang phục của phụ nữ gồm cả phần áo và phần váy liền thành một mảnh.",
       "img": "img/dress.jpg",
       "ex": "She wore a beautiful long ___ to the party."
     },
@@ -180,6 +234,9 @@
       "t": "danh từ",
       "vi": "nhẫn",
       "topic": "accessories",
+      "def": "A small round piece of metal, often gold or silver, that you wear on your finger.",
+      "sit": "When a couple get married, what small round thing do they put on each other's finger?",
+      "vdef": "Vòng nhỏ bằng vàng, bạc hoặc kim loại khác, đeo ở ngón tay.",
       "img": "img/ring.jpg",
       "ex": "He gave her a diamond ___."
     },
@@ -189,6 +246,9 @@
       "t": "danh từ",
       "vi": "thắt lưng",
       "topic": "accessories",
+      "def": "A long, narrow piece of leather or cloth that you wear around your waist to keep your trousers up.",
+      "sit": "What long strip of leather with a metal buckle do you take off your waist at airport security?",
+      "vdef": "Dây bằng da hoặc vải quấn quanh eo, giữ cho quần không bị tụt.",
       "img": "img/belt.jpg",
       "ex": "These trousers are too big. I need a ___."
     },
@@ -198,6 +258,9 @@
       "t": "danh từ",
       "vi": "túi, cặp",
       "topic": "bags",
+      "def": "A container made of cloth, paper, leather or plastic, with an opening at the top, used for carrying things.",
+      "sit": "At the supermarket, what does the cashier put your food in so that you can take it home?",
+      "vdef": "Đồ đựng bằng vải, da, giấy hoặc nhựa, có miệng mở, dùng để đựng và mang đồ đi.",
       "img": "img/bag.jpg",
       "h": "từ chung chỉ cái túi",
       "ex": "Put your books in your ___."
@@ -208,6 +271,9 @@
       "t": "danh từ",
       "vi": "va li",
       "topic": "bags",
+      "def": "A large box with a handle, often with wheels, that you put your clothes in when you travel.",
+      "sit": "At the airport, what big thing with wheels do you collect from the moving belt after your flight?",
+      "vdef": "Hộp lớn có tay cầm, thường có bánh xe, dùng để đựng quần áo khi đi xa.",
       "img": "img/suitcase.jpg",
       "ex": "Pack your clothes in the ___. We leave for the airport tomorrow."
     },
@@ -217,6 +283,9 @@
       "t": "danh từ",
       "vi": "túi xách tay",
       "topic": "bags",
+      "def": "A small container that a woman carries with her to hold things like her money, keys and phone.",
+      "sit": "Your mum is looking for her phone and keys. Where does she look first: in the small thing she carries over her shoulder every day?",
+      "vdef": "Chiếc túi nhỏ phụ nữ mang theo người để đựng ví, chìa khóa và điện thoại.",
       "img": "img/handbag.jpg",
       "h": "túi có quai xách của phụ nữ",
       "ex": "She keeps her purse and keys in her ___."
@@ -227,6 +296,9 @@
       "t": "danh từ",
       "vi": "ô, dù",
       "topic": "accessories",
+      "def": "A thing that you hold over your head to keep off the rain, made of cloth on a frame that you can open and close.",
+      "sit": "On a very hot day at the beach, what big folding thing can you open above you to make some shade?",
+      "vdef": "Vật có cán cầm và tấm vải căng trên khung, xòe ra để che mưa, che nắng.",
       "img": "img/umbrella.jpg",
       "ex": "Take an ___. It's going to rain."
     },
@@ -236,6 +308,9 @@
       "t": "danh từ số nhiều (luôn số nhiều)",
       "vi": "quần dài",
       "topic": "bottoms",
+      "def": "A piece of clothing that covers your body from the waist to the feet, with a separate part for each leg, often worn for work or school.",
+      "sit": "What long clothes with two legs, often black or grey, do boys wear as part of their school uniform?",
+      "vdef": "Quần dài che từ eo tới mắt cá chân, có hai ống, thường mặc đi học hoặc đi làm.",
       "img": "img/trousers.jpg",
       "h": "quần dài nói chung, không phải loại vải bò",
       "ex": "He wears grey ___ to the office."
@@ -246,6 +321,9 @@
       "t": "danh từ số nhiều (luôn số nhiều)",
       "vi": "quần bò, quần jean",
       "topic": "bottoms",
+      "def": "Trousers made of strong blue cotton cloth called denim.",
+      "sit": "What strong blue cotton clothes with two long legs do cowboys and many students wear every day?",
+      "vdef": "Quần dài may bằng vải bò dày, thường màu xanh, mặc thoải mái hằng ngày.",
       "img": "img/jeans.jpg",
       "h": "loại vải bò màu xanh",
       "ex": "I'm wearing blue ___ and a T-shirt."
@@ -256,6 +334,9 @@
       "t": "danh từ số nhiều (luôn số nhiều)",
       "vi": "quần soóc, quần đùi",
       "topic": "bottoms",
+      "def": "Trousers that stop above or at the knees.",
+      "sit": "What do you wear on your legs when you play football or go to the beach, so that your knees are not covered?",
+      "vdef": "Quần có ống chỉ dài tới trên hoặc ngang đầu gối.",
       "img": "img/shorts.jpg",
       "ex": "It's hot today, so I'm wearing ___."
     },
@@ -265,6 +346,9 @@
       "t": "danh từ số nhiều (luôn số nhiều)",
       "vi": "quần tất",
       "topic": "bottoms",
+      "def": "A thin, close-fitting piece of clothing that covers a woman's legs and feet, from the waist down.",
+      "sit": "What thin, stretchy clothes that cover the legs and feet do ballet dancers wear on stage?",
+      "vdef": "Loại quần mỏng, ôm sát, che kín từ eo xuống tới bàn chân, thường dành cho phụ nữ.",
       "img": "img/tights.jpg",
       "ex": "She wore black ___ under her skirt."
     },
@@ -274,6 +358,9 @@
       "t": "danh từ số nhiều (luôn số nhiều)",
       "vi": "kính (mắt)",
       "topic": "accessories",
+      "def": "Two clear lenses in a frame that you wear in front of your eyes to help you see better.",
+      "sit": "The doctor says you cannot see the board at school clearly. What does he tell you to wear in front of your eyes?",
+      "vdef": "Đồ đeo trước mắt gồm hai tròng trong suốt gắn vào gọng, giúp nhìn rõ hơn.",
       "img": "img/glasses.jpg",
       "h": "tròng kính trong suốt",
       "ex": "I can't read without my ___."
@@ -284,6 +371,9 @@
       "t": "danh từ số nhiều (luôn số nhiều)",
       "vi": "kính râm",
       "topic": "accessories",
+      "def": "Dark lenses in a frame that you wear to protect your eyes from bright light.",
+      "sit": "At the beach in summer, what dark things do you put in front of your eyes so that the bright light does not hurt them?",
+      "vdef": "Kính có tròng tối màu, đeo để bảo vệ mắt khỏi ánh nắng chói.",
       "img": "img/sunglasses.jpg",
       "h": "tròng kính tối màu",
       "ex": "It's very bright today. Wear your ___."
@@ -294,6 +384,9 @@
       "t": "danh từ số nhiều (luôn số nhiều)",
       "vi": "bộ đồ ngủ",
       "topic": "outfits",
+      "def": "A loose jacket and trousers that you wear in bed.",
+      "sit": "When you stay at a friend's house for the night, what soft, loose top and trousers do you pack to sleep in?",
+      "vdef": "Bộ quần áo rộng, mềm, mặc khi đi ngủ.",
       "img": "img/pyjamas.jpg",
       "ex": "I put on my ___ and went to bed."
     },
@@ -304,6 +397,9 @@
       "vi": "quần áo (nói chung)",
       "topic": "outfits",
       "q": "Cuối tuần, mẹ gom hết áo sơ mi, quần dài, váy và tất bẩn của cả nhà bỏ vào máy giặt. Tất cả những thứ mặc trên người ấy, gọi chung bằng một từ, chính là từ này. (danh từ, luôn số nhiều)",
+      "def": "The things that you wear on your body, such as shirts, trousers, dresses and coats.",
+      "sit": "Before a trip, you open your wardrobe and choose what to wear for each day. What do you call all the things you put on your body, in general?",
+      "vdef": "Tên gọi chung cho tất cả những thứ người ta mặc trên người như áo, quần, váy.",
       "ex": "I need to wash my dirty ___ this weekend."
     },
     {
@@ -313,6 +409,9 @@
       "vi": "mặc, đeo, đội, đi (đang có trên người)",
       "topic": "dressverbs",
       "q": "Sáng nay trời nắng, bạn mặc áo phông, đeo kính râm và đồng hồ rồi ra phố. Khi nói quần áo, kính, đồng hồ đang ở trên người bạn, ta dùng động từ này. (không dùng cho túi, ô hay va li)",
+      "def": "To have clothes, shoes, glasses or jewellery on your body.",
+      "sit": "Your friend asks about the uniform at your new school. Which one-word verb do you use to say that students have a white shirt and blue trousers on their bodies every day?",
+      "vdef": "Có quần áo, giày, kính hay trang sức ở trên người mình, chứ không phải cầm trong tay.",
       "ex": "Do you ___ glasses when you read?"
     },
     {
@@ -322,6 +421,9 @@
       "vi": "mang, xách, cầm theo",
       "topic": "dressverbs",
       "q": "Ra sân bay, bạn kéo va li, tay cầm chiếc ô, vai đeo túi xách. Khi nói bạn cầm hay xách đồ theo người như vậy, ta dùng động từ này.",
+      "def": "To hold something in your hands or arms, or on your back, and take it with you.",
+      "sit": "Your little sister is too tired to walk. Which verb do you use to say that you hold her in your arms and take her home?",
+      "vdef": "Cầm, ôm hoặc đeo một vật trên người rồi đưa nó đi theo mình.",
       "ex": "Can you help me ___ this heavy suitcase?"
     },
     {
@@ -331,6 +433,9 @@
       "vi": "đang mặc, đang đeo (= wear; có thể bỏ got)",
       "topic": "dressverbs",
       "q": "Cô giáo chỉ vào bức tranh và hỏi: “Bạn nhỏ đang mặc gì?”. Bạn trả lời bằng cụm này, nghĩa giống hệt wear, và tên món đồ chen vào giữa cụm. (3 từ, có got)",
+      "def": "To be wearing a piece of clothing at this moment; the name of the clothes goes in the middle of the phrase.",
+      "sit": "You describe a photo of your friend in a red jacket and white trainers. Which three-word British phrase, with the clothes in the middle, means the same as is wearing?",
+      "vdef": "Cách nói khác của wear ở hiện tại: đang mặc hoặc đeo một món đồ, và tên món đồ được đặt ở giữa cụm.",
       "ex": "She [[has got]] a blue coat [[on]]. (= She is wearing a blue coat.)"
     },
     {
@@ -340,6 +445,9 @@
       "vi": "mặc quần áo vào",
       "topic": "dressverbs",
       "q": "Sáng dậy, đánh răng rửa mặt xong, bạn mặc áo, quần, tất vào người để chuẩn bị đi học. Việc mặc quần áo chỉnh tề ấy chính là cụm này.",
+      "def": "To put all your clothes on your body, for example after you wake up in the morning.",
+      "sit": "After swimming, you dry yourself and change back into all your normal clothes in the changing room. What two-word phrase describes this action?",
+      "vdef": "Mặc hết quần áo vào người cho chỉnh tề, ví dụ sau khi ngủ dậy hoặc tắm xong.",
       "ex": "I get up, have a shower and ___."
     },
     {
@@ -349,6 +457,9 @@
       "vi": "mặc vào, đeo vào, xỏ vào (một món đồ)",
       "topic": "dressverbs",
       "q": "Trời bỗng trở lạnh, bạn lấy chiếc áo khoác và tròng vào người trước khi ra ngoài. Hành động mặc một món đồ vào người ấy chính là cụm này. (lúc mặc vào, không phải đang mặc)",
+      "def": "To start wearing one piece of clothing, a pair of shoes or glasses at this moment.",
+      "sit": "Your new shoes arrive in the post. What two-word phrase do you use for the action of getting your feet into them to try them?",
+      "vdef": "Mặc, đeo hay xỏ một món đồ vào người ngay lúc đó, chứ không phải đang mặc sẵn.",
       "ex": "It's cold outside, so ___ your coat."
     },
     {
@@ -358,6 +469,9 @@
       "vi": "cởi quần áo ra",
       "topic": "dressverbs",
       "q": "Tối về, trước khi đi tắm, bạn cởi hết áo, quần, tất ra khỏi người. Việc cởi hết quần áo ấy chính là cụm này.",
+      "def": "To remove all your clothes from your body, for example before a bath or before bed.",
+      "sit": "At the doctor's, the nurse asks you to remove all your clothes before the check-up. Which two-word phrase means this action?",
+      "vdef": "Cởi bỏ toàn bộ quần áo đang mặc trên người, ví dụ khi đi khám bệnh hay trước khi tắm.",
       "ex": "At night I ___ and go to bed."
     },
     {
@@ -367,6 +481,9 @@
       "vi": "cởi ra, tháo ra (một món đồ)",
       "topic": "dressverbs",
       "q": "Đi mưa về, giày và áo khoác ướt sũng, mẹ bảo bạn cởi ngay ra trước khi vào nhà. Hành động cởi một món đồ ra khỏi người ấy chính là cụm này.",
+      "def": "To remove a piece of clothing, shoes or glasses from your body.",
+      "sit": "When you get into the warm car on a cold day, you remove your gloves and coat. Which two-word phrase means this action?",
+      "vdef": "Lấy một món đồ đang mặc hoặc đeo ra khỏi người, như giày, áo khoác hay kính.",
       "ex": "Please ___ your wet shoes before you come in."
     }
   ],

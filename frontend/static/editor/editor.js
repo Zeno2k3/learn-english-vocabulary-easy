@@ -4,7 +4,7 @@
 const $ = s => document.querySelector(s);
 const S = { ov: null, doc: null, tab: "words", check: null, bad: new Set(), collapsed: new WeakSet(), filter: "" };
 
-const WORD_ORDER = ["w", "ipa", "t", "vi", "topic", "q", "img", "h", "ex"];
+const WORD_ORDER = ["w", "ipa", "t", "vi", "topic", "q", "def", "sit", "vdef", "img", "h", "ex"];
 const QUIZ_ORDER = ["tag", "q", "vi", "o", "why", "rule"];
 const TOPIC_ORDER = ["id", "vi", "en"];
 const LINT_ORDER = ["pattern", "flags", "message"];
@@ -355,7 +355,7 @@ function sampleLink(tab) {
 
 const SAMPLE_NOTES = {
   info: "Mỗi bài cần số bài (trùng số đầu tên file) và tên bài. Các phần còn lại nằm ở các tab bên trên.",
-  words: "Hai kiểu thẻ từ: từ #1 dùng câu gợi ý (q), từ #2 dùng ảnh (img). Mỗi từ cần ít nhất một trong hai.",
+  words: "Hai kiểu thẻ từ: từ #1 dùng câu gợi ý (def, sit, vdef, q), từ #2 có thêm ảnh (img). Trò chơi bốc ngẫu nhiên một dạng gợi ý mỗi lần.",
   quiz: "Đáp án đúng luôn đứng đầu danh sách, trò chơi tự trộn thứ tự khi hiện ra.",
   exercises: "Đủ 7 dạng bài tập, mỗi dạng một bài. Phần nội dung (JSON) của mỗi dạng có cấu trúc khác nhau, xem dòng hướng dẫn phía trên ô JSON.",
   topics: "Chủ đề này là mẫu tự đặt. Chỉ khai báo ở đây khi bài cần chủ đề chưa có trong topics.json.",
@@ -475,7 +475,11 @@ function tabWords() {
         field(w, "vi", { label: "Nghĩa tiếng Việt", req: true, order: WORD_ORDER, onChange: upd, placeholder: "Ví dụ: tuần trăng mật" }),
         field(w, "topic", { label: "Chủ đề", req: true, kind: "select", options: opts, order: WORD_ORDER, onChange: upd }),
         field(w, "h", { label: "Gợi ý ngắn khi có ảnh", order: WORD_ORDER, cls: "span2", placeholder: "Ví dụ: đội trên đầu khi trời nắng" }),
-        field(w, "q", { label: "Câu gợi ý (q)", kind: "textarea", wide: true, order: WORD_ORDER, placeholder: "Ví dụ: Cưới xong, hai vợ chồng đi Đà Lạt một tuần để nghỉ ngơi bên nhau. Chuyến đi ngay sau đám cưới ấy gọi là gì?", hint: "Cần có câu gợi ý hoặc ảnh." }),
+        h("p", { class: "muted wide" }, "Câu gợi ý: trò chơi bốc ngẫu nhiên một dạng mỗi lần gặp từ (câu ví dụ có ___ cũng là một dạng: ngữ cảnh). Cần ít nhất một dạng hoặc ảnh. Đừng để lộ chính từ cần đoán."),
+        field(w, "def", { label: "Định nghĩa (tiếng Anh)", kind: "textarea", wide: true, order: WORD_ORDER, placeholder: "Ví dụ: The holiday a couple takes just after their wedding." }),
+        field(w, "sit", { label: "Tình huống (tiếng Anh)", kind: "textarea", wide: true, order: WORD_ORDER, placeholder: "Ví dụ: What do you call the trip a newly married couple takes together after the wedding?" }),
+        field(w, "vdef", { label: "Định nghĩa tiếng Việt", kind: "textarea", wide: true, order: WORD_ORDER, placeholder: "Ví dụ: Kỳ nghỉ của hai vợ chồng ngay sau đám cưới." }),
+        field(w, "q", { label: "Tình huống tiếng Việt (q)", kind: "textarea", wide: true, order: WORD_ORDER, placeholder: "Ví dụ: Cưới xong, hai vợ chồng đi Đà Lạt một tuần để nghỉ ngơi bên nhau. Chuyến đi ngay sau đám cưới ấy gọi là gì?" }),
         imageField(w, "img", { order: WORD_ORDER, wide: true, suggest: () => w.w, onChange: upd }),
         field(w, "ex", { label: "Câu ví dụ", kind: "textarea", wide: true, order: WORD_ORDER, placeholder: "Ví dụ: They went to Paris on their ___.", hint: "Chỗ trống viết ___, phần tô vàng đánh dấu [[…]]." }));
     },

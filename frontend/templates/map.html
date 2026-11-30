@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12131a">
 <title>Bản đồ từ vựng 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'map/map.css' %}">
 <link rel="stylesheet" href="{% static 'sync/sync.css' %}">
+<script src="{% static 'theme/theme.js' %}"></script>
 </head>
 <body>
 <canvas id="cv" aria-label="Bản đồ 3D các từ đã học. Kéo để xoay, chụm hai ngón hoặc cuộn để phóng to, chạm một chấm để xem từ."></canvas>
@@ -43,6 +45,7 @@
       <button class="chip" type="button" id="tLinks" aria-pressed="true">Đường nối</button>
       <button class="chip" type="button" id="tAuto" aria-pressed="true">Tự xoay</button>
       <button class="chip" type="button" id="tReset">Góc nhìn ban đầu</button>
+      <button class="chip" type="button" data-theme-toggle><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span data-theme-label>Màu sáng</span></button>
     </div>
   </section>
 </div>

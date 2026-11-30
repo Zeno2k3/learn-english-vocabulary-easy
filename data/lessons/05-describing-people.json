@@ -11,6 +11,9 @@
       "vi": "chiều cao",
       "topic": "build",
       "q": "Một từ tiếng Anh chỉ khoảng cách đo từ mặt đất đến đỉnh đầu của một người là gì?",
+      "def": "The size of a person from their feet to the top of their body, usually measured in metres and centimetres.",
+      "sit": "When you join a basketball team, the form asks how many centimetres you are from your feet to the top of your body. What is this number called?",
+      "vdef": "Độ dài cơ thể một người tính từ bàn chân lên đến đỉnh đầu, thường đo bằng mét và xăng-ti-mét.",
       "ex": "What's your ___? I'm 1 metre 70."
     },
     {
@@ -20,6 +23,9 @@
       "vi": "cân nặng",
       "topic": "build",
       "q": "Một từ tiếng Anh chỉ con số hiển thị khi một người đứng lên bàn cân là gì?",
+      "def": "How heavy a person is, usually measured in kilograms.",
+      "sit": "You start a diet because you want to lose five kilos. What do you call the number you are trying to bring down?",
+      "vdef": "Số ki-lô-gam cho biết cơ thể một người nặng bao nhiêu.",
       "ex": "What's your ___? About 60 kilos."
     },
     {
@@ -29,6 +35,9 @@
       "vi": "cao (người)",
       "topic": "build",
       "q": "Một từ tiếng Anh chỉ trường hợp một người đứng cạnh bạn bè nhưng đầu của họ cao hơn hẳn mọi người là gì?",
+      "def": "Describes a person who is higher than most other people, from the feet to the top of the head (used for people, not mountains).",
+      "sit": "Which word describes a person who has to bend down to walk through a door and is great at basketball?",
+      "vdef": "Có chiều cao cơ thể lớn hơn nhiều so với người bình thường (dùng cho người, không dùng cho núi hay nhà).",
       "ex": "My brother is very ___. He's almost two metres."
     },
     {
@@ -38,6 +47,9 @@
       "vi": "thấp (người)",
       "topic": "build",
       "q": "Một từ tiếng Anh chỉ trường hợp một người đứng cạnh bạn bè nhưng đầu của họ thấp hơn hẳn mọi người là gì?",
+      "def": "Describes a person whose body is not very high, with less height than most people.",
+      "sit": "Which word describes a person who often cannot reach the top shelf in the kitchen and has to stand on a chair?",
+      "vdef": "Có chiều cao cơ thể thấp hơn so với đa số mọi người.",
       "ex": "She's quite ___, only about 1 metre 50."
     },
     {
@@ -47,6 +59,9 @@
       "vi": "cao trung bình, tầm thước",
       "topic": "build",
       "q": "Một cụm từ tiếng Anh chỉ trường hợp một người đứng trong nhóm và chiều cao của họ nằm giữa những người cao nhất và thấp nhất là gì?",
+      "def": "Describes a person who is neither tall nor short, but about as tall as most people.",
+      "sit": "A police officer asks you to describe a thief who was about 1 metre 70, not tall and not short. Which two-word phrase do you use?",
+      "vdef": "Có vóc người không cao cũng không thấp, ở mức như phần lớn mọi người.",
       "ex": "He isn't tall and he isn't short. He's ___."
     },
     {
@@ -56,6 +71,9 @@
       "vi": "thon thả, mảnh mai (lời khen)",
       "topic": "build",
       "q": "Một từ tiếng Anh chỉ vóc dáng của một người thường xuyên tập thể dục, có vòng eo rõ ràng và mặc vừa những bộ quần áo ôm sát là gì?",
+      "def": "Thin in an attractive way; a polite compliment about someone's body.",
+      "sit": "Your friend has a nice, healthy body that is not big, and you want to say something kind about it. Which compliment word do you use?",
+      "vdef": "Có thân hình gọn gàng, ít mỡ và trông đẹp mắt; thường dùng để khen.",
       "ex": "She does yoga every day, so she's very ___."
     },
     {
@@ -65,6 +83,9 @@
       "vi": "gầy",
       "topic": "build",
       "q": "Một từ tiếng Anh chỉ tình trạng sau khi bị ốm, quần áo trước đây vừa vặn nay trở nên rộng hơn trên cơ thể là gì?",
+      "def": "Having very little fat on the body, often more than is healthy or attractive.",
+      "sit": "Which word describes a person whose arms and legs look like sticks because they do not eat enough?",
+      "vdef": "Có cơ thể ít thịt, ít mỡ, đôi khi trông thiếu sức khỏe.",
       "ex": "He was ill for a long time and now he's very ___."
     },
     {
@@ -74,6 +95,9 @@
       "vi": "thừa cân",
       "topic": "build",
       "q": "Một từ tiếng Anh chỉ tình trạng chỉ số cân nặng của một người vượt quá mức khuyến nghị so với chiều cao là gì?",
+      "def": "Heavier than is healthy for your height; a polite word that doctors use.",
+      "sit": "Which polite word does a nurse use for a person whose body has more kilos than is healthy for how tall they are?",
+      "vdef": "Có số cân vượt quá mức tốt cho sức khỏe so với chiều cao; đây là cách nói lịch sự.",
       "ex": "The doctor said I'm a little ___ and I should do more exercise."
     },
     {
@@ -83,6 +107,9 @@
       "vi": "béo, mập",
       "topic": "build",
       "q": "Một từ tiếng Anh chỉ tình trạng một con vật ăn quá nhiều, khiến cơ thể tích tụ nhiều mỡ là gì?",
+      "def": "Having a large, round body with a lot of extra flesh; a direct word that can be rude when used about people.",
+      "sit": "Which short, not very polite word describes a big, round pig that has eaten far too much?",
+      "vdef": "Có thân hình to tròn, nhiều mỡ; nói thẳng và có thể gây mất lòng khi dùng cho người.",
       "ex": "Our cat eats too much. It's getting ___!"
     },
     {
@@ -92,6 +119,9 @@
       "vi": "nặng bao nhiêu (hỏi cân nặng; = How much do you weigh?)",
       "topic": "build",
       "q": "Một cụm từ tiếng Anh dùng để hỏi một người nặng bao nhiêu cân, đứng trước are you, là gì?",
+      "def": "A question phrase used to ask about the number of kilos a person or thing is.",
+      "sit": "You are carrying your friend's big suitcase and want to know its kilos. Which two-word question phrase do you say before is it?",
+      "vdef": "Cụm từ dùng để hỏi ai đó hoặc vật gì đó nặng bao nhiêu ki-lô-gam.",
       "ex": "A: Tell me, ___ are you? B: I weigh 62 kilos."
     },
     {
@@ -101,6 +131,9 @@
       "vi": "khuôn mặt",
       "topic": "head",
       "q": "Một từ tiếng Anh chỉ bộ phận trên cơ thể có mắt, mũi, miệng và thường xuất hiện trong ảnh chân dung là gì?",
+      "def": "The front part of the head, where your eyes, nose and mouth are.",
+      "sit": "Which part of your body do you wash first in the morning and put cream on, from your forehead down to your chin?",
+      "vdef": "Phần phía trước của đầu, gồm trán, mắt, mũi, miệng và cằm.",
       "ex": "She has a round ___ and a big smile."
     },
     {
@@ -110,6 +143,9 @@
       "vi": "đầu",
       "topic": "head",
       "q": "Một từ tiếng Anh chỉ bộ phận nằm phía trên cổ, nơi có tóc và não bộ của con người là gì?",
+      "def": "The top part of the body, above the neck, where your brain is.",
+      "sit": "Which part of your body do you nod to say yes and shake to say no?",
+      "vdef": "Bộ phận trên cùng của cơ thể, nằm trên cổ, chứa não, có tóc và khuôn mặt.",
       "ex": "Wear a helmet to protect your ___."
     },
     {
@@ -119,6 +155,9 @@
       "vi": "da sáng màu, da trắng",
       "topic": "hairface",
       "q": "Một cụm từ tiếng Anh chỉ làn da có màu sắc sáng, dễ bị đỏ khi tiếp xúc với ánh nắng mạnh là gì?",
+      "def": "A very pale, light colour of a person's body that burns easily in the sun.",
+      "sit": "Which two-word phrase describes the light, pale body colour of many people from northern Europe, like Sweden or Ireland?",
+      "vdef": "Làn da có màu sáng, hơi nhợt, rất dễ bị cháy nắng.",
       "ex": "People with ___ should wear sun cream at the beach."
     },
     {
@@ -128,6 +167,9 @@
       "vi": "da sẫm màu",
       "topic": "hairface",
       "q": "Một cụm từ tiếng Anh chỉ làn da có sắc tố đậm, thường thấy ở một số người sinh sống tại vùng nhiệt đới là gì?",
+      "def": "A deep brown or black colour of a person's body.",
+      "sit": "Which two-word phrase describes a deep brown body colour, the opposite of a pale one that burns easily in the sun?",
+      "vdef": "Làn da có màu nâu đậm hoặc đen.",
       "ex": "He has ___ and black hair."
     },
     {
@@ -137,6 +179,9 @@
       "vi": "tóc sẫm màu (đen, nâu đậm)",
       "topic": "hairface",
       "q": "Một cụm từ tiếng Anh chỉ mái tóc có màu giống màu than hoặc cà phê đen là gì?",
+      "def": "The black or deep brown colour of what grows on your head.",
+      "sit": "Snow White in the Disney film has black, not light, colour on top of her head. Which two-word phrase describes it?",
+      "vdef": "Mái tóc có màu đen hoặc nâu đậm.",
       "ex": "Most people in Vietnam have ___ and brown eyes."
     },
     {
@@ -146,6 +191,9 @@
       "vi": "tóc vàng (cách nói 1)",
       "topic": "hairface",
       "q": "Một cụm từ tiếng Anh chỉ mái tóc có màu giống màu vàng của lúa mì chín là gì?",
+      "def": "The bright golden-yellow colour of what grows on someone's head.",
+      "sit": "Which two-word phrase describes the bright golden-yellow colour on the head of a Barbie doll?",
+      "vdef": "Mái tóc có màu vàng kim, sáng óng ánh.",
       "ex": "The little girl has ___ and blue eyes."
     },
     {
@@ -155,6 +203,9 @@
       "vi": "tóc sáng màu, tóc vàng (cách nói 2)",
       "topic": "hairface",
       "q": "Một cụm từ tiếng Anh chỉ mái tóc có màu sáng, khác với màu tóc đen hoặc nâu đậm là gì?",
+      "def": "Light-coloured, not dark, strands on the head, described with the same adjective as pale skin that burns easily.",
+      "sit": "A child has light yellowish-brown strands on the head, not dark ones. Which two-word phrase uses the same adjective that also describes pale skin?",
+      "vdef": "Mái tóc có màu sáng như vàng nhạt hoặc nâu nhạt, trái với tóc đen; dùng cùng tính từ với da sáng.",
       "ex": "Her children all have ___, but she has dark hair."
     },
     {
@@ -164,6 +215,9 @@
       "vi": "tóc dài",
       "topic": "hairface",
       "q": "Một cụm từ tiếng Anh chỉ một mái tóc dài 20m là gì?",
+      "def": "Strands on the head that grow far down, past the shoulders.",
+      "sit": "Rapunzel lets it fall from her tower window so the prince can climb up. Which two-word phrase describes what she has on her head?",
+      "vdef": "Mái tóc mọc xuống quá vai, có khi tới tận lưng.",
       "ex": "She has ___. It goes down to the middle of her back."
     },
     {
@@ -173,6 +227,9 @@
       "vi": "tóc ngắn",
       "topic": "hairface",
       "q": "Một cụm từ tiếng Anh chỉ kiểu tóc mà phần tóc phía sau gáy và hai bên tai được cắt gọn, không chạm đến vai là gì?",
+      "def": "Strands on the head that are cut close and do not reach the shoulders.",
+      "sit": "Which two-word phrase describes what a soldier has on his head after a visit to the barber, cut close above the ears?",
+      "vdef": "Mái tóc được cắt gọn, không chạm tới vai.",
       "ex": "He has ___ because it's cooler in summer."
     },
     {
@@ -182,6 +239,9 @@
       "vi": "mắt nâu",
       "topic": "hairface",
       "q": "Một cụm từ tiếng Anh chỉ đôi mắt có màu giống hạt cà phê hoặc chocolate là gì?",
+      "def": "The parts of your face that you see with, when they are the colour of dark wood.",
+      "sit": "Which two-word phrase describes the parts you see with when they are the same colour as a chestnut or a teddy bear?",
+      "vdef": "Đôi mắt có màu nâu giống màu gỗ hoặc hạt dẻ.",
       "ex": "Most Vietnamese people have ___."
     },
     {
@@ -191,6 +251,9 @@
       "vi": "mắt xanh dương",
       "topic": "hairface",
       "q": "Một cụm từ tiếng Anh chỉ đôi mắt có màu giống bầu trời trong xanh là gì?",
+      "def": "The parts of your face that you see with, when they are the colour of the sea.",
+      "sit": "Many babies in Sweden and Norway see the world through parts of the face that are the colour of the ocean. Which two-word phrase describes them?",
+      "vdef": "Đôi mắt có màu xanh như nước biển hoặc bầu trời.",
       "ex": "The baby has big ___ like the sky."
     },
     {
@@ -200,6 +263,9 @@
       "vi": "mắt xanh lá",
       "topic": "hairface",
       "q": "Một cụm từ tiếng Anh chỉ đôi mắt có màu giống lá cây là gì?",
+      "def": "The parts of your face that you see with, when they are the colour of grass.",
+      "sit": "Which two-word phrase describes the parts you see with when they are the colour of grass, a rare colour that only about 2 percent of people have?",
+      "vdef": "Đôi mắt có màu xanh lục như cỏ hoặc lá cây.",
       "ex": "The actress has beautiful ___."
     },
     {
@@ -209,6 +275,9 @@
       "vi": "râu (ở cằm và má)",
       "topic": "hairface",
       "q": "Một từ tiếng Anh chỉ phần lông mọc ở cằm và hai bên má của một người đàn ông là gì?",
+      "def": "The hair that grows on a man's chin and cheeks.",
+      "sit": "What does Santa Claus have that is long and white and covers the bottom of his face?",
+      "vdef": "Phần lông mọc trên cằm và hai má của đàn ông.",
       "ex": "My grandfather has a long white ___."
     },
     {
@@ -218,6 +287,9 @@
       "vi": "ria mép",
       "topic": "hairface",
       "q": "Một từ tiếng Anh chỉ phần lông mọc ngay phía trên môi trên của một người đàn ông là gì?",
+      "def": "The hair that grows on a man's top lip, under his nose.",
+      "sit": "What do children draw above the lips of a person in a photo to make them look funny, like Mario in the video game?",
+      "vdef": "Phần lông mọc ở giữa mũi và môi trên của đàn ông.",
       "ex": "He has a small ___ above his top lip."
     },
     {
@@ -227,6 +299,9 @@
       "vi": "hói",
       "topic": "hairface",
       "q": "Một từ tiếng Anh chỉ tình trạng phần đỉnh đầu của một người không còn tóc là gì?",
+      "def": "Having little or no hair on the head.",
+      "sit": "Which word describes a man who never needs a comb or shampoo because the top of his head is smooth and shiny?",
+      "vdef": "Đầu bị rụng hết hoặc gần hết tóc, nhất là ở phần đỉnh đầu.",
       "ex": "My uncle is ___. He has no hair at all."
     },
     {
@@ -236,6 +311,9 @@
       "vi": "đẹp (lời khen mạnh)",
       "topic": "looks",
       "q": "Một từ tiếng Anh dùng để khen một người phụ nữ khiến mọi người phải trầm trồ khi nhìn thấy cô ấy là gì?",
+      "def": "Very attractive to look at; a strong compliment, used especially for women.",
+      "sit": "Which strong compliment, stronger than pretty, do you use for a famous actress on the red carpet who looks extremely attractive?",
+      "vdef": "Rất đẹp, khiến người khác phải ngưỡng mộ; là lời khen mạnh, thường dùng cho phụ nữ.",
       "ex": "The bride looked ___ in her white dress."
     },
     {
@@ -245,6 +323,9 @@
       "vi": "ưa nhìn, đẹp (cả nam và nữ)",
       "topic": "looks",
       "q": "Một từ tiếng Anh dùng để nhận xét một người có ngoại hình hấp dẫn, có thể dùng cho cả nam và nữ là gì?",
+      "def": "Attractive to see; a word that can be used for both men and women.",
+      "sit": "Which hyphenated word can you use to describe both an attractive actor and an attractive actress?",
+      "vdef": "Có ngoại hình dễ nhìn, hấp dẫn; dùng được cho cả nam lẫn nữ.",
       "ex": "Both the boys and the girls in that family are very ___."
     },
     {
@@ -254,6 +335,9 @@
       "vi": "xinh, dễ thương",
       "topic": "looks",
       "q": "Một từ tiếng Anh thường được dùng khi khen một cô gái có khuôn mặt dễ thương và thu hút là gì?",
+      "def": "Attractive in a sweet, charming way; used mostly for girls and women, and not as strong as the highest compliment.",
+      "sit": "Which word do you use to say that a young girl in a nice pink dress looks lovely and cute?",
+      "vdef": "Có vẻ ngoài dễ thương, duyên dáng; thường dùng khen con gái và nhẹ hơn lời khen rất đẹp.",
       "ex": "What a ___ little girl!"
     },
     {
@@ -263,6 +347,9 @@
       "vi": "xấu (ngoại hình)",
       "topic": "looks",
       "q": "Một từ tiếng Anh dùng để nhận xét một ngoại hình khiến người nhìn không có thiện cảm là gì?",
+      "def": "Very unpleasant to look at; the opposite of attractive.",
+      "sit": "Which word describes the duckling in the famous fairy tale before it grows into a lovely swan?",
+      "vdef": "Có vẻ ngoài khó nhìn, không đẹp mắt.",
       "ex": "The witch in the story was old and ___."
     },
     {
@@ -272,6 +359,9 @@
       "vi": "ngoại hình bình thường",
       "topic": "looks",
       "q": "Một cụm từ tiếng Anh chỉ một người có ngoại hình không quá nổi bật khi đứng giữa đám đông là gì?",
+      "def": "Not attractive and not unattractive; ordinary in appearance.",
+      "sit": "Which hyphenated word describes a person whose appearance is so normal that you would not remember them after seeing them on the bus?",
+      "vdef": "Có vẻ ngoài bình thường, không đẹp cũng không xấu.",
       "ex": "He isn't handsome, but he isn't ugly. He's ___."
     },
     {
@@ -281,6 +371,9 @@
       "vi": "tuổi",
       "topic": "age",
       "q": "Một từ tiếng Anh chỉ số năm một người đã sống kể từ khi sinh ra là gì?",
+      "def": "The number of years that a person has lived.",
+      "sit": "The number of candles on your birthday cake shows this. What is it called?",
+      "vdef": "Số năm mà một người đã sống tính từ lúc sinh ra.",
       "ex": "What ___ is your daughter? She's seven."
     },
     {
@@ -290,6 +383,9 @@
       "vi": "già",
       "topic": "age",
       "q": "Một từ tiếng Anh dùng để mô tả người đã sống qua nhiều thế hệ, tóc thường bạc và có nhiều kinh nghiệm sống là gì?",
+      "def": "Having lived for many years; not young.",
+      "sit": "Your grandmother has lived for 90 years. Which simple word, the opposite of young, describes her?",
+      "vdef": "Đã sống nhiều năm, không còn trẻ nữa.",
       "ex": "My great-grandmother is very ___. She's 95."
     },
     {
@@ -299,6 +395,9 @@
       "vi": "trẻ",
       "topic": "age",
       "q": "Một từ tiếng Anh chỉ một người mới bước vào tuổi trưởng thành, còn nhiều thời gian phía trước để trải nghiệm cuộc sống là gì?",
+      "def": "Having lived for only a short time; not old.",
+      "sit": "Which word describes a person who is still a child or a teenager, the opposite of old?",
+      "vdef": "Mới sống được ít năm, chưa nhiều tuổi.",
       "ex": "My teacher is very ___. She's only 23."
     },
     {
@@ -308,6 +407,9 @@
       "vi": "lớn tuổi hơn, già hơn",
       "topic": "age",
       "q": "Một từ tiếng Anh dùng để so sánh khi một người có độ tuổi lớn hơn bạn rất nhiều?",
+      "def": "Having lived for more years than another person; the comparative form of the opposite of young.",
+      "sit": "Your cousin was born five years before you. Which comparative word do you use to say how his years compare with yours?",
+      "vdef": "Có nhiều tuổi hơn một người khác khi đem ra so sánh.",
       "ex": "My brother is 30 and I'm 20, so he is ___ than me."
     },
     {
@@ -317,6 +419,9 @@
       "vi": "trẻ hơn, ít tuổi hơn",
       "topic": "age",
       "q": "Một từ tiếng Anh dùng để so sánh khi em gái bạn 15 tuổi còn bạn 20 tuổi là gì?",
+      "def": "Having lived for fewer years than another person; the comparative form of the opposite of old.",
+      "sit": "Your little brother was born three years after you. Which comparative word do you use to compare his years with yours?",
+      "vdef": "Có ít tuổi hơn một người khác khi đem ra so sánh.",
       "ex": "My sister is 15 and I'm 20, so she is ___ than me."
     },
     {
@@ -326,6 +431,9 @@
       "vi": "trung niên",
       "topic": "age",
       "q": "Một cụm từ tiếng Anh chỉ nhóm người khoảng 45 đến 55 tuổi, thường đã có gia đình và con cái là gì?",
+      "def": "Describes a person who is no longer young but not yet old, usually between about 40 and 60.",
+      "sit": "Which hyphenated word describes a man of about 50 whose children are at university and whose hair is starting to turn grey?",
+      "vdef": "Ở khoảng giữa cuộc đời, không còn trẻ nhưng chưa già, tầm 40 đến 60 tuổi.",
       "ex": "My parents are ___. They're both about 50."
     },
     {
@@ -335,6 +443,9 @@
       "vi": "cao tuổi (cách nói lịch sự)",
       "topic": "age",
       "q": "Một người trên 70 tuổi trong tiếng Anh được gọi là gì?",
+      "def": "A polite word for people who are old.",
+      "sit": "When a news reporter talks politely about people over 75, which word do they use instead of old?",
+      "vdef": "Cách nói lịch sự để chỉ những người đã nhiều tuổi, đã già.",
       "ex": "This seat is for ___ people."
     }
   ],

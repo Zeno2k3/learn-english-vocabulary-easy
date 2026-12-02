@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 
 from .merge import now_ms, sync_lessons
-from .models import LessonProgress, WordStat
+from .models import LessonProgress, StudyEvent, WordStat
 
 
 def item(**kw):
@@ -51,6 +51,27 @@ class MergeTests(TestCase):
         out = sync_lessons(self.user, [None, {"id": "abc"}, {"id": -1}, item(id=3, best="x", stats={"k": "bad"}, session="bad")])
         self.assertEqual([l["id"] for l in out["lessons"]], [3])
         self.assertEqual(WordStat.objects.count(), 0)
+
+    def test_study_events_sync_dedup_and_validation(self):
+        now = now_ms()
+        future = now + 10 ** 9
+        events = [
+            {"id": "ev-1", "lessonId": 1, "kind": "write", "wordKey": "aunt", "w": "aunt", "ok": False, "isReview": False, "at": now - 5000},
+            {"id": "ev-2", "lessonId": 1, "kind": "quiz", "wordKey": "q-0", "w": "brother", "ok": True, "at": future},
+            {"id": "", "lessonId": 1, "kind": "write", "ok": True, "at": now},
+            {"id": "ev-bad-kind", "lessonId": 1, "kind": "unknown", "ok": True, "at": now},
+            {"id": "ev-bad-lid", "lessonId": 0, "kind": "book", "ok": True, "at": now},
+        ]
+        out = sync_lessons(self.user, [], events=events)
+        self.assertEqual(out["ackedEvents"], ["ev-1", "ev-2"])
+        self.assertEqual(StudyEvent.objects.filter(user=self.user).count(), 2)
+        ev2 = StudyEvent.objects.get(user=self.user, event_id="ev-2")
+        self.assertLessEqual(ev2.occurred_at, now_ms())
+
+        # Gửi trùng ev-1 phải bỏ qua bản trùng nhưng vẫn trả ackedEvents
+        out2 = sync_lessons(self.user, [], events=[events[0]])
+        self.assertEqual(out2["ackedEvents"], ["ev-1"])
+        self.assertEqual(StudyEvent.objects.filter(user=self.user).count(), 2)
 
 
 class ApiTests(TestCase):
@@ -171,3 +192,74 @@ class RlsTests(TestCase):
                 'ALTER TABLE "progress_wordstat" ENABLE ROW LEVEL SECURITY',
             ],
         )
+
+
+class StatsApiTests(ApiTests):
+    def test_stats_requires_login(self):
+        self.assertEqual(self.c.get("/api/stats").status_code, 401)
+
+    def test_stats_week_month_quarter_aggregation(self):
+        self.login()
+        now = now_ms()
+        res = self.post(
+            "/api/sync",
+            {
+                "payload": {
+                    "lessons": [
+                        item(
+                            id=1,
+                            best=300,
+                            quizBest=4,
+                            stats={
+                                "aunt": {"w": "aunt", "wrong": 2, "right": 1, "streak": 0, "last": now, "lastWrong": now - 1000},
+                                "uncle": {"w": "uncle", "wrong": 1, "right": 3, "streak": 3, "last": now, "lastWrong": now - 2000},
+                            },
+                        )
+                    ],
+                    "events": [
+                        {"id": "s1", "lessonId": 1, "kind": "write", "wordKey": "aunt", "w": "aunt", "ok": False, "at": now - 1000},
+                        {"id": "s2", "lessonId": 1, "kind": "write", "wordKey": "aunt", "w": "aunt", "ok": False, "at": now - 800},
+                        {"id": "s3", "lessonId": 1, "kind": "write", "wordKey": "uncle", "w": "uncle", "ok": True, "at": now - 500},
+                        {"id": "s4", "lessonId": 1, "kind": "quiz", "wordKey": "q-0", "w": "cousin", "ok": True, "at": now - 300},
+                        {"id": "s5", "lessonId": 1, "kind": "book", "wordKey": "b-0_0", "w": "niece", "ok": True, "at": now - 100},
+                    ],
+                }
+            },
+        )
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()["ackedEvents"], ["s1", "s2", "s3", "s4", "s5"])
+
+        w_resp = self.c.get("/api/stats?period=week&offset=0")
+        self.assertEqual(w_resp.status_code, 200)
+        w = w_resp.json()
+        self.assertEqual(w["source"], "database")
+        self.assertEqual(len(w["series"]), 7)
+        self.assertEqual(w["summary"]["totalEvents"], 5)
+        self.assertEqual(w["summary"]["writeWrong"], 2)
+        self.assertEqual(w["summary"]["writeRight"], 1)
+        self.assertEqual(w["summary"]["quizRight"], 1)
+        self.assertEqual(w["summary"]["bookRight"], 1)
+        self.assertEqual(w["summary"]["accuracy"], 60)
+        self.assertEqual(w["summary"]["needReviewCount"], 1)
+        self.assertEqual(w["summary"]["masteredCount"], 1)
+        self.assertGreaterEqual(w["summary"]["streakDays"], 1)
+        self.assertEqual(w["topWrongWords"][0]["wordKey"], "aunt")
+        self.assertEqual(w["topWrongWords"][0]["wrongCount"], 2)
+        self.assertEqual(len(w["recentEvents"]), 5)
+
+        m_resp = self.c.get("/api/stats?period=month&offset=0")
+        self.assertEqual(m_resp.status_code, 200)
+        m = m_resp.json()
+        self.assertIn(len(m["series"]), (28, 29, 30, 31))
+        self.assertEqual(m["summary"]["totalEvents"], 5)
+
+        q_resp = self.c.get("/api/stats?period=quarter&offset=0")
+        self.assertEqual(q_resp.status_code, 200)
+        q = q_resp.json()
+        self.assertEqual(len(q["series"]), 3)
+        self.assertGreaterEqual(len(q["weeklySeries"]), 12)
+        self.assertEqual(q["summary"]["totalEvents"], 5)
+
+        prev_q = self.c.get("/api/stats?period=quarter&offset=-1")
+        self.assertEqual(prev_q.status_code, 200)
+        self.assertEqual(prev_q.json()["summary"]["totalEvents"], 0)

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'home/home.css' %}">
+<link rel="stylesheet" href="{% static 'home/home.css' %}?v=2">
 <link rel="stylesheet" href="{% static 'sync/sync.css' %}">
 <script src="{% static 'theme/theme.js' %}"></script>
 </head>
@@ -47,14 +47,24 @@
     <div class="rlist" id="reviewList"></div>
   </section>
 
-  <a class="mapcard" href="{% url 'map' %}">
-    <svg class="mapicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
-    <span class="mtext">
-      <span class="maptitle">Bản đồ từ vựng 3D</span>
-      <span class="meta">Xem mọi từ đã học theo chủ đề, tìm kiếm và ôn các từ hay sai</span>
-    </span>
-    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-  </a>
+  <div class="featurecards">
+    <a class="mapcard" href="{% url 'map' %}">
+      <svg class="mapicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+      <span class="mtext">
+        <span class="maptitle">Bản đồ từ vựng 3D</span>
+        <span class="meta">Xem mọi từ đã học theo chủ đề, tìm kiếm và ôn các từ hay sai</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <a class="mapcard dashcard" href="{% url 'dashboard' %}">
+      <svg class="mapicon dashicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M7 15v-4"/><path d="M12 15V7"/><path d="M17 15v-6"/></svg>
+      <span class="mtext">
+        <span class="maptitle dashtitle">Thống kê học tập</span>
+        <span class="meta">Dashboard tiến độ &amp; từ hay sai theo tuần, tháng và quý</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+  </div>
 
   <section aria-labelledby="lessonsTitle">
     <div class="shead">
@@ -85,7 +95,7 @@
 </main>
 {{ index|json_script:"lessonIndex" }}
 {{ sync_config|json_script:"sq-sync-config" }}
-<script src="{% static 'sync/sync.js' %}"></script>
+<script src="{% static 'sync/sync.js' %}?v=2"></script>
 <script src="{% static 'home/home.js' %}"></script>
 </body>
 </html>

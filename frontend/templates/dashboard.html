@@ -1,0 +1,230 @@
+{% load static %}<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12131a">
+<title>Thống kê học tập · Spell Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'sync/sync.css' %}">
+<script src="{% static 'theme/theme.js' %}"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="top-left">
+      <nav class="crumbs" aria-label="Điều hướng">
+        <a class="navpill" href="{% url 'home' %}">← Danh sách bài</a>
+        <a class="navpill" href="{% url 'map' %}">Bản đồ 3D</a>
+      </nav>
+      <div class="titleblock">
+        <h1>Thống kê học tập</h1>
+        <p class="subtitle">
+          <span id="sourceBadge" class="source-pill">Đang tải dữ liệu…</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span id="catalogMeta">{{ data.lessonCount }} bài · {{ data.wordCount }} từ vựng</span>
+        </p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="iconbtn" type="button" data-theme-toggle>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <span data-theme-label>Màu sáng</span>
+      </button>
+      <button class="acctbtn" id="acct" type="button" data-state="out" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z"/></svg>
+        <span id="acctText">Đăng nhập</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="toolbar panel" aria-label="Bộ lọc thời gian">
+    <div class="seg" role="group" aria-label="Chu kỳ thống kê" id="periodTabs">
+      <button type="button" data-period="week" aria-pressed="true">Tuần</button>
+      <button type="button" data-period="month" aria-pressed="false">Tháng</button>
+      <button type="button" data-period="quarter" aria-pressed="false">Quý</button>
+    </div>
+
+    <div class="range-nav">
+      <button class="stepbtn" id="prevPeriod" type="button" aria-label="Kỳ trước">‹</button>
+      <div class="range-label">
+        <strong id="periodLabel">Tuần này</strong>
+        <span id="periodRange">—</span>
+      </div>
+      <button class="stepbtn" id="nextPeriod" type="button" aria-label="Kỳ sau" disabled>›</button>
+      <button class="todaybtn" id="todayBtn" type="button" hidden>Hiện tại</button>
+    </div>
+
+    <div class="mode-filter" role="group" aria-label="Lọc theo chế độ học" id="modeFilter">
+      <button type="button" data-mode="all" aria-pressed="true">Tất cả</button>
+      <button type="button" data-mode="write" aria-pressed="false">Viết từ</button>
+      <button type="button" data-mode="quiz" aria-pressed="false">Trắc nghiệm</button>
+      <button type="button" data-mode="book" aria-pressed="false">Bài tập</button>
+    </div>
+  </section>
+
+  <section class="kpis" aria-label="Chỉ số tổng quan">
+    <article class="kpi panel">
+      <div class="kpi-head">
+        <span>Lượt luyện tập</span>
+        <span class="delta" id="kpiTotalDelta"></span>
+      </div>
+      <div class="kpi-val" id="kpiTotal">0</div>
+      <div class="kpi-sub" id="kpiTotalSub">Chưa có hoạt động trong kỳ</div>
+    </article>
+
+    <article class="kpi panel">
+      <div class="kpi-head">
+        <span>Độ chính xác</span>
+        <span class="delta" id="kpiAccDelta"></span>
+      </div>
+      <div class="kpi-val" id="kpiAcc">—</div>
+      <div class="accbar" aria-hidden="true"><i id="kpiAccBar"></i></div>
+      <div class="kpi-sub" id="kpiAccSub">Tỉ lệ trả lời đúng</div>
+    </article>
+
+    <article class="kpi panel kpi-bad">
+      <div class="kpi-head">
+        <span>Lượt viết sai</span>
+        <span class="delta" id="kpiWrongDelta"></span>
+      </div>
+      <div class="kpi-val" id="kpiWrong">0</div>
+      <div class="kpi-sub" id="kpiWrongSub">0 từ bị sai trong kỳ</div>
+    </article>
+
+    <article class="kpi panel kpi-warn">
+      <div class="kpi-head">
+        <span>Từ hay sai cần ôn</span>
+        <a class="mini-link" href="{% url 'map' %}#hay-sai">Xem 3D ↗</a>
+      </div>
+      <div class="kpi-val" id="kpiNeed">0</div>
+      <div class="kpi-sub" id="kpiNeedSub">0 từ đã sửa (3 lần đúng liền)</div>
+    </article>
+
+    <article class="kpi panel">
+      <div class="kpi-head">
+        <span>Ngày học &amp; Chuỗi</span>
+        <span class="streak-badge" id="kpiStreak">0 ngày liên tiếp</span>
+      </div>
+      <div class="kpi-val"><span id="kpiDays">0</span><small id="kpiDaysOf">/7 ngày</small></div>
+      <div class="kpi-sub" id="kpiWordsSub">0 từ đã luyện trong kỳ</div>
+    </article>
+  </section>
+
+  <section class="viz-grid">
+    <article class="panel card-chart">
+      <div class="card-head">
+        <div>
+          <h2>Xu hướng đúng &amp; sai</h2>
+          <p class="card-desc" id="chartDesc">Số lượt đúng và sai theo từng ngày</p>
+        </div>
+        <div class="chart-tools">
+          <div class="seg small" id="quarterGranularity" hidden>
+            <button type="button" data-qgran="month" aria-pressed="true">3 tháng</button>
+            <button type="button" data-qgran="week" aria-pressed="false">Theo tuần</button>
+          </div>
+          <div class="legend-inline">
+            <span><i class="swatch ok"></i>Đúng</span>
+            <span><i class="swatch bad"></i>Sai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-wrap" id="chartWrap">
+        <svg id="trendSvg" class="trend-svg" role="img" aria-label="Biểu đồ cột đúng và sai"></svg>
+        <div class="chart-tooltip" id="chartTooltip" hidden></div>
+        <div class="chart-empty" id="chartEmpty" hidden>
+          <p id="chartEmptyMsg">Chưa có sự kiện luyện tập nào được ghi lại trong kỳ này.</p>
+          <a class="cta" href="{% url 'home' %}">Bắt đầu luyện một bài →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel card-side">
+      <div class="card-head">
+        <div>
+          <h2>Phân bổ &amp; Nhịp độ</h2>
+          <p class="card-desc">Tỉ trọng từng phần và mật độ theo ngày</p>
+        </div>
+      </div>
+
+      <div class="donut-block">
+        <svg id="donutSvg" class="donut-svg" viewBox="0 0 120 120" aria-hidden="true"></svg>
+        <div class="donut-center">
+          <strong id="donutPct">—</strong>
+          <span>Chính xác</span>
+        </div>
+        <div class="mode-bars" id="modeBars"></div>
+      </div>
+
+      <div class="heatmap-block">
+        <div class="heatmap-head">
+          <span>Mật độ học trong kỳ</span>
+          <div class="hm-scale" aria-hidden="true">
+            <span>Ít</span><i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><span>Nhiều</span>
+          </div>
+        </div>
+        <div id="heatmapGrid" class="heatmap-grid"></div>
+        <div id="heatmapTip" class="heatmap-tip">Rê hoặc chạm vào một ô ngày để xem chi tiết.</div>
+      </div>
+    </article>
+  </section>
+
+  <section class="detail-grid">
+    <article class="panel card-words">
+      <div class="card-head">
+        <div>
+          <h2>Thống kê từ hay sai</h2>
+          <p class="card-desc">Theo dõi các từ cần ôn và mức độ cải thiện</p>
+        </div>
+        <div class="seg small" id="wrongTab">
+          <button type="button" data-wtab="period" aria-pressed="true">Sai trong kỳ</button>
+          <button type="button" data-wtab="need" aria-pressed="false">Đang cần ôn</button>
+          <button type="button" data-wtab="fixed" aria-pressed="false">Đã sửa</button>
+        </div>
+      </div>
+
+      <div class="word-controls">
+        <label class="searchbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span class="sr-only">Tìm từ hay sai</span>
+          <input id="wordSearch" type="search" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt…" autocomplete="off" spellcheck="false">
+        </label>
+        <select id="wordSort" aria-label="Sắp xếp từ">
+          <option value="wrong">Sai nhiều nhất</option>
+          <option value="recent">Sai gần nhất</option>
+          <option value="lesson">Theo bài học</option>
+        </select>
+      </div>
+
+      <div id="wordList" class="wordlist"></div>
+    </article>
+
+    <article class="panel card-lessons">
+      <div class="card-head">
+        <div>
+          <h2 id="rightPaneTitle">Theo bài học</h2>
+          <p class="card-desc" id="rightPaneDesc">Kỷ lục và hoạt động trong kỳ theo từng bài</p>
+        </div>
+        <div class="seg small" id="rightTab">
+          <button type="button" data-rtab="lessons" aria-pressed="true">Bài học</button>
+          <button type="button" data-rtab="events" aria-pressed="false">Nhật ký</button>
+        </div>
+      </div>
+
+      <div id="lessonList" class="lessonlist"></div>
+      <div id="eventList" class="eventlist" hidden></div>
+    </article>
+  </section>
+</div>
+
+{{ data|json_script:"dashboard-data" }}
+{{ sync_config|json_script:"sq-sync-config" }}
+<script src="{% static 'sync/sync.js' %}"></script>
+<script src="{% static 'dashboard/dashboard.js' %}"></script>
+</body>
+</html>

@@ -3,9 +3,10 @@ import json
 
 from django.contrib.auth import authenticate, login, logout
 from django.http import JsonResponse
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 
 from .merge import sync_lessons
+from .stats import build_dashboard_stats
 
 
 def _json(request):
@@ -53,4 +54,16 @@ def sync_view(request):
     payload = body.get("payload") if isinstance(body, dict) else None
     if not isinstance(payload, dict) or not isinstance(payload.get("lessons", []), list):
         return _error(400, "Dữ liệu gửi lên không hợp lệ.")
-    return JsonResponse(sync_lessons(request.user, payload.get("lessons", [])))
+    events = payload.get("events")
+    if events is not None and not isinstance(events, list):
+        return _error(400, "Dữ liệu sự kiện không hợp lệ.")
+    return JsonResponse(sync_lessons(request.user, payload.get("lessons", []), events=events))
+
+
+@require_GET
+def stats_view(request):
+    if not request.user.is_authenticated:
+        return _error(401, "Chưa đăng nhập.")
+    period = (request.GET.get("period") or "week").strip().lower()
+    offset = request.GET.get("offset", "0")
+    return JsonResponse(build_dashboard_stats(request.user, period=period, offset=offset))

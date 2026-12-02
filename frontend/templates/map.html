@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'map/map.css' %}">
+<link rel="stylesheet" href="{% static 'map/map.css' %}?v=2">
 <link rel="stylesheet" href="{% static 'sync/sync.css' %}">
 <script src="{% static 'theme/theme.js' %}"></script>
 </head>
@@ -17,7 +17,10 @@
 
 <div class="layer top">
   <section class="panel brand">
-    <a class="backhome" href="{% url 'home' %}">← Danh sách bài</a>
+    <div class="brand-nav">
+      <a class="backhome" href="{% url 'home' %}">← Danh sách bài</a>
+      <a class="backhome" href="{% url 'dashboard' %}">Thống kê ↗</a>
+    </div>
 <h1>Bản đồ từ vựng</h1>
     <div class="stats">
       <div><b id="sWords">0</b>từ đã học</div>
@@ -58,7 +61,7 @@
 <ul class="sr-only" id="srList"></ul>
 {{ data|json_script:"map-data" }}
 {{ sync_config|json_script:"sq-sync-config" }}
-<script src="{% static 'sync/sync.js' %}"></script>
+<script src="{% static 'sync/sync.js' %}?v=2"></script>
 <script src="{% static 'map/map.js' %}"></script>
 </body>
 </html>

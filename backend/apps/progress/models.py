@@ -44,3 +44,43 @@ class WordStat(models.Model):
 
     def __str__(self):
         return f"{self.w} ({self.wrong} lần sai)"
+
+
+class StudyEvent(models.Model):
+    """Nhật ký từng sự kiện luyện tập để thống kê theo tuần, tháng và quý."""
+
+    KIND_WRITE = "write"
+    KIND_QUIZ = "quiz"
+    KIND_BOOK = "book"
+    KIND_CHOICES = [
+        (KIND_WRITE, "Viết từ"),
+        (KIND_QUIZ, "Trắc nghiệm"),
+        (KIND_BOOK, "Bài tập sách"),
+    ]
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="study_events")
+    event_id = models.CharField(max_length=64)
+    lesson_id = models.PositiveIntegerField()
+    kind = models.CharField(max_length=16, choices=KIND_CHOICES)
+    word_key = models.CharField(max_length=120, blank=True, default="")
+    w = models.CharField(max_length=200, blank=True, default="")
+    ok = models.BooleanField(default=True)
+    is_review = models.BooleanField(default=False)
+    occurred_at = models.BigIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "event_id"], name="studyevent_unique_id"),
+        ]
+        indexes = [
+            models.Index(fields=["user", "occurred_at"], name="studyevent_user_time"),
+            models.Index(fields=["user", "lesson_id", "occurred_at"], name="studyevent_user_lesson_time"),
+        ]
+        ordering = ["-occurred_at", "-id"]
+        verbose_name = "sự kiện học"
+        verbose_name_plural = "sự kiện học"
+
+    def __str__(self):
+        state = "đúng" if self.ok else "sai"
+        return f"{self.user} · bài {self.lesson_id} · {self.kind} ({state})"

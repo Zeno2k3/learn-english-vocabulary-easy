@@ -730,11 +730,11 @@ function quizRestore(remote){
   const ok = Array.isArray(r.opts) && r.opts.length === n && r.opts.slice().sort((a,b)=>a-b).every((k,i)=>k===i);
   quizRender(ok ? r.opts : null);
   const b = ok && Number.isInteger(r.pick) ? [...$("qOpts").children].find(x => +x.dataset.i === r.pick) : null;
-  if(b) quizPick(b);
+  if(b) quizPick(b, true);
   else { $("qStatus").className = "status good"; $("qStatus").textContent = (remote ? "Đã tải bài trắc nghiệm làm dở từ thiết bị khác:" : "Đã khôi phục bài trắc nghiệm đang làm dở:") + ` câu ${Q.pos+1}/${Q.order.length}. Chọn đáp án đúng.`; }
   return true;
 }
-function quizPick(btn){
+function quizPick(btn, restoring){
   if(Q.answered) return;
   Q.answered = true;
   const it = QUIZ[Q.order[Q.pos]];
@@ -742,6 +742,9 @@ function quizPick(btn){
   Q.results[Q.pos] = ok;
   Q.pick = +btn.dataset.i;
   if(ok) Q.right++;
+  if(!restoring && window.SQSync && SQSync.recordEvent){
+    SQSync.recordEvent({lessonId: LESSON.id, kind: "quiz", wordKey: "q-" + Q.order[Q.pos], w: it.o && it.o[0] ? String(it.o[0]) : "", ok, at: Date.now()});
+  }
   [...$("qOpts").children].forEach(b => {
     b.disabled = true;
     if(b.dataset.ok === "true") b.classList.add("right");
@@ -1011,6 +1014,7 @@ function bWire(){
 
 function bCheck(){
   const ex = EX[B.ex], e = B.ex;
+  const prevRes = {...B.res};
   let total = 0, ok = 0, filled = 0, issues = 0;
   if(ex.type==="type" || ex.type==="sentence" || ex.type==="choose"){
     ex.items.forEach((it,i) => {
@@ -1108,6 +1112,13 @@ function bCheck(){
     return;
   }
   bSave(); bHud();
+  if(window.SQSync && SQSync.recordEvent){
+    const prefix = e + "_";
+    Object.keys(B.res).forEach(k => {
+      if(!k.startsWith(prefix) || typeof B.res[k] !== "boolean" || prevRes[k] === B.res[k]) return;
+      SQSync.recordEvent({lessonId: LESSON.id, kind: "book", wordKey: "b-" + k, w: B.ans[k] ? String(B.ans[k]).trim() : k, ok: B.res[k], at: Date.now()});
+    });
+  }
   if(!filled){ bStatus("Điền ít nhất một ô trước khi kiểm tra.", "err"); return; }
   bStatus(`Đúng ${ok}/${total}.` + (filled < total ? ` Còn ${total-filled} ô chưa làm.` : ok===total ? " Xuất sắc!" : " Sửa ô đỏ rồi kiểm tra lại."), ok===total ? "good" : "");
 }
@@ -1168,9 +1179,12 @@ function missSaveLocal(){ try{ localStorage.setItem(MISS_KEY, JSON.stringify(M.s
 function recordResult(w, ok){
   const k = wkey(w);
   let s = M.stats[k];
+  const at = SQSync.stamp(LESSON.id, s ? s.last : 0);
+  if(window.SQSync && SQSync.recordEvent){
+    SQSync.recordEvent({lessonId: LESSON.id, kind: "write", wordKey: k, w, ok, isReview: !!S.review, at});
+  }
   if(ok && !s) return;
   if(!s) s = {w, wrong:0, right:0, streak:0, last:0, lastWrong:0};
-  const at = SQSync.stamp(LESSON.id, s.last);
   if(ok){ s.right++; s.streak++; } else { s.wrong++; s.streak = 0; s.lastWrong = at; }
   s.w = w; s.last = at;
   M.stats[k] = s;

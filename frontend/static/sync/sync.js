@@ -6,6 +6,8 @@
   const enabled = !!(CFG && CFG.api);
   /* "spellquest-auth" chỉ nhớ email đã đăng nhập để hiện giao diện khi mất mạng; quyền thật nằm ở cookie phiên. */
   const SESSION = "spellquest-auth", DIRTY = "spellquest-sync-dirty";
+  const EVENTS_LOG = "spellquest-events-log", EVENTS_OUTBOX = "spellquest-events-outbox";
+  const MAX_LOG_EVENTS = 5000, MAX_SYNC_EVENTS = 500;
   try { localStorage.removeItem("spellquest-sync-session"); } catch (e) {} /* phiên Supabase cũ, không dùng nữa */
   const k = (name, id) => "spellquest-" + name + "-b" + id;
   const metaKey = id => "spellquest-syncmeta-b" + id;
@@ -132,12 +134,22 @@
   let busy = false, again = false, timer = 0, retry = 0, retryTimer = 0, lastRun = 0, status = "idle";
   function setStatus(s) { status = s; paint(); }
 
-  async function callSync(lessons, keepalive) {
-    const r = await post("sync", {payload: {lessons}}, keepalive);
+  async function callSync(lessons, events, keepalive) {
+    const payload = {lessons};
+    if (events && events.length) payload.events = events;
+    const r = await post("sync", {payload}, keepalive);
     /* 401: phiên hết hạn hoặc đã đăng xuất ở nơi khác; 403: thiếu CSRF cookie. Cả hai đều cần đăng nhập lại. */
     if (r.status === 401 || r.status === 403) { dropSession(); return null; }
     if (!r.ok) throw new Error("sync " + r.status);
     return r.json();
+  }
+
+  function ackOutbox(ackedIds) {
+    if (!Array.isArray(ackedIds) || !ackedIds.length) return;
+    const ack = new Set(ackedIds);
+    const cur = read(EVENTS_OUTBOX, []) || [];
+    const rest = cur.filter(e => e && !ack.has(e.id));
+    write(EVENTS_OUTBOX, rest);
   }
 
   async function run(keepalive) {
@@ -147,9 +159,13 @@
     setStatus("busy");
     try {
       const sent = dirtyMap();
-      const data = await callSync(Object.keys(sent).map(snapshot), keepalive === true);
+      const outbox = read(EVENTS_OUTBOX, []) || [];
+      const batch = outbox.slice(0, MAX_SYNC_EVENTS);
+      const data = await callSync(Object.keys(sent).map(snapshot), batch, keepalive === true);
       if (!data) { setStatus("idle"); return; }
+      if (Array.isArray(data.ackedEvents)) ackOutbox(data.ackedEvents);
       if (applyServer(data, sent)) again = true;
+      if ((read(EVENTS_OUTBOX, []) || []).length > 0) again = true;
       retry = 0; lastRun = Date.now();
       setStatus("ok");
     } catch (e) {
@@ -184,6 +200,31 @@
   function stamp(id, prev) {
     const meta = enabled ? read(metaKey(id), {}) || {} : {};
     return Math.max(Date.now(), int(prev) + 1, int(meta.wipedAt) + 1);
+  }
+  function recordEvent(ev) {
+    if (!ev || typeof ev !== "object") return null;
+    const lessonId = int(ev.lessonId);
+    const kind = String(ev.kind || "").trim();
+    if (lessonId < 1 || (kind !== "write" && kind !== "quiz" && kind !== "book")) return null;
+    const row = {
+      id: token36(),
+      lessonId,
+      kind,
+      wordKey: String(ev.wordKey || "").slice(0, 120),
+      w: String(ev.w || "").slice(0, 200),
+      ok: !!ev.ok,
+      isReview: !!ev.isReview,
+      at: Math.max(Date.now(), int(ev.at)),
+    };
+    const log = read(EVENTS_LOG, []) || [];
+    log.push(row);
+    write(EVENTS_LOG, log.length > MAX_LOG_EVENTS ? log.slice(-MAX_LOG_EVENTS) : log);
+    const outbox = read(EVENTS_OUTBOX, []) || [];
+    outbox.push(row);
+    write(EVENTS_OUTBOX, outbox.length > MAX_LOG_EVENTS ? outbox.slice(-MAX_LOG_EVENTS) : outbox);
+    if (enabled && signedIn()) schedule(1500);
+    window.dispatchEvent(new CustomEvent("sq-event", {detail: row}));
+    return row;
   }
 
   async function login(email, password) {
@@ -239,7 +280,12 @@
   }
 
   /* Trò chơi và bản đồ bắt phím toàn trang, nên phải bỏ qua khi hộp đăng nhập đang mở. */
-  window.SQSync = {enabled, signedIn, touch, touchBook, wipe, stamp, run, open, label, email: () => (session() || {}).email || "", state: () => signedIn() ? status : "out", isOpen: () => !!(dlg && dlg.open)};
+  window.SQSync = {
+    enabled, signedIn, touch, touchBook, wipe, stamp, recordEvent,
+    events: () => read(EVENTS_LOG, []) || [],
+    pendingEvents: () => read(EVENTS_OUTBOX, []) || [],
+    run, open, label, email: () => (session() || {}).email || "", state: () => signedIn() ? status : "out", isOpen: () => !!(dlg && dlg.open),
+  };
   if (!enabled) return;
 
   pill = document.createElement("button");
@@ -252,10 +298,11 @@
 
   window.addEventListener("sq-sync-auth", paint);
   window.addEventListener("online", () => run());
-  window.addEventListener("pagehide", () => { if (Object.keys(dirtyMap()).length) run(true); });
+  const hasPending = () => Object.keys(dirtyMap()).length > 0 || (read(EVENTS_OUTBOX, []) || []).length > 0;
+  window.addEventListener("pagehide", () => { if (hasPending()) run(true); });
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") { if (Object.keys(dirtyMap()).length) run(true); }
-    else if (Date.now() - lastRun > 15000) run();
+    if (document.visibilityState === "hidden") { if (hasPending()) run(true); }
+    else if (Date.now() - lastRun > 15000 || hasPending()) run();
   });
   run();
 })();

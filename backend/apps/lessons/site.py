@@ -3,6 +3,7 @@ from django.urls import reverse
 
 from .importer import map_words
 from .models import Lesson, Topic
+from .validation import word_key
 
 
 def lesson_dicts():
@@ -40,3 +41,37 @@ def map_context():
         "words": map_words(lessons),
         "links": [pair for l in lessons for pair in l["links"]],
     }}
+
+
+def dashboard_context():
+    lessons = list(Lesson.objects.all())
+    topics = {t.id: t.vi for t in Topic.objects.all()}
+    lesson_rows = []
+    for l in lessons:
+        word_map = {}
+        for w in l.words:
+            wk = word_key(w.get("w", ""), "x")
+            word_map[wk] = {
+                "w": w.get("w", ""),
+                "vi": w.get("vi", ""),
+                "ipa": w.get("ipa", ""),
+                "topic": w.get("topic", ""),
+            }
+        lesson_rows.append({
+            "id": l.id,
+            "title": l.title,
+            "words": len(l.words),
+            "quiz": len(l.quiz),
+            "exercises": len(l.exercises),
+            "url": reverse("lesson", args=[l.id]),
+            "wordMap": word_map,
+        })
+    unique = {str(w.get("w", "")).lower() for l in lessons for w in l.words if w.get("w")}
+    return {
+        "data": {
+            "lessons": lesson_rows,
+            "topics": topics,
+            "lessonCount": len(lessons),
+            "wordCount": len(unique),
+        }
+    }

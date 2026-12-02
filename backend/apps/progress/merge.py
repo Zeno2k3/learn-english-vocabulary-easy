@@ -13,12 +13,14 @@ import time
 
 from django.db import IntegrityError, transaction
 
-from .models import LessonProgress, WordStat
+from .models import LessonProgress, StudyEvent, WordStat
 
 SESSION_PARTS = ("run", "qrun", "bex")
 MAX_SESSION_PART = 100_000  # ký tự JSON mỗi phần phiên
 MAX_LESSONS = 500
 MAX_STATS = 2000
+MAX_EVENTS = 500
+VALID_EVENT_KINDS = {StudyEvent.KIND_WRITE, StudyEvent.KIND_QUIZ, StudyEvent.KIND_BOOK}
 
 
 def now_ms():
@@ -65,9 +67,44 @@ def _progress_for_update(user, lesson_id):
         return LessonProgress.objects.select_for_update().get(user=user, lesson_id=lesson_id), False
 
 
+def sync_events(user, events, now=None):
+    """Lưu danh sách sự kiện học vào bảng StudyEvent, bỏ qua bản ghi trùng (user, event_id)."""
+    now = now or now_ms()
+    rows, acked = [], []
+    for ev in (events or [])[:MAX_EVENTS]:
+        if not isinstance(ev, dict):
+            continue
+        eid = str(ev.get("id") or "").strip()
+        if not eid or len(eid) > 64:
+            continue
+        lid = to_int(ev.get("lessonId"))
+        kind = str(ev.get("kind") or "").strip()
+        at = to_int(ev.get("at"), now)
+        if lid < 1 or lid > 2_000_000_000 or kind not in VALID_EVENT_KINDS or at <= 0:
+            continue
+        rows.append(
+            StudyEvent(
+                user=user,
+                event_id=eid,
+                lesson_id=lid,
+                kind=kind,
+                word_key=str(ev.get("wordKey") or "")[:120],
+                w=str(ev.get("w") or "")[:200],
+                ok=bool(ev.get("ok")),
+                is_review=bool(ev.get("isReview")),
+                occurred_at=at,
+            )
+        )
+        acked.append(eid)
+    if rows:
+        StudyEvent.objects.bulk_create(rows, ignore_conflicts=True)
+    return acked
+
+
 @transaction.atomic
-def sync_lessons(user, items):
+def sync_lessons(user, items, events=None):
     """items: [{id, best, quizBest, book, bookAt, wipedAt, stats, session}] như sync.js gửi lên.
+    events (tuỳ chọn): [{id, lessonId, kind, wordKey, w, ok, isReview, at}].
     Trả về toàn bộ tiến độ của tài khoản theo cùng dạng."""
     now = now_ms()
     for item in (items or [])[:MAX_LESSONS]:
@@ -115,7 +152,10 @@ def sync_lessons(user, items):
             row.last_at = max(row.last_at, new["last_at"])
             row.last_wrong = max(row.last_wrong, new["last_wrong"])
             row.save()
-    return snapshot(user)
+    out = snapshot(user)
+    if events is not None:
+        out["ackedEvents"] = sync_events(user, events, now)
+    return out
 
 
 def snapshot(user):

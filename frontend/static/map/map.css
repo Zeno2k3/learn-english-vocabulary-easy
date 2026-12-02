@@ -149,5 +149,6 @@ button{cursor:pointer}
   .chip:active,.li:active,.seg button:active,.btn:active{transform:none}
 }
 
-.backhome{display:inline-block;margin-bottom:4px;font-size:13px;color:var(--muted);text-decoration:none;pointer-events:auto}
+.brand-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.backhome{display:inline-block;font-size:13px;color:var(--muted);text-decoration:none;pointer-events:auto}
 .backhome:hover,.backhome:focus-visible{color:var(--accent)}

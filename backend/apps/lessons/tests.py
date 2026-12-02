@@ -27,7 +27,7 @@ class ImportAndPagesTests(TestCase):
 
     def test_pages_render_with_embedded_data(self):
         lesson = Lesson.objects.first()
-        for url, script_id in (("/", "lessonIndex"), (f"/lessons/{lesson.id}/", "lesson-data"), ("/map/", "map-data")):
+        for url, script_id in (("/", "lessonIndex"), (f"/lessons/{lesson.id}/", "lesson-data"), ("/map/", "map-data"), ("/dashboard/", "dashboard-data")):
             r = self.client.get(url)
             self.assertEqual(r.status_code, 200, url)
             html = r.content.decode()

@@ -10,7 +10,7 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 
 from .importer import ensure_fresh
 from .models import Lesson
-from .site import game_context, home_context, map_context
+from .site import dashboard_context, game_context, home_context, map_context
 
 IMG_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*\.(jpe?g|png|webp|gif|svg)$", re.IGNORECASE)
 
@@ -36,6 +36,12 @@ def lesson(request, lesson_id):
 def word_map(request):
     ensure_fresh()
     return render(request, "map.html", {**map_context(), "sync_config": sync_config()})
+
+
+@ensure_csrf_cookie
+def dashboard(request):
+    ensure_fresh()
+    return render(request, "dashboard.html", {**dashboard_context(), "sync_config": sync_config()})
 
 
 @cache_control(public=True, max_age=86400)

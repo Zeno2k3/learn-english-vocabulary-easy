@@ -35,6 +35,7 @@
     offset: 0,         // 0 = hiện tại, -1 = kỳ trước...
     mode: "all",       // all | write | quiz | book
     qGran: "month",    // month | week (chỉ dùng khi period === "quarter")
+    year: new Date().getFullYear(), // năm cho khối Phân bổ & Nhịp độ
     wrongTab: "period",// period | need | fixed
     rightTab: "lessons",// lessons | events
     search: "",
@@ -178,7 +179,60 @@
     };
   }
 
-  function computeLocalStats(period, offset) {
+  function computeLocalYearly(allEvents, selectedYear) {
+    const currentYear = new Date().getFullYear();
+    let earliestYear = currentYear;
+    allEvents.forEach(ev => {
+      if (ev && ev.at) {
+        const y = new Date(ev.at).getFullYear();
+        if (y < earliestYear) earliestYear = y;
+      }
+    });
+    const minYear = Math.max(currentYear - 9, Math.min(earliestYear, currentYear - 1));
+    const availableYears = [];
+    for (let y = currentYear; y >= minYear; y--) availableYears.push(y);
+
+    let year = Number(selectedYear);
+    if (!Number.isInteger(year) || year < minYear || year > currentYear) year = currentYear;
+
+    const yStart = new Date(year, 0, 1);
+    const yEnd = new Date(year + 1, 0, 1);
+    const yStartMs = yStart.getTime();
+    const yEndMs = yEnd.getTime() - 1;
+    const yearEvents = allEvents.filter(e => e && e.at >= yStartMs && e.at <= yEndMs);
+
+    const byDay = new Map();
+    yearEvents.forEach(ev => {
+      const k = dateKey(new Date(ev.at));
+      const row = byDay.get(k) || {total: 0, right: 0, wrong: 0};
+      row.total++;
+      if (ev.ok) row.right++; else row.wrong++;
+      byDay.set(k, row);
+    });
+
+    const days = [];
+    for (let d = new Date(yStart); d < yEnd; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+      const k = dateKey(d);
+      const info = byDay.get(k) || {total: 0, right: 0, wrong: 0};
+      days.push({
+        date: k,
+        label: fmtDay(d.getTime()),
+        weekday: (d.getDay() + 6) % 7,
+        total: info.total,
+        right: info.right,
+        wrong: info.wrong,
+      });
+    }
+
+    return {
+      year,
+      availableYears,
+      summary: summarizeLocal(yearEvents),
+      days,
+    };
+  }
+
+  function computeLocalStats(period, offset, selectedYear) {
     const win = computeWindow(period, offset);
     const startMs = win.start.getTime();
     const endMs = win.end.getTime() - 1;
@@ -347,6 +401,7 @@
       recentEvents: curEvents.slice(-30).reverse(),
       hasAnyEvents: allEvents.length > 0,
       legacyWrongInPeriod,
+      yearly: computeLocalYearly(allEvents, selectedYear),
     };
 
     if (period === "quarter") {
@@ -449,23 +504,64 @@
     $("kpiWordsSub").textContent = `${fmt(s.uniqueWords)} từ đã luyện trong kỳ`;
   }
 
+  function monotonePath(pts) {
+    if (!pts.length) return "";
+    if (pts.length === 1) return `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+    const n = pts.length;
+    const dx = [], dy = [], m = [];
+    for (let i = 0; i < n - 1; i++) {
+      dx[i] = pts[i + 1].x - pts[i].x;
+      dy[i] = pts[i + 1].y - pts[i].y;
+      m[i] = dx[i] ? dy[i] / dx[i] : 0;
+    }
+    const tangents = new Array(n);
+    tangents[0] = m[0];
+    tangents[n - 1] = m[n - 2];
+    for (let i = 1; i < n - 1; i++) {
+      if (m[i - 1] * m[i] <= 0) {
+        tangents[i] = 0;
+      } else {
+        const w1 = 2 * dx[i] + dx[i - 1];
+        const w2 = dx[i] + 2 * dx[i - 1];
+        tangents[i] = (w1 + w2) / (w1 / m[i - 1] + w2 / m[i]);
+      }
+    }
+    let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < n - 1; i++) {
+      const h = dx[i] / 3;
+      const cp1x = pts[i].x + h;
+      const cp1y = pts[i].y + tangents[i] * h;
+      const cp2x = pts[i + 1].x - h;
+      const cp2y = pts[i + 1].y - tangents[i + 1] * h;
+      d += ` C${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${pts[i + 1].x.toFixed(1)},${pts[i + 1].y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function monotoneAreaPath(pts, baseY) {
+    if (!pts.length) return "";
+    if (pts.length === 1) return "";
+    return `${monotonePath(pts)} L${pts[pts.length - 1].x.toFixed(1)},${baseY.toFixed(1)} L${pts[0].x.toFixed(1)},${baseY.toFixed(1)} Z`;
+  }
+
   function renderTrendChart(d) {
     const svg = $("trendSvg");
     const tip = $("chartTooltip");
     const empty = $("chartEmpty");
     tip.hidden = true;
+    tip.classList.remove("is-left");
 
     const rawSeries = (state.period === "quarter" && state.qGran === "week" && d.weeklySeries) ? d.weeklySeries : d.series;
     const series = rawSeries.map(b => ({...b, ...bucketCounts(b, state.mode)}));
     const totalSum = series.reduce((acc, b) => acc + b.total, 0);
 
     $("chartDesc").textContent = state.period === "week"
-      ? "Số lượt đúng và sai từng ngày trong tuần (T2 – CN)"
+      ? "Xu hướng lượt đúng và sai từng ngày trong tuần (T2 – CN)"
       : state.period === "month"
-      ? "Số lượt đúng và sai từng ngày trong tháng"
+      ? "Xu hướng lượt đúng và sai từng ngày trong tháng"
       : state.qGran === "week"
-      ? "Số lượt đúng và sai theo từng tuần trong quý"
-      : "Tổng hợp theo 3 tháng trong quý";
+      ? "Xu hướng lượt đúng và sai theo từng tuần trong quý"
+      : "Xu hướng tổng hợp theo 3 tháng trong quý";
 
     if (totalSum === 0) {
       svg.innerHTML = "";
@@ -477,41 +573,66 @@
     }
     empty.hidden = true;
 
-    const W = 680, H = 250;
-    const padL = 36, padR = 12, padT = 14, padB = 30;
+    const W = Math.max(460, Math.round(svg.clientWidth || 1040));
+    const H = 260;
+    const padL = 38, padR = 16, padT = 16, padB = 30;
     const plotW = W - padL - padR, plotH = H - padT - padB;
-    const maxVal = Math.max(4, ...series.map(b => b.total));
+    const baseY = padT + plotH;
+    const maxVal = Math.max(4, ...series.map(b => Math.max(b.ok, b.bad)));
     const niceMax = maxVal <= 5 ? 5 : Math.ceil(maxVal / 5) * 5;
     const ticks = 4;
 
-    let g = "";
+    let g = `<defs>
+      <linearGradient id="trendGradOk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--ok)" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="var(--ok)" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="trendGradBad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--bad)" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="var(--bad)" stop-opacity="0"/>
+      </linearGradient>
+    </defs>`;
+
     for (let i = 0; i <= ticks; i++) {
       const v = Math.round(niceMax * i / ticks);
-      const y = padT + plotH - (plotH * i / ticks);
-      g += `<line class="gridline" x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"/>`;
+      const y = baseY - (plotH * i / ticks);
+      g += `<line class="${i === 0 ? "baseline" : "gridline"}" x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"/>`;
       g += `<text class="axis-lbl" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${v}</text>`;
     }
 
     const n = series.length;
     const step = plotW / n;
-    const barW = Math.max(6, Math.min(38, step * 0.58));
     const showEvery = n > 20 ? 3 : n > 12 ? 2 : 1;
+    const ptR = n > 18 ? 3 : 4;
 
+    const okPts = [];
+    const badPts = [];
     series.forEach((b, i) => {
       const cx = padL + step * i + step / 2;
-      const x = cx - barW / 2;
-      const okH = b.ok ? Math.max(2, (b.ok / niceMax) * plotH) : 0;
-      const badH = b.bad ? Math.max(2, (b.bad / niceMax) * plotH) : 0;
-      const okY = padT + plotH - okH;
-      const badY = okY - badH;
+      okPts.push({x: cx, y: baseY - (b.ok / niceMax) * plotH});
+      badPts.push({x: cx, y: baseY - (b.bad / niceMax) * plotH});
+    });
 
-      const lbl = (i % showEvery === 0 || i === n - 1) ? `<text class="axis-lbl" x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc(b.label)}</text>` : "";
-      g += `<g class="bar-col" data-idx="${i}">
-        <rect class="bar-bg" x="${(padL + step * i + 1).toFixed(1)}" y="${padT}" width="${Math.max(4, step - 2).toFixed(1)}" height="${plotH}" rx="4"/>
-        ${okH > 0 ? `<rect class="bar-ok" x="${x.toFixed(1)}" y="${okY.toFixed(1)}" width="${barW.toFixed(1)}" height="${okH.toFixed(1)}" rx="${badH > 0 ? 0 : 3}"/>` : ""}
-        ${badH > 0 ? `<rect class="bar-bad" x="${x.toFixed(1)}" y="${badY.toFixed(1)}" width="${barW.toFixed(1)}" height="${badH.toFixed(1)}" rx="3"/>` : ""}
+    g += `<path class="trend-area-bad" d="${monotoneAreaPath(badPts, baseY)}"/>`;
+    g += `<path class="trend-area-ok" d="${monotoneAreaPath(okPts, baseY)}"/>`;
+    g += `<path class="trend-line trend-line-bad" d="${monotonePath(badPts)}"/>`;
+    g += `<path class="trend-line trend-line-ok" d="${monotonePath(okPts)}"/>`;
+
+    series.forEach((b, i) => {
+      const cx = okPts[i].x;
+      const okY = okPts[i].y;
+      const badY = badPts[i].y;
+      const lbl = (i % showEvery === 0 || i === n - 1)
+        ? `<text class="axis-lbl" x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc(b.label)}</text>`
+        : "";
+      g += `<g class="trend-col" data-idx="${i}">
+        <line class="trend-guide" x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${baseY}"/>
+        <circle class="trend-halo trend-halo-bad" cx="${cx.toFixed(1)}" cy="${badY.toFixed(1)}" r="8"/>
+        <circle class="trend-halo trend-halo-ok" cx="${cx.toFixed(1)}" cy="${okY.toFixed(1)}" r="8"/>
+        <circle class="trend-pt trend-pt-bad" cx="${cx.toFixed(1)}" cy="${badY.toFixed(1)}" r="${ptR}"/>
+        <circle class="trend-pt trend-pt-ok" cx="${cx.toFixed(1)}" cy="${okY.toFixed(1)}" r="${ptR}"/>
         ${lbl}
-        <rect class="bar-hit" x="${(padL + step * i).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${plotH + 22}" tabindex="0" aria-label="${esc(b.fullLabel)}: ${b.ok} đúng, ${b.bad} sai"/>
+        <rect class="trend-hit" x="${(padL + step * i).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${plotH + 22}" tabindex="0" aria-label="${esc(b.fullLabel)}: ${b.ok} đúng, ${b.bad} sai"/>
       </g>`;
     });
 
@@ -521,30 +642,52 @@
     const showTip = idx => {
       const b = series[idx];
       if (!b) return;
+      svg.querySelectorAll(".trend-col.is-active").forEach(el => el.classList.remove("is-active"));
+      const activeCol = svg.querySelector(`.trend-col[data-idx="${idx}"]`);
+      if (activeCol) activeCol.classList.add("is-active");
       const acc = b.total ? Math.round(b.ok * 100 / b.total) : null;
       tip.innerHTML = `<strong>${esc(b.fullLabel)}</strong>
         <div class="tt-row"><span>Tổng lượt</span><b>${fmt(b.total)}</b></div>
         <div class="tt-row"><span>Đúng</span><b class="tt-ok">${fmt(b.ok)}</b></div>
         <div class="tt-row"><span>Sai</span><b class="tt-bad">${fmt(b.bad)}</b></div>
         <div class="tt-row"><span>Tỉ lệ đúng</span><b>${acc == null ? "—" : acc + "%"}</b></div>`;
+      tip.classList.toggle("is-left", okPts[idx].x > W * 0.55);
       tip.hidden = false;
     };
-    svg.querySelectorAll(".bar-col").forEach(col => {
+    svg.querySelectorAll(".trend-col").forEach(col => {
       const idx = Number(col.dataset.idx);
       col.addEventListener("mouseenter", () => showTip(idx));
       col.addEventListener("focusin", () => showTip(idx));
       col.addEventListener("click", () => showTip(idx));
     });
-    svg.addEventListener("mouseleave", () => { tip.hidden = true; });
   }
 
-  function renderSideDonutAndHeatmap(d) {
-    const s = d.summary;
+  const FULL_WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+  function fmtFullDate(dateStr) {
+    const parts = String(dateStr || "").split("-").map(Number);
+    if (parts.length !== 3) return dateStr;
+    const d = new Date(parts[0], parts[1] - 1, parts[2]);
+    return `${FULL_WEEKDAYS[d.getDay()]}, ${pad2(parts[2])}/${pad2(parts[1])}/${parts[0]}`;
+  }
+
+  function renderYearlyAllocationAndHeatmap(d) {
+    const yearly = d.yearly || {
+      year: state.year,
+      availableYears: [state.year, state.year - 1],
+      summary: d.summary,
+      days: [],
+    };
+    state.year = yearly.year;
+    const s = yearly.summary || d.summary;
+
+    $("yearlyBadge").textContent = `Năm ${yearly.year}`;
+    $("yearlyDesc").textContent = `Tỉ trọng từng phần và mật độ luyện tập cả năm ${yearly.year}`;
+
     const c = summaryCounts(s, state.mode);
     const acc = c.total ? Math.round(c.ok * 100 / c.total) : null;
     $("donutPct").textContent = acc == null ? "—" : `${acc}%`;
 
-    const r = 46, circ = 2 * Math.PI * r;
+    const r = 42, circ = 2 * Math.PI * r;
     const svg = $("donutSvg");
     if (!c.total) {
       svg.innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="12"/>`;
@@ -571,36 +714,95 @@
       </div>`;
     }).join("");
 
-    // Heatmap
-    const hm = d.heatmap || [];
-    const maxDay = Math.max(1, ...hm.map(x => x.total));
-    const lvOf = t => !t ? 0 : t >= maxDay * 0.75 ? 4 : t >= maxDay * 0.45 ? 3 : t >= maxDay * 0.2 ? 2 : 1;
+    // GitHub-style yearly contribution graph
+    const days = yearly.days || [];
+    $("ghTotalLabel").textContent = `${fmt(s.totalEvents)} lượt luyện tập trong năm ${yearly.year}`;
+    $("ghActiveDays").textContent = `${fmt(s.activeDays)} ngày hoạt động · ${fmt(s.uniqueWords)} từ`;
+
     const grid = $("heatmapGrid");
     const tip = $("heatmapTip");
-
-    if (state.period === "week") {
-      grid.innerHTML = `<div class="hm-week-row">${hm.map((x, i) => `
-        <button type="button" class="hm-day-pill${x.wrong ? " has-wrong" : ""}" data-lv="${lvOf(x.total)}" data-hm="${i}">
-          <b>${WEEKDAYS[x.weekday] || x.label}</b>
-          <small>${fmt(x.total)}</small>
-        </button>`).join("")}</div>`;
-    } else {
-      grid.innerHTML = hm.map((x, i) => `
-        <button type="button" class="hm-cell${x.wrong ? " has-wrong" : ""}" data-lv="${lvOf(x.total)}" data-hm="${i}" aria-label="${esc(x.label)}: ${x.total} lượt"></button>`).join("");
-    }
+    const pop = $("ghTooltip");
+    const box = $("ghGraphBox");
+    pop.hidden = true;
     tip.textContent = "Rê hoặc chạm vào một ô ngày để xem chi tiết.";
-    grid.querySelectorAll("[data-hm]").forEach(btn => {
-      const show = () => {
-        const x = hm[Number(btn.dataset.hm)];
-        if (!x) return;
-        tip.textContent = x.total
-          ? `${x.label}: ${fmt(x.total)} lượt (${fmt(x.right)} đúng, ${fmt(x.wrong)} sai)`
-          : `${x.label}: Chưa luyện tập`;
-      };
-      btn.addEventListener("mouseenter", show);
-      btn.addEventListener("focus", show);
-      btn.addEventListener("click", show);
+
+    const jan1 = new Date(yearly.year, 0, 1);
+    const dec31 = new Date(yearly.year, 11, 31);
+    const startPad = jan1.getDay(); // 0=CN .. 6=T7
+    const endPad = 6 - dec31.getDay();
+    const numWeeks = Math.ceil((startPad + days.length + endPad) / 7);
+    grid.style.setProperty("--weeks", String(numWeeks));
+
+    const maxDay = Math.max(4, ...days.map(x => x.total));
+    const lvOf = t => !t ? 0 : t >= maxDay * 0.75 ? 4 : t >= maxDay * 0.45 ? 3 : t >= maxDay * 0.2 ? 2 : 1;
+
+    let html = "";
+    for (let m = 0; m < 12; m++) {
+      const firstOfMonth = new Date(yearly.year, m, 1);
+      const dayIdx = Math.round((firstOfMonth - jan1) / 86400000);
+      const weekCol = Math.floor((startPad + dayIdx) / 7);
+      html += `<span class="gh-month-lbl" style="grid-column:${weekCol + 2} / span 3">Th${m + 1}</span>`;
+    }
+
+    const wdayLabels = [{dow: 1, text: "T2"}, {dow: 3, text: "T4"}, {dow: 5, text: "T6"}];
+    wdayLabels.forEach(w => {
+      html += `<span class="gh-wday-lbl" style="grid-row:${w.dow + 2}">${w.text}</span>`;
     });
+
+    for (let i = 0; i < startPad; i++) {
+      html += `<span class="gh-cell is-pad" style="grid-column:2;grid-row:${i + 2}" aria-hidden="true"></span>`;
+    }
+    days.forEach((x, idx) => {
+      const cellPos = startPad + idx;
+      const col = Math.floor(cellPos / 7);
+      const dow = cellPos % 7;
+      const lv = lvOf(x.total);
+      const desc = x.total
+        ? `${fmt(x.total)} lượt luyện tập vào ${fmtFullDate(x.date)} (${fmt(x.right)} đúng, ${fmt(x.wrong)} sai)`
+        : `Chưa luyện tập vào ${fmtFullDate(x.date)}`;
+      html += `<button type="button" class="gh-cell" data-lv="${lv}" data-idx="${idx}" style="grid-column:${col + 2};grid-row:${dow + 2}" aria-label="${esc(desc)}"></button>`;
+    });
+    for (let i = 0; i < endPad; i++) {
+      const cellPos = startPad + days.length + i;
+      const col = Math.floor(cellPos / 7);
+      const dow = cellPos % 7;
+      html += `<span class="gh-cell is-pad" style="grid-column:${col + 2};grid-row:${dow + 2}" aria-hidden="true"></span>`;
+    }
+    grid.innerHTML = html;
+
+    const showDayTip = btn => {
+      const x = days[Number(btn.dataset.idx)];
+      if (!x) return;
+      const fullDate = fmtFullDate(x.date);
+      const line = x.total
+        ? `${fmt(x.total)} lượt (${fmt(x.right)} đúng, ${fmt(x.wrong)} sai) · ${fullDate}`
+        : `Chưa luyện tập · ${fullDate}`;
+      tip.textContent = line;
+
+      pop.innerHTML = x.total
+        ? `<strong>${fmt(x.total)} lượt luyện tập</strong> vào ${esc(fullDate)}<br><span>${fmt(x.right)} đúng · ${fmt(x.wrong)} sai</span>`
+        : `<strong>Chưa có hoạt động</strong> vào ${esc(fullDate)}`;
+      pop.hidden = false;
+
+      const boxRect = box.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const rawLeft = btnRect.left - boxRect.left + btnRect.width / 2;
+      const halfPop = pop.offsetWidth / 2;
+      const clampedLeft = Math.max(halfPop + 8, Math.min(boxRect.width - halfPop - 8, rawLeft));
+      pop.style.left = `${clampedLeft.toFixed(1)}px`;
+      pop.style.top = `${(btnRect.top - boxRect.top).toFixed(1)}px`;
+    };
+
+    grid.querySelectorAll(".gh-cell[data-idx]").forEach(btn => {
+      btn.addEventListener("mouseenter", () => showDayTip(btn));
+      btn.addEventListener("focus", () => showDayTip(btn));
+      btn.addEventListener("click", () => showDayTip(btn));
+    });
+
+    const years = yearly.availableYears || [yearly.year];
+    $("yearTabs").innerHTML = years.map(y =>
+      `<button type="button" class="gh-year-btn" data-year="${y}" aria-pressed="${String(y === yearly.year)}">${y}</button>`
+    ).join("");
   }
 
   function sayWord(w) {
@@ -755,7 +957,7 @@
     if (!state.data) return;
     renderHeaderAndKpis(state.data);
     renderTrendChart(state.data);
-    renderSideDonutAndHeatmap(state.data);
+    renderYearlyAllocationAndHeatmap(state.data);
     renderWrongWords(state.data);
     renderLessonsAndEvents(state.data);
   }
@@ -769,7 +971,7 @@
         if (S.pendingEvents && S.pendingEvents().length > 0 && S.run) {
           await Promise.race([S.run(), new Promise(r => setTimeout(r, 2500))]);
         }
-        const res = await fetch(`/api/stats?period=${encodeURIComponent(state.period)}&offset=${encodeURIComponent(state.offset)}`, {
+        const res = await fetch(`/api/stats?period=${encodeURIComponent(state.period)}&offset=${encodeURIComponent(state.offset)}&year=${encodeURIComponent(state.year)}`, {
           credentials: "same-origin",
         });
         if (seq !== fetchSeq) return;
@@ -781,7 +983,7 @@
       } catch (e) {}
     }
     if (seq !== fetchSeq) return;
-    state.data = computeLocalStats(state.period, state.offset);
+    state.data = computeLocalStats(state.period, state.offset, state.year);
     renderAll();
   }
 
@@ -849,6 +1051,38 @@
     state.sort = e.target.value;
     if (state.data) renderWrongWords(state.data);
   });
+
+  $("yearTabs").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-year]");
+    if (!btn) return;
+    const y = Number(btn.dataset.year);
+    if (!Number.isInteger(y) || y === state.year) return;
+    state.year = y;
+    loadStats();
+  });
+
+  $("trendSvg").addEventListener("mouseleave", () => {
+    $("chartTooltip").hidden = true;
+    $("trendSvg").querySelectorAll(".trend-col.is-active").forEach(el => el.classList.remove("is-active"));
+  });
+
+  $("heatmapGrid").addEventListener("mouseleave", () => {
+    $("ghTooltip").hidden = true;
+  });
+  $("ghCalendarScroll").addEventListener("scroll", () => {
+    $("ghTooltip").hidden = true;
+  }, {passive: true});
+
+  if (window.ResizeObserver) {
+    let lastChartW = 0;
+    new ResizeObserver(entries => {
+      const w = Math.round(entries[0]?.contentRect?.width || 0);
+      if (w && w !== lastChartW) {
+        lastChartW = w;
+        if (state.data) renderTrendChart(state.data);
+      }
+    }).observe($("chartWrap"));
+  }
 
   /* ---------- Tài khoản ---------- */
   function renderAccount() {

@@ -263,3 +263,14 @@ class StatsApiTests(ApiTests):
         prev_q = self.c.get("/api/stats?period=quarter&offset=-1")
         self.assertEqual(prev_q.status_code, 200)
         self.assertEqual(prev_q.json()["summary"]["totalEvents"], 0)
+
+        self.assertIn("yearly", w)
+        self.assertIn(len(w["yearly"]["days"]), (365, 366))
+        self.assertEqual(w["yearly"]["summary"]["totalEvents"], 5)
+        self.assertIn(w["yearly"]["year"], w["yearly"]["availableYears"])
+
+        prev_y_num = w["yearly"]["year"] - 1
+        prev_y = self.c.get(f"/api/stats?period=week&offset=0&year={prev_y_num}")
+        self.assertEqual(prev_y.status_code, 200)
+        self.assertEqual(prev_y.json()["yearly"]["year"], prev_y_num)
+        self.assertEqual(prev_y.json()["yearly"]["summary"]["totalEvents"], 0)

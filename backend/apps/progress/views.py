@@ -66,4 +66,5 @@ def stats_view(request):
         return _error(401, "Chưa đăng nhập.")
     period = (request.GET.get("period") or "week").strip().lower()
     offset = request.GET.get("offset", "0")
-    return JsonResponse(build_dashboard_stats(request.user, period=period, offset=offset))
+    year = request.GET.get("year")
+    return JsonResponse(build_dashboard_stats(request.user, period=period, offset=offset, year=year))

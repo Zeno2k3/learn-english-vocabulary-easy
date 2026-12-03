@@ -319,7 +319,43 @@ def _study_streak_days(user, now_dt, tz):
     return streak
 
 
-def build_dashboard_stats(user, period="week", offset=0):
+def _build_yearly_stats(user, now_dt, tz, selected_year=None):
+    current_year = now_dt.year
+    earliest_ts = (
+        StudyEvent.objects.filter(user=user)
+        .order_by("occurred_at")
+        .values_list("occurred_at", flat=True)
+        .first()
+    )
+    earliest_year = _local_dt(earliest_ts, tz).year if earliest_ts else current_year
+    min_year = max(current_year - 9, min(earliest_year, current_year - 1))
+    available_years = list(range(current_year, min_year - 1, -1))
+
+    try:
+        year = int(selected_year) if selected_year is not None else current_year
+    except (TypeError, ValueError):
+        year = current_year
+    if year < min_year or year > current_year:
+        year = current_year
+
+    y_start = now_dt.replace(year=year, month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    y_end = now_dt.replace(year=year + 1, month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    year_events = list(
+        StudyEvent.objects.filter(
+            user=user,
+            occurred_at__gte=_ms(y_start),
+            occurred_at__lte=_ms(y_end) - 1,
+        ).order_by("occurred_at", "id")
+    )
+    return {
+        "year": year,
+        "availableYears": available_years,
+        "summary": _summarize_events(year_events, tz),
+        "days": _build_daily_heatmap(y_start, y_end, year_events, tz),
+    }
+
+
+def build_dashboard_stats(user, period="week", offset=0, year=None):
     if period not in ("week", "month", "quarter"):
         period = "week"
     try:
@@ -496,6 +532,7 @@ def build_dashboard_stats(user, period="week", offset=0):
         "recentEvents": recent_events,
         "hasAnyEvents": StudyEvent.objects.filter(user=user).exists(),
         "legacyWrongInPeriod": legacy_wrong_in_period,
+        "yearly": _build_yearly_stats(user, now_dt, tz, selected_year=year),
     }
     if period == "quarter":
         out["weeklySeries"] = _build_weekly_subseries(win["start_dt"], win["end_dt"], cur_events)

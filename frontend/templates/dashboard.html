@@ -115,7 +115,7 @@
     </article>
   </section>
 
-  <section class="viz-grid">
+  <section class="viz-section">
     <article class="panel card-chart">
       <div class="card-head">
         <div>
@@ -135,41 +135,12 @@
       </div>
 
       <div class="chart-wrap" id="chartWrap">
-        <svg id="trendSvg" class="trend-svg" role="img" aria-label="Biểu đồ cột đúng và sai"></svg>
+        <svg id="trendSvg" class="trend-svg" role="img" aria-label="Biểu đồ đường đúng và sai"></svg>
         <div class="chart-tooltip" id="chartTooltip" hidden></div>
         <div class="chart-empty" id="chartEmpty" hidden>
           <p id="chartEmptyMsg">Chưa có sự kiện luyện tập nào được ghi lại trong kỳ này.</p>
           <a class="cta" href="{% url 'home' %}">Bắt đầu luyện một bài →</a>
         </div>
-      </div>
-    </article>
-
-    <article class="panel card-side">
-      <div class="card-head">
-        <div>
-          <h2>Phân bổ &amp; Nhịp độ</h2>
-          <p class="card-desc">Tỉ trọng từng phần và mật độ theo ngày</p>
-        </div>
-      </div>
-
-      <div class="donut-block">
-        <svg id="donutSvg" class="donut-svg" viewBox="0 0 120 120" aria-hidden="true"></svg>
-        <div class="donut-center">
-          <strong id="donutPct">—</strong>
-          <span>Chính xác</span>
-        </div>
-        <div class="mode-bars" id="modeBars"></div>
-      </div>
-
-      <div class="heatmap-block">
-        <div class="heatmap-head">
-          <span>Mật độ học trong kỳ</span>
-          <div class="hm-scale" aria-hidden="true">
-            <span>Ít</span><i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><span>Nhiều</span>
-          </div>
-        </div>
-        <div id="heatmapGrid" class="heatmap-grid"></div>
-        <div id="heatmapTip" class="heatmap-tip">Rê hoặc chạm vào một ô ngày để xem chi tiết.</div>
       </div>
     </article>
   </section>
@@ -218,6 +189,49 @@
 
       <div id="lessonList" class="lessonlist"></div>
       <div id="eventList" class="eventlist" hidden></div>
+    </article>
+  </section>
+
+  <section class="yearly-section" aria-label="Phân bổ và nhịp độ theo năm">
+    <article class="panel card-yearly">
+      <div class="card-head">
+        <div>
+          <h2>Phân bổ &amp; Nhịp độ</h2>
+          <p class="card-desc" id="yearlyDesc">Tỉ trọng từng phần và mật độ luyện tập theo năm</p>
+        </div>
+        <span class="yearly-badge" id="yearlyBadge">Năm —</span>
+      </div>
+
+      <div class="yearly-alloc">
+        <div class="donut-block">
+          <svg id="donutSvg" class="donut-svg" viewBox="0 0 120 120" aria-hidden="true"></svg>
+          <div class="donut-center">
+            <strong id="donutPct">—</strong>
+            <span>Chính xác</span>
+          </div>
+          <div class="mode-bars" id="modeBars"></div>
+        </div>
+      </div>
+
+      <div class="gh-contrib-wrap">
+        <div class="gh-graph-box" id="ghGraphBox">
+          <div class="gh-graph-head">
+            <strong id="ghTotalLabel">0 lượt luyện tập trong năm</strong>
+            <span class="gh-submeta" id="ghActiveDays">0 ngày học</span>
+          </div>
+          <div class="gh-calendar-scroll" id="ghCalendarScroll">
+            <div id="heatmapGrid" class="gh-calendar" role="grid" aria-label="Biểu đồ mật độ luyện tập theo năm"></div>
+          </div>
+          <div class="gh-tooltip" id="ghTooltip" hidden></div>
+          <div class="gh-graph-foot">
+            <div id="heatmapTip" class="heatmap-tip">Rê hoặc chạm vào một ô ngày để xem chi tiết.</div>
+            <div class="hm-scale" aria-hidden="true">
+              <span>Ít</span><i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><span>Nhiều</span>
+            </div>
+          </div>
+        </div>
+        <div class="gh-years" id="yearTabs" role="group" aria-label="Chọn năm"></div>
+      </div>
     </article>
   </section>
 </div>
